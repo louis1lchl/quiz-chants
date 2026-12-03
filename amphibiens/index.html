@@ -3,500 +3,633 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Chants d'amphibiens de France — quiz auditif</title>
+<title>Chants d'amphibiens de France</title>
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#1f4a2e">
+<meta name="theme-color" content="#0f3340">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Chants">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <link rel="icon" href="../icons/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#eef2ee; --surface:#ffffff; --sunk:#e2e8e3; --line:#c9d3cc;
-  --fg:#1d1f17; --muted:#5f6253;
-  --accent:#0d5f7c; --accent-ink:#ffffff; --amber:#a76a00;
-  --l1:#2f7d4f; --l2:#b57a12; --l3:#a43d2a;
-  --ok:#1f7a45; --ok-bg:#dcefe3; --bad:#b3261e; --bad-bg:#f6dedb;
-  --spec-bg:#12160f;
-  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
-  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
-  --r:10px; color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root{
-  --bg:#11140f; --surface:#1a1e17; --sunk:#232820; --line:#343b2f;
-  --fg:#e7e9df; --muted:#a2a895;
-  --accent:#7cc48a; --accent-ink:#0d2312; --amber:#e3b04f;
-  --l1:#73c995; --l2:#e3b04f; --l3:#ee8a73;
-  --ok:#6fcf97; --ok-bg:#16301f; --bad:#f2867d; --bad-bg:#3a1a17;
-  --spec-bg:#090b07; color-scheme:dark}}
+  --bg:#f4f1e8; --paper:#fffdf8; --sunk:#ebe6d8; --line:#dcd5c3; --fg:#1c1f17; --mute:#646856;
+  --acc:#0d5f7c; --acc2:#3a8f7a; --ink:#fff; --hero:#0f3340;
+  --ok:#1f7a45; --okbg:#dff0e4; --bad:#b3261e; --badbg:#f8e1dd; --gold:#b8860b;
+  --l1:#2f7d4f; --l2:#b57a12; --l3:#a43d2a; --spec:#0f140d;
+  --fd:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif; --fb:"Source Sans 3","Segoe UI",system-ui,sans-serif; --fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:14px; --sh:0 1px 2px rgba(40,35,20,.06),0 6px 18px rgba(40,35,20,.06); color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#10130e;--paper:#181c15;--sunk:#20251c;--line:#30372a;--fg:#e9ecdf;--mute:#a3a993;--acc:#5db4d4;--acc2:#7fd0b9;--ink:#0b1409;--hero:#0c2630;--ok:#6fcf97;--okbg:#17301f;--bad:#f2867d;--badbg:#3a1a17;--l1:#73c995;--l2:#e3b04f;--l3:#ee8a73;--sh:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;
-  padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--fb);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
-.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
-.brand{font-family:var(--f-display);font-weight:750;font-size:1.05rem;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:8px}
-.brand small{font-family:var(--f-mono);font-weight:400;font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
-nav.tabs{display:flex;gap:4px;background:var(--sunk);padding:3px;border-radius:999px}
-nav.tabs a{font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:999px}
-nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
-main{padding-block:22px 40px}
-h1,h2,h3{font-family:var(--f-display);font-weight:750;letter-spacing:-.015em;text-wrap:balance;margin:0}
-h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.1}
-.lede{color:var(--muted);max-width:64ch;margin:.4rem 0 0}
-.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-i.sp{font-style:italic}
+a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.btn{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.kbd{font-family:var(--f-mono);font-size:.7rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
-
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.015em;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:940px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.mono{font-family:var(--fm)}
+.note{color:var(--mute);font-size:.92rem}
+.sp{font-style:italic}
+/* barre du haut */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:10px;min-height:56px;flex-wrap:wrap}
+.home{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;text-decoration:none;color:var(--mute);font-size:1.5rem;font-weight:600}
+.home:hover{background:var(--sunk);color:var(--fg)}
+.brand{font-family:var(--fd);font-weight:800;font-size:1.08rem;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc);display:inline-block}
+nav.tabs{display:flex;gap:2px;background:var(--sunk);padding:3px;border-radius:999px}
+nav.tabs a{font-weight:600;font-size:.9rem;color:var(--mute);text-decoration:none;padding:6px 13px;border-radius:999px;white-space:nowrap}
+nav.tabs a[aria-current]{background:var(--paper);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:560px){.top .wrap{padding-bottom:8px}nav.tabs{order:3;width:100%;justify-content:space-between}nav.tabs a{flex:1;text-align:center;padding:6px 4px}}
+main{padding:20px 0 calc(60px + env(safe-area-inset-bottom,0px))}
+/* héros */
+.hero{position:relative;border-radius:22px;overflow:hidden;background:var(--hero);color:#f4f7ee;min-height:210px;display:grid;align-items:end;box-shadow:var(--sh)}
+.hero .ph{position:absolute;inset:0;display:grid;grid-template-columns:1.2fr 1fr 1fr}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 20%,rgba(10,20,8,.82))}
+.hero .tx{position:relative;z-index:1;padding:22px 22px 20px}
+.hero .ey{font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);font-weight:800;margin-top:4px}
+.hero p{margin:.35rem 0 0;max-width:60ch;opacity:.92}
+@media (max-width:560px){.hero .ph{grid-template-columns:1fr 1fr}.hero .ph img:nth-child(3){display:none}}
+.sect{margin-top:28px}
+.sect>h2{font-size:1.3rem;font-weight:700;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
+.sect>h2 small{font-family:var(--fm);font-size:.72rem;color:var(--mute);font-weight:400;letter-spacing:.04em}
 /* niveaux */
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
-@media (max-width:620px){.levels{grid-template-columns:1fr}}
-.lvl{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;display:grid;gap:2px;position:relative}
-.lvl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
-.lvl .t{font-family:var(--f-display);font-weight:750;font-size:1.1rem;display:flex;gap:8px;align-items:center}
-.lvl .dots{display:inline-flex;gap:3px}
-.lvl .dots i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.25}
-.lvl .dots i.on{opacity:1}
-.lvl .d{font-size:.88rem;color:var(--muted)}
-.lvl .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
-.lvl .best{font-family:var(--f-mono);font-size:.75rem;color:var(--c)}
-.lvl[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset;background:color-mix(in srgb,var(--c) 7%,var(--surface))}
-.lvl:hover{border-color:var(--c)}
-
-details.settings{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
-details.settings summary{padding:10px 14px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-details.settings summary .sum{font-weight:400;color:var(--muted);font-size:.9rem}
-.set-body{padding:4px 14px 14px;display:grid;gap:14px}
-.set-row{display:grid;gap:6px}
-.set-row>span{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%;flex-wrap:wrap}
-.seg button{border:0;background:var(--surface);padding:6px 12px;font-size:.9rem}
-.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-
-/* carte quiz */
-.card{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.card-head{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
-.card-head .count{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);margin-right:auto}
-.stat{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted)}
-.stat b{font-weight:500;color:var(--fg)}
-.bar{height:3px;background:var(--sunk)}
-.bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.levels{grid-template-columns:1fr}}
+.lvl{position:relative;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:var(--r);padding:12px 14px 12px 18px;display:grid;gap:2px;box-shadow:var(--sh)}
+.lvl::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 4px 4px 0;background:var(--c)}
+.lvl b{font-family:var(--fd);font-size:1.12rem;display:flex;align-items:center;gap:8px}
+.lvl .dots{display:inline-flex;gap:3px}.lvl .dots i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.25}.lvl .dots i.on{opacity:1}
+.lvl span{font-size:.88rem;color:var(--mute)}
+.lvl em{font-style:normal;font-family:var(--fm);font-size:.74rem;color:var(--mute)}
+.lvl[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset,var(--sh)}
+/* jeux */
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.game{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+.game:hover{transform:translateY(-2px);border-color:var(--acc)}
+.game .ic{grid-row:span 3;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--acc)}
+.game .ic svg{width:28px;height:28px}
+.game b{font-family:var(--fd);font-size:1.12rem}
+.game span{font-size:.9rem;color:var(--mute)}
+.game i{font-style:normal;font-family:var(--fm);font-size:.72rem;color:var(--acc)}
+/* réglages */
+.sets{display:grid;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.sets .row{display:grid;gap:6px}
+.sets .row>span{font-size:.74rem;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+/* partie */
+.ptop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ptop h1{font-size:1.5rem;font-weight:800;margin-right:auto}
+.pill{font-family:var(--fm);font-size:.8rem;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill b{font-weight:500;color:var(--fg)}
+.lives{letter-spacing:2px;color:var(--bad)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);margin-top:12px}
+.bar{height:4px;background:var(--sunk)}.bar>div{height:100%;width:0;background:var(--acc);transition:width .3s}
 .player{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px}
-.playbig{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.playbig{width:76px;height:76px;border-radius:50%;border:0;background:var(--acc);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 40%,transparent);flex:none}
 .playbig svg{width:30px;height:30px}
+.playbig.on{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--acc) 15%,transparent)}}
 .spec{position:relative;min-width:0}
-.spec canvas{display:block;width:100%;height:120px;background:var(--spec-bg);border-radius:8px}
-.spec .ax{position:absolute;left:6px;top:4px;height:112px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-mono);font-size:.62rem;color:#a9b59c;pointer-events:none}
-.spec .t{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
-.tools{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px;align-items:center}
-.hint{font-size:.92rem;color:var(--amber);font-weight:600}
-.answer{padding:0 18px 18px}
+.spec canvas{display:block;width:100%;height:118px;background:var(--spec);border-radius:12px}
+.spec .ax{position:absolute;left:7px;top:5px;height:108px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--fm);font-size:.6rem;color:#9fb08f;pointer-events:none}
+.spec .t{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.74rem;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.player{grid-template-columns:1fr;justify-items:center}.spec{width:100%}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 12px;align-items:center}
+.hint{color:var(--gold);font-weight:600;font-size:.92rem}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:600;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.btn svg{width:14px;height:14px}
+.ans{padding:0 18px 18px}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (max-width:560px){.choices{grid-template-columns:1fr}.player{grid-template-columns:1fr;justify-items:center}.spec{width:100%}}
-.choice{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;min-width:0}
-.choice:hover:not(:disabled){border-color:var(--accent)}
-.choice .k{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);padding-top:2px}
-.choice .nm{display:block;font-weight:600}
-.choice .vn{display:block;font-size:.85rem;color:var(--muted)}
-.choice.right{background:var(--ok-bg);border-color:var(--ok)}
-.choice.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.choices.duo{grid-template-columns:1fr 1fr}
+@media (max-width:560px){.choices{grid-template-columns:1fr}}
+.choice{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:center;min-width:0}
+.choice:hover:not(:disabled){border-color:var(--acc)}
+.choice .k{font-family:var(--fm);font-size:.72rem;color:var(--mute)}
+.choice b{display:block}.choice small{display:block;color:var(--mute);font-style:italic}
+.choice.ok{background:var(--okbg);border-color:var(--ok)}.choice.ko{background:var(--badbg);border-color:var(--bad)}
 .choice:disabled{cursor:default}
+.duo .choice{flex-direction:column;align-items:stretch;padding:0;overflow:hidden}
+.duo .choice img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sunk)}
+.duo .choice .tx{padding:10px 12px}
 .free{display:flex;gap:8px;flex-wrap:wrap}
-.free input{flex:1 1 240px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
-.fb{margin:0 18px 18px;border-radius:10px;padding:14px 16px;display:grid;gap:4px}
-.fb.ok{background:var(--ok-bg)} .fb.ko{background:var(--bad-bg)}
-.fb .verdict{font-weight:700}
-.fb.ok .verdict{color:var(--ok)} .fb.ko .verdict{color:var(--bad)}
-.fb .big{font-family:var(--f-display);font-size:1.3rem;font-weight:750;line-height:1.2}
-.fb .meta{font-size:.88rem;color:var(--muted)}
-.fb .meta a{color:inherit}
-.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.done{padding:22px 18px;display:grid;gap:12px}
-.done .score{font-family:var(--f-display);font-size:2.4rem;font-weight:750}
-ul.miss{margin:0;padding:0;list-style:none;display:grid;gap:4px}
-ul.miss li{display:flex;gap:8px;align-items:center;font-size:.95rem}
-
-/* sonothèque */
-.libbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.libbar input,.libbar select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-width:0}
-.libbar input{flex:1 1 260px}
-.fam{margin-top:26px}
-.fam h2{font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
-.fam h2 .c{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);font-weight:400}
-.rows{margin-top:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
-.sprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);scroll-margin-top:90px}
-.sprow:first-child{border-top:0}
-.sprow.hl{background:var(--sunk);box-shadow:inset 3px 0 0 var(--amber)}
-.sprow .nm{font-weight:600}
-.sprow .sub{font-size:.86rem;color:var(--muted)}
-.tag{font-family:var(--f-mono);font-size:.7rem;padding:1px 6px;border-radius:4px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
-.minis{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.mini{height:32px;min-width:32px;border-radius:16px;border:1px solid var(--line);background:var(--bg);display:inline-flex;gap:4px;align-items:center;justify-content:center;padding:0 8px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
-.mini svg{width:11px;height:11px;color:var(--fg)}
-.mini.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.mini.on svg{color:var(--accent-ink)}
-@media (max-width:620px){.sprow{grid-template-columns:1fr}.minis{justify-content:flex-start}.brand small{display:none}}
-.nowp{grid-column:1/-1;font-size:.82rem;color:var(--muted)}
-.nowp a{color:inherit}
-.empty{color:var(--muted);padding:20px 0}
-footer{color:var(--muted);font-size:.82rem;padding-block:24px 40px;border-top:1px solid var(--line)}
-footer a{color:inherit}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (hover:none){.keys{display:none}}
-.home{font-size:1.6rem;line-height:1;text-decoration:none;color:var(--muted);padding:0 4px 3px 0;font-weight:600}.home:hover{color:var(--fg)}
+.free input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.snd{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;display:grid;gap:8px;justify-items:center}
+.snd .pb{width:54px;height:54px;border-radius:50%;border:0;background:var(--acc);color:var(--ink);display:grid;place-items:center}
+.snd .pb svg{width:20px;height:20px}
+.snd .pb.on{animation:pulse 1.6s infinite}
+.snd .pick{width:100%}
+.snd.ok{background:var(--okbg);border-color:var(--ok)}.snd.ko{background:var(--badbg);border-color:var(--bad)}
+.target{display:flex;gap:14px;align-items:center;padding:16px 18px}
+.target img{width:86px;height:86px;border-radius:14px;object-fit:cover;background:var(--sunk)}
+.target h3{font-size:1.4rem}
+.fb{margin:0 18px 18px;border-radius:16px;overflow:hidden;display:grid;grid-template-columns:150px 1fr;background:var(--okbg)}
+.fb.ko{background:var(--badbg)}
+.fb img{width:100%;height:100%;object-fit:cover;min-height:130px;background:var(--sunk)}
+.fb .tx{padding:14px 16px;display:grid;gap:4px;align-content:start}
+.fb .v{font-weight:700;color:var(--ok)}.fb.ko .v{color:var(--bad)}
+.fb .big{font-family:var(--fd);font-size:1.35rem;font-weight:800}
+.fb .meta{font-size:.86rem;color:var(--mute)}
+.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+@media (max-width:560px){.fb{grid-template-columns:1fr}.fb img{aspect-ratio:16/9;min-height:0}}
+.done{padding:24px 20px;display:grid;gap:14px;text-align:center;justify-items:center}
+.done .sc{font-family:var(--fd);font-size:3rem;font-weight:800;line-height:1}
+.done .rec{color:var(--gold);font-weight:700}
+.miss{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mchip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 3px;text-decoration:none;background:var(--bg);font-size:.9rem}
+.mchip img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+/* fiches */
+.fbar{display:flex;gap:8px;flex-wrap:wrap}
+.fbar input,.fbar select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--fg);min-width:0}
+.fbar input{flex:1 1 240px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px}
+.sc-card{text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .15s}
+.sc-card:hover{transform:translateY(-2px)}
+.sc-card .im{aspect-ratio:4/3;background:var(--sunk);position:relative}
+.sc-card .im img{width:100%;height:100%;object-fit:cover;display:block}
+.sc-card .im .lv{position:absolute;left:8px;top:8px;font-family:var(--fm);font-size:.66rem;padding:2px 7px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+.sc-card .im .lv::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:5px;vertical-align:1px}
+.sc-card .t{padding:9px 11px 11px}
+.sc-card b{display:block;line-height:1.2}.sc-card small{color:var(--mute);font-style:italic;font-size:.82rem}
+.sc-card .pc{height:3px;background:var(--sunk)}.sc-card .pc>div{height:100%;background:var(--ok)}
+/* fiche */
+.fhead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:760px){.fhead{grid-template-columns:1fr}}
+.gal{position:relative;border-radius:20px;overflow:hidden;background:var(--sunk);aspect-ratio:4/3;box-shadow:var(--sh)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:.74rem;color:#eee;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gal .cap a{color:#fff}
+.gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.2rem}
+.gal .prev{left:8px}.gal .next{right:8px}
+.thumbs{display:flex;gap:6px;margin-top:8px}
+.thumbs button{border:2px solid transparent;border-radius:10px;padding:0;overflow:hidden;width:64px;height:48px;background:var(--sunk)}
+.thumbs button[aria-current]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.fpill{display:inline-flex;gap:8px;align-items:center;font-size:.82rem;font-weight:600;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.fhead h1{font-size:clamp(2rem,5vw,2.7rem);font-weight:800;margin-top:10px}
+.fhead .la{font-style:italic;font-size:1.15rem;color:var(--mute);margin:4px 0 0}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:16px 0 0;font-size:.95rem}
+dl.facts dt{color:var(--mute);font-weight:600}dl.facts dd{margin:0}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.ear{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--sh);display:grid;gap:14px}
+.ear h2{font-size:1.3rem;font-weight:800;display:flex;gap:10px;align-items:center}
+.ear h2 svg{width:24px;height:24px;color:var(--acc)}
+.ear .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.ear .two{grid-template-columns:1fr}}
+.ear h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.ear p{margin:0}
+.mn{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:0 12px 12px 0;padding:10px 14px;font-weight:600}
+.mn small{display:block;font-weight:700;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.sounds{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg)}
+.srow .pb{width:40px;height:40px;border-radius:50%;border:0;background:var(--acc);color:var(--ink);display:grid;place-items:center}
+.srow .pb svg{width:15px;height:15px}
+.srow .k{font-weight:700}.srow .m{font-size:.8rem;color:var(--mute)}
+.srow .d{font-family:var(--fm);font-size:.78rem;color:var(--mute)}
+.srow .prog{grid-column:1/-1;height:3px;background:var(--sunk);border-radius:2px;overflow:hidden}.srow .prog>div{height:100%;width:0;background:var(--acc)}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.blk{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--sh)}
+.blk h3{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+.blk p{margin:0}
+.sos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mapbox{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--sh);margin-top:12px}
+.mapbox svg{width:100%;height:auto;display:block;max-height:560px}
+.mapbox .land{fill:var(--sunk);stroke:none}
+.mapbox .dep path{fill:none;stroke:color-mix(in srgb,var(--mute) 30%,transparent);stroke-width:.5}
+.mapbox .reg path{fill:none;stroke:var(--mute);stroke-width:1}
+.legend{display:flex;gap:12px;align-items:center;font-size:.8rem;color:var(--mute);flex-wrap:wrap;margin-top:6px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+/* progrès */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.kpi b{display:block;font-family:var(--fd);font-size:1.8rem;font-weight:800}
+.kpi span{font-size:.85rem;color:var(--mute)}
+.tbl{width:100%;border-collapse:collapse;background:var(--paper);border-radius:14px;overflow:hidden;font-size:.94rem}
+.tbl th,.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.tbl td.n{text-align:right;font-family:var(--fm);font-variant-numeric:tabular-nums}
+.meter{height:6px;border-radius:3px;background:var(--sunk);min-width:80px;overflow:hidden}.meter>div{height:100%;background:var(--ok)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--badbg);color:var(--bad);border:1px solid var(--bad);border-radius:12px;padding:10px 14px;z-index:50;max-width:92vw;font-weight:600}
+footer{color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="home" href="../" aria-label="Accueil de l'appli">‹</a><div class="brand">Chants d'amphibiens de France <small id="brandn"></small></div>
+  <a class="home" href="../" aria-label="Accueil de l'appli">‹</a>
+  <div class="brand"><i></i>Amphibiens de France</div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#quiz" id="tab-quiz">Quiz</a>
-    <a href="#sonotheque" id="tab-lib">Sonothèque</a>
+    <a href="#jouer" data-v="jouer">Jouer</a><a href="#fiches" data-v="fiches">Fiches</a><a href="#progres" data-v="progres">Progrès</a>
   </nav>
 </div></header>
 
 <main class="wrap">
-<section id="view-quiz">
-  <p class="eyebrow">Entraînement à l'oreille</p>
-  <h1>Qui chante dans la mare ?</h1>
-  <p class="lede">Grenouilles, crapauds et rainettes de France (tritons et salamandres ne chantent pas). Écoute, regarde le spectrogramme, puis nomme l'espèce. Un même son n'est jamais utilisé deux fois dans une série, et chaque niveau reprend les espèces du précédent.</p>
-
-  <div class="levels" id="levels"></div>
-
-  <details class="settings" id="settings">
-    <summary>Réglages <span class="sum" id="setsum"></span></summary>
-    <div class="set-body">
-      <div class="set-row"><span>Sons</span><div class="seg" id="seg-kind"><button type="button" data-v="all">Chants et cris</button><button type="button" data-v="song">Chants nuptiaux seulement</button><button type="button" data-v="call">Autres cris seulement</button></div></div>
-      <div class="set-row"><span>Réponse</span><div class="seg" id="seg-mode"><button type="button" data-v="qcm">4 propositions</button><button type="button" data-v="free">Saisie libre</button></div></div>
-      <div class="set-row"><span>Propositions</span><div class="seg" id="seg-diff"><button type="button" data-v="hard">Espèces proches</button><button type="button" data-v="easy">Au hasard</button></div></div>
-      <div class="set-row"><span>Longueur de la série</span><div class="seg" id="seg-len"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="40">40</button><button type="button" data-v="sp">Toutes les espèces du niveau</button></div></div>
-      <div><button class="btn primary" id="restart" type="button">Lancer une nouvelle série</button></div>
-    </div>
-  </details>
-
-  <div class="card" id="qcard">
-    <div class="card-head">
-      <span class="count" id="count"></span>
-      <span class="stat">Score <b id="score">0</b></span>
-      <span class="stat">Série <b id="streak">0</b></span>
-    </div>
-    <div class="bar"><div id="pbar"></div></div>
-    <div id="qbody">
-      <div class="player">
-        <button class="playbig" id="qplay" type="button" aria-label="Écouter le son"></button>
-        <div class="spec">
-          <canvas id="spec" width="900" height="240" aria-label="Spectrogramme"></canvas>
-          <div class="ax"><span>12 kHz</span><span>8</span><span>4</span><span>0</span></div>
-          <div class="t"><span id="tcur">0:00</span><span id="tdur">–:––</span></div>
-        </div>
-      </div>
-      <div class="tools">
-        <button class="btn" id="hintbtn" type="button">Indice <span class="kbd">H</span></button>
-        <span class="hint" id="hint"></span>
-      </div>
-      <div class="answer" id="answer"></div>
-      <div id="fb"></div>
-    </div>
-    <div id="qdone" hidden></div>
-  </div>
-  <p class="eyebrow keys" style="margin-top:10px">Raccourcis : <span class="kbd">Espace</span> lecture · <span class="kbd">1</span>–<span class="kbd">4</span> réponse · <span class="kbd">Entrée</span> suivant · <span class="kbd">H</span> indice</p>
+<section id="v-jouer">
+  <div class="hero" id="hero"><div class="ph" id="hero-ph"></div><div class="tx">
+    <div class="ey">Entraînement à l'oreille</div><h1>Qui chante dans la mare ?</h1><p id="hero-p"></p></div></div>
+  <div class="sect"><h2>Niveau <small id="lvl-n"></small></h2><div class="levels" id="levels"></div></div>
+  <div class="sect"><h2>Jeux</h2><div class="games" id="games"></div></div>
+  <div class="sect"><h2>Réglages</h2><div class="sets" id="sets"></div></div>
 </section>
 
-<section id="view-lib" hidden>
-  <p class="eyebrow">Toutes les espèces, tous les sons</p>
-  <h1>Sonothèque</h1>
-  <p class="lede">Les enregistrements du quiz, rangés par groupe d'amphibiens. Le lien renvoie à la fiche Xeno-canto de l'enregistrement.</p>
-  <div class="libbar">
-    <input id="q" type="search" placeholder="Chercher un nom français ou scientifique…" aria-label="Chercher">
-    <select id="lvlsel" aria-label="Niveau"><option value="">Tous les niveaux</option><option value="1">Débutant</option><option value="2">Intermédiaire (ajouts)</option><option value="3">Confirmé (ajouts)</option></select>
-    <select id="famsel" aria-label="Groupe"><option value="">Tous les groupes</option></select>
-  </div>
-  <div id="lib"></div>
+<section id="v-partie" hidden>
+  <div class="ptop"><button class="btn" id="quit" type="button">‹ Quitter</button><h1 id="p-title"></h1>
+    <span class="pill" id="p-count"></span><span class="pill">Score <b id="p-score">0</b></span><span class="pill" id="p-extra" hidden></span></div>
+  <div class="card"><div class="bar"><div id="p-bar"></div></div><div id="p-body"></div></div>
+  <p class="note" id="p-keys" style="margin-top:10px">Clavier : <b>Espace</b> écouter · <b>1–4</b> répondre · <b>Entrée</b> suivant · <b>H</b> indice</p>
 </section>
 
-<footer>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, découpés en extraits de 20 s au plus ; le pays est indiqué quand l'enregistrement n'a pas été fait en France. Chaque auteur et sa licence Creative Commons sont cités avec le son. Xeno-canto ne propose aucun enregistrement de discoglosses (peint, sarde, corse), de grenouille des Pyrénées ni de crapaud vert des Baléares : ces espèces de France sont absentes du quiz.</footer>
+<section id="v-fiches" hidden>
+  <div class="sect" style="margin-top:0"><h2>Fiches espèces <small id="f-n"></small></h2>
+  <div class="fbar"><input id="f-q" type="search" placeholder="Nom français ou scientifique…" aria-label="Chercher">
+  <select id="f-l" aria-label="Niveau"><option value="">Tous les niveaux</option><option value="1">Débutant</option><option value="2">Intermédiaire</option><option value="3">Confirmé</option></select>
+  <select id="f-f" aria-label="Groupe"><option value="">Tous les groupes</option></select></div>
+  <div class="grid" id="f-grid"></div></div>
+</section>
+
+<section id="v-fiche" hidden><div id="fiche"></div></section>
+<section id="v-progres" hidden><div id="progres"></div></section>
+
+<footer id="foot"></footer>
 </main>
 
-
+<script src="../frmap.js"></script>
+<script src="data.js"></script>
 <script>
-const DATA = {"sp":[["Crapaud commun","Bufo bufo","Crapauds",1],["Crapaud calamite","Epidalea calamita","Crapauds",1],["Rainette verte","Hyla arborea","Rainettes",1],["Rainette méridionale","Hyla meridionalis","Rainettes",1],["Grenouille rousse","Rana temporaria","Grenouilles brunes",1],["Grenouille agile","Rana dalmatina","Grenouilles brunes",1],["Grenouille rieuse","Pelophylax ridibundus","Grenouilles vertes",1],["Alyte accoucheur","Alytes obstetricans","Alytes et sonneurs",1],["Sonneur à ventre jaune","Bombina variegata","Alytes et sonneurs",1],["Pélodyte ponctué","Pelodytes punctatus","Pélobates et pélodytes",1],["Grenouille taureau","Aquarana catesbeiana","Grenouilles vertes",1],["Petite grenouille verte","Pelophylax lessonae","Grenouilles vertes",2],["Grenouille commune (verte)","Pelophylax 'esculentus'","Grenouilles vertes",2],["Grenouille de Perez","Pelophylax perezi","Grenouilles vertes",2],["Crapaud épineux","Bufo spinosus","Crapauds",2],["Crapaud vert","Bufotes viridis","Crapauds",2],["Grenouille des champs","Rana arvalis","Grenouilles brunes",2],["Rainette ibérique","Hyla molleri","Rainettes",2],["Rainette sarde","Hyla sarda","Rainettes",3],["Pélobate brun","Pelobates fuscus","Pélobates et pélodytes",3],["Pélobate cultripède","Pelobates cultripes","Pélobates et pélodytes",3],["Grenouille de Graf","Pelophylax 'grafi'","Grenouilles vertes",3],["Xénope lisse","Xenopus laevis","Alytes et sonneurs",3]],"rec":[["951971",0,"song","advertisement call","Seine-et-Marne, Île-de-France","2009-04-05","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["949868",0,"song","advertisement call","Normandie, BSN208","2022-04-13","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["723256",0,"song","advertisement call","Hauts-de-Seine, Île-de-France","2022-03-24","Stanislas Wroza","CC BY-NC-SA 4.0",42.0,20.0],["949870",0,"song","advertisement call","Moselle, Grand Est","2016-04-13","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",63.0,20.0],["983406",0,"call","","Seine-Maritime, Normandy","2025-03-26","Le Louaver Manuel","CC BY-NC-SA 4.0",84.0,4.7],["951970",0,"song","advertisement call","Seine-et-Marne, Île-de-France","2009-04-04","Olivier SWIFT","CC BY-NC-SA 4.0",89.7,12.09],["1157573",1,"song","advertisement call","Bas-Rhin, Grand Est","2026-07-18","Guillaume Dillenseger","CC BY-NC-SA 4.0",0.0,20.0],["1157572",1,"song","advertisement call","Bas-Rhin, Grand Est","2026-07-18","Guillaume Dillenseger","CC BY-NC-SA 4.0",21.0,20.0],["1106303",1,"call","uncertain","Pas-de-Calais, Hauts-de-France","2026-05-04","Alain Malengreau","CC BY-NC-SA 4.0",42.0,20.0],["1105920",1,"song","advertisement call","Gard, Occitanie","2026-05-05","Thierry THOMAS","CC BY-NC-SA 4.0",63.0,20.0],["1105919",1,"song","advertisement call","Gard, Occitanie","2026-05-05","Thierry THOMAS","CC BY-NC-SA 4.0",84.0,20.0],["1104564",1,"call","territorial call","Calvados, Normandy","2026-04-27","Le Louaver Manuel","CC BY-NC-SA 4.0",105.0,13.036],["1156440",2,"song","advertisement call","Lureuil, Boutardières","2026-05-19","SWIFT Olivier","CC BY-NC 4.0",0.0,20.0],["1156439",2,"song","advertisement call","Brenne, étang Beauregard","2026-05-19","SWIFT Olivier","CC BY-NC 4.0",21.0,13.92],["1138662",2,"song","advertisement call","Yvelines, Île-de-France","2026-05-11","Olivier SWIFT","CC BY-NC-SA 4.0",35.92,20.0],["1138661",2,"song","advertisement call","Yvelines, Île-de-France","2026-05-11","Olivier SWIFT","CC BY-NC-SA 4.0",56.92,7.119],["893216",2,"call","territorial call","Yvelines, Île-de-France","2020-06-10","Tanguy Loïs","CC BY-SA 4.0",65.039,20.0],["1152342",2,"call","territorial call","Manche, Normandy","2026-06-11","Le Louaver Manuel","CC BY-NC-SA 4.0",86.039,7.027],["1101374",3,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",0.0,9.677],["1101373",3,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",10.677,20.0],["997082",3,"song","advertisement call","Nouvelle-Aquitaine, mare de Peu-Vert","2025-05-02","Olivier SWIFT","CC BY-NC-SA 4.0",31.677,20.0],["991906",3,"song","advertisement call","Occitanie, mare de Valliguières","2025-04-24","Olivier SWIFT","CC BY-NC-SA 4.0",52.677,20.0],["974055",3,"call","territorial call","Gard, Occitanie","2025-02-18","Christian Kerihuel","CC BY-NC-SA 4.0",73.677,20.0],["893217",3,"call","territorial call","Aude, Occitanie","2020-07-16","Tanguy Loïs","CC BY-SA 4.0",94.677,20.0],["1087327",4,"song","advertisement call","Séméac, Bois de la Barthe NE","2023-11-29","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1087323",4,"song","advertisement call","Séméac, Bois de la Barthe NE","2023-11-29","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,12.52],["781074",4,"song","advertisement call","Yvelines, Île-de-France","2023-02-18","Stanislas Wroza","CC BY-NC-SA 4.0",34.52,19.87],["1087322",4,"song","advertisement call","Séméac, Bois de la Barthe NE","2023-11-29","Olivier SWIFT","CC BY-NC-SA 4.0",55.39,8.418],["894573",4,"song","advertisement call","Berlin, north-eastern part (Allemagne)","2017-03-31","Lars Lachmann","CC BY-NC-SA 4.0",64.808,20.0],["1101437",4,"song","advertisement call","Lancashire, England (Royaume-Uni)","2026-04-08","Andrew McCafferty","CC BY-NC-SA 4.0",85.808,20.0],["1023333",5,"song","advertisement call","Pays de la Loire, la Cribotière","2017-02-28","Olivier SWIFT, Laurent GOURET","CC BY-NC-SA 4.0",0.0,18.829],["1023332",5,"song","advertisement call","Pays de la Loire, la Cribotière","2017-02-28","Olivier SWIFT, Laurent GOURET","CC BY-NC-SA 4.0",19.829,8.76],["1023321",5,"song","advertisement call","Finistère, Brittany","2017-03-01","Olivier SWIFT","CC BY-NC-SA 4.0",29.589,17.23],["1023320",5,"song","advertisement call","Finistère, Brittany","2017-03-01","Olivier SWIFT","CC BY-NC-SA 4.0",47.819,20.0],["1082672",5,"call","","Charente, Nouvelle-Aquitaine","2026-02-20","Cedric Mroczko","CC BY-NC-SA 4.0",68.819,20.0],["1082674",5,"call","","Charente, Nouvelle-Aquitaine","2026-02-21","Cedric Mroczko","CC BY-NC-SA 4.0",89.819,8.0],["1157523",6,"song","advertisement call","Centre-Val de Loire, Brenne","2026-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1156501",6,"song","advertisement call","Le Mans, Jardin des Plantes","2026-06-21","SWIFT Olivier","CC BY-NC 4.0",21.0,16.278],["1156500",6,"song","advertisement call","Le Mans, Jardin des Plantes","2026-06-21","SWIFT Olivier","CC BY-NC 4.0",38.278,16.228],["1138672",6,"song","advertisement call","Yvelines, Île-de-France","2026-05-11","Olivier SWIFT","CC BY-NC-SA 4.0",55.506,20.0],["896406",6,"call","territorial call","Alpes-de-Haute-Provence, Provence-Alpes-Côte d'Azur","2024-04-15","Fabrice Schmitt","CC BY-NC-SA 4.0",76.506,20.0],["896405",6,"call","territorial call","Alpes-de-Haute-Provence, Provence-Alpes-Côte d'Azur","2024-04-15","Fabrice Schmitt","CC BY-NC-SA 4.0",97.506,20.0],["1012056",7,"song","advertisement call","Hautes-Pyrénées, Occitanie","2025-06-22","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1012053",7,"song","advertisement call","Hautes-Pyrénées, Occitanie","2025-06-22","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["949884",7,"song","advertisement call","Deux-Sèvres, Nouvelle-Aquitaine","2010-04-25","Olivier SWIFT, Pierre GRILLET","CC BY-NC-SA 4.0",42.0,5.095],["949882",7,"song","advertisement call","F81 - SENOUILLAC, La Maurenie","2007-07-07","Olivier SWIFT, Blandine DELENATTE","CC BY-NC-SA 4.0",48.095,20.0],["893214",7,"call","territorial call","Aude, Occitanie","2020-07-15","Tanguy Loïs","CC BY-SA 4.0",69.095,20.0],["1140126",7,"call","territorial call","Côte-d'Or, Bourgogne-Franche-Comté","2026-06-01","Noah Telang","CC BY-NC-SA 4.0",90.095,20.0],["894130",8,"song","advertisement call","Yonne, Bourgogne-Franche-Comté","2022-06-02","Tristan Guillebot de Nerville","CC BY-NC-SA 4.0",0.0,20.0],["894129",8,"song","advertisement call","Yonne, Bourgogne-Franche-Comté","2022-06-03","Tristan Guillebot de Nerville","CC BY-NC-SA 4.0",21.0,20.0],["951686",8,"song","advertisement call","Indre, Centre-Val de Loire","2021-06-17","Olivier SWIFT","CC BY-NC-SA 4.0",42.0,20.0],["915246",8,"call","","Hautes-Alpes, Provence-Alpes-Côte d'Azur","2007-07-01","Cedric Mroczko","CC BY-NC-SA 4.0",63.0,15.5],["915245",8,"call","","Hautes-Alpes, Provence-Alpes-Côte d'Azur","2007-07-01","Cedric Mroczko","CC BY-NC-SA 4.0",79.5,15.5],["1139218",8,"song","advertisement call, amplexus call","Jura, Bourgogne-Franche-Comté","2026-05-29","Gautier Laurent","CC BY-NC-SA 4.0",96.0,20.0],["1001996",9,"song","advertisement call","Hode, estacade NW","2017-05-07","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1001995",9,"song","advertisement call","Hode, estacade NW","2017-05-07","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["884127",9,"song","advertisement call","Tarn, Occitanie","2024-03-23","Cedric Mroczko","CC BY-NC-SA 4.0",42.0,20.0],["883373",9,"song","advertisement call","Tarn, Occitanie","2024-03-18","Cedric Mroczko","CC BY-NC-SA 4.0",63.0,20.0],["987180",9,"call","aberrant","Seine-Maritime, Normandy","2025-04-08","Le Louaver Manuel","CC BY-NC-SA 4.0",84.0,6.418],["987179",9,"call","territorial call","Seine-Maritime, Normandy","2025-04-09","Le Louaver Manuel","CC BY-NC-SA 4.0",91.418,20.0],["1103834",10,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-27","Cedric Mroczko","CC BY-NC-SA 4.0",0.0,20.0],["1001883",10,"call","uncertain","Candelaria, Pinar del Rio (Cuba)","2025-04-14","Lionel FREDERIC","CC BY-NC-SA 4.0",21.0,10.596],["899237",10,"song","advertisement call","Aransas National Wildlife Refuge; Rail Trail Bridge (États-Unis)","2018-03-24","Chris Harrison","CC BY-NC-SA 4.0",32.596,14.06],["961812",10,"song","advertisement call","Palmyra, NJ (États-Unis)","2010-05-23","Paul Driver","CC BY-NC-SA 4.0",47.656,19.38],["883640",10,"song","advertisement call","Croton, New York (États-Unis)","2014-05-04","Daniel Parker","CC BY-NC-SA 4.0",68.036,15.787],["1161563",10,"song","advertisement call","Karlsruhe, Baden-Württemberg (Allemagne)","2025-06-19","Marit Kasten","CC BY-NC-SA 4.0",84.823,20.0],["1156477",11,"song","advertisement call","Brenne, étang Chérine","2026-05-17","SWIFT Olivier","CC BY-NC 4.0",0.0,7.328],["1156476",11,"song","advertisement call","Brenne, étang Chérine","2026-05-17","SWIFT Olivier","CC BY-NC 4.0",8.328,10.459],["1098891",11,"song","advertisement call","Normandy, MSH072","2017-06-14","Olivier SWIFT","CC BY-NC 4.0",19.788,20.0],["1098890",11,"song","advertisement call","Normandy, MSH072","2017-06-14","Olivier SWIFT","CC BY-NC 4.0",40.788,13.218],["1152341",11,"call","territorial call","Manche, Normandy","2026-06-10","Le Louaver Manuel","CC BY-NC-SA 4.0",55.005,20.0],["1098889",11,"song","advertisement call","Normandy, MSH072","2017-06-14","Olivier SWIFT","CC BY-NC 4.0",76.005,15.04],["1156473",12,"song","advertisement call","Clavados, Maizet (14) Les Prés","2026-06-17","SWIFT Olivier","CC BY-NC 4.0",0.0,20.0],["1156472",12,"song","advertisement call","Clavados, Maizet (14) Les Prés","2026-06-17","SWIFT Olivier","CC BY-NC 4.0",21.0,20.0],["1105227",12,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2011-07-05","Olivier SWIFT","CC BY-NC-SA 4.0",42.0,20.0],["1099110",12,"song","advertisement call","Normandy, Vanne B","2017-06-16","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,20.0],["1139534",12,"call","territorial call","Somme, Hauts-de-France","2026-05-30","Noé Ferrari","CC BY 4.0",84.0,20.0],["920648",12,"call","","Indre-et-Loire, Centre-Val de Loire","2024-07-13","Cedric Mroczko","CC BY-NC-SA 4.0",105.0,20.0],["1105221",13,"song","advertisement call","Pyrénées-Orientales, Occitanie","2022-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,10.04],["1105219",13,"song","advertisement call","Pyrénées-Orientales, Occitanie","2022-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",11.04,20.0],["1101383",13,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",32.04,7.42],["893218",13,"call","territorial call","Bouches-du-Rhône, Provence-Alpes-Côte d'Azur","2021-05-19","Tanguy Loïs","CC BY-SA 4.0",40.46,20.0],["537286",13,"song","advertisement call","Étang de Crey, Camargue","2017-02-26","Stanislas Wroza","CC BY-NC-SA 4.0",61.46,9.43],["537285",13,"call","","Étang de Crey, Camargue","2017-02-26","Stanislas Wroza","CC BY-NC-SA 4.0",71.89,20.0],["1083402",14,"song","advertisement call","Occitanie, mare pédagogoique","2026-02-25","Olivier SWIFT, Ronan LATTUGA","CC BY-NC-SA 4.0",0.0,20.0],["1083401",14,"song","advertisement call","Occitanie, mare pédagogoique","2026-02-25","Olivier SWIFT, Ronan LATTUGA","CC BY-NC-SA 4.0",21.0,20.0],["1080212",14,"song","advertisement call","Bretagne, étang sud","2026-02-13","Olivier SWIFT","CC BY-NC-SA 4.0",42.0,20.0],["1080211",14,"song","advertisement call","Bretagne, étang sud","2026-02-13","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,17.68],["1083400",14,"song","advertisement call","Occitanie, mare pédagogoique","2026-02-25","Olivier SWIFT, Ronan LATTUGA","CC BY-NC-SA 4.0",81.68,20.0],["1080210",14,"song","advertisement call","Bretagne, étang sud","2026-02-13","Olivier SWIFT","CC BY-NC-SA 4.0",102.68,7.847],["537278",15,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",0.0,20.0],["537277",15,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",21.0,20.0],["949865",15,"song","advertisement call","Moselle, Grand Est","2016-04-14","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",42.0,20.0],["949858",15,"song","advertisement call","Moselle, Grand Est","2016-04-14","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",63.0,20.0],["537276",15,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",84.0,20.0],["1102720",15,"song","advertisement call, call","Haute-Corse, Corse","2026-04-15","Gautier Laurent","CC BY-NC-SA 4.0",105.0,20.0],["889788",16,"song","advertisement call","Nord, Hauts-de-France","2008-03-30","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,15.56],["889676",16,"song","advertisement call","Nord, Hauts-de-France","2008-03-30","Olivier SWIFT","CC BY-NC-SA 4.0",16.56,10.0],["883485",16,"song","advertisement call","Nord, Hauts-de-France","2023-03-25","Stanislas Wroza","CC BY-NC-SA 4.0",27.56,20.0],["883486",16,"song","advertisement call","Nord, Hauts-de-France","2023-03-25","Stanislas Wroza","CC BY-NC-SA 4.0",48.56,20.0],["889791",16,"song","advertisement call","Nord, Hauts-de-France","2008-03-30","Olivier SWIFT","CC BY-NC-SA 4.0",69.56,20.0],["883487",16,"song","advertisement call","Nord, Hauts-de-France","2023-03-25","Stanislas Wroza","CC BY-NC-SA 4.0",90.56,20.0],["1191718",17,"call","territorial call","Gironde, Nouvelle-Aquitaine","2026-04-30","Louis Marsaud","CC BY-NC-SA 4.0",0.0,8.84],["1101380",17,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",9.84,20.0],["1101376",17,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",30.84,20.0],["1191719",17,"call","territorial call","Gironde, Nouvelle-Aquitaine","2026-04-30","Louis Marsaud","CC BY-NC-SA 4.0",51.84,17.03],["1101378",17,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",69.87,20.0],["1095883",17,"song","advertisement call","Pontevedra, Galicia (Espagne)","2026-04-03","Jacobo Ramil Millarengo","CC BY-NC-SA 4.0",90.87,20.0],["949838",18,"song","advertisement call","Corse-du-Sud, Corsica","2012-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["537274",18,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",21.0,20.0],["537273",18,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",42.0,20.0],["949844",18,"song","advertisement call","Haute-Corse, Corse","2014-04-05","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,20.0],["537271",18,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",84.0,13.2],["949840",18,"song","advertisement call","Corse-du-Sud, Corsica","2012-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",98.2,20.0],["949827",19,"song","advertisement call","Moselle, Grand Est","2016-04-12","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",0.0,20.0],["949826",19,"song","advertisement call","Moselle, Grand Est","2016-04-12","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",21.0,20.0],["949821",19,"song","advertisement call","Moselle, Grand Est","2016-04-12","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",42.0,20.0],["1178209",19,"song","advertisement call","Milicz County, Lower Silesian Voivodeship (Pologne)","2017-05-15","Adam Gruszczyński","CC BY-NC-SA 4.0",63.0,20.0],["902460",19,"song","advertisement call","Powiat milicki, Województwo dolnośląskie (Pologne)","2017-04-15","Adam Gruszczyński","CC BY-NC-SA 4.0",84.0,20.0],["894583",19,"song","advertisement call","Powiat grajewski, Województwo podlaskie (Pologne)","2009-04-09","Lars Lachmann","CC BY-NC-SA 4.0",105.0,20.0],["979364",20,"song","territorial call, Mating call of varius males under water, also some Pelodytes in background","Barcelona, Catalonia (Espagne)","2025-03-10","Carles Martorell Gendra","CC BY-NC-SA 4.0",0.0,20.0],["1002966",20,"call","distress call","Salamanca, Castilla y León (Espagne)","2025-03-20","João Ferreira Tomás","CC BY-NC-SA 4.0",21.0,6.51],["1105231",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1105230",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["883384",21,"song","advertisement call","Bouches-du-Rhone, Provence-Alpes-Côte d'Azur","2012-06-18","Cedric Mroczko","CC BY-NC-SA 4.0",42.0,20.0],["1105233",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,20.0],["1105232",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",84.0,20.0],["883006",22,"call","","Amapá, Serra do Navio (Brésil)","1988-11-10","M.S. Hoogmoed","CC BY 4.0",0.0,20.0],["883007",22,"call","","Amapá, Porot de Santana (Brésil)","1988-11-22","M.S. Hoogmoed","CC BY 4.0",21.0,20.0],["883005",22,"call","","Amapá, Serra do Navio (Brésil)","1988-11-08","M.S. Hoogmoed","CC BY 4.0",42.0,20.0]]};
-const LVL = [null,
-  {name:"Débutant", d:"Les grenouilles, crapauds et rainettes les plus répandus", c:"var(--l1)"},
-  {name:"Intermédiaire", d:"Le complexe des grenouilles vertes et les espèces jumelles", c:"var(--l2)"},
-  {name:"Confirmé", d:"Espèces rares ou localisées : pélobates, Corse, hybride, xénope", c:"var(--l3)"}];
-const SP = DATA.sp.map((s,i)=>({i,fr:s[0],sci:s[1],fam:s[2],lvl:s[3],recs:[]}));
-const REC = DATA.rec.map(r=>({xc:r[0],sp:SP[r[1]],kind:r[2],type:r[3],loc:r[4],date:r[5],rec:r[6],lic:r[7],t0:r[8],dur:r[9]}));
-const RBY = Object.fromEntries(REC.map(r=>[r.xc,r]));
+"use strict";
+const G=window.DATA, GRP=G.grp;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=n=>Number(n).toLocaleString('fr-FR');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const mmss=t=>{if(!isFinite(t))return '–:––';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>';
+const LV=[null,{n:'Débutant',c:'var(--l1)'},{n:'Intermédiaire',c:'var(--l2)'},{n:'Confirmé',c:'var(--l3)'}];
+const KIND={song:G.kindSong,call:G.kindCall,drum:'Tambourinage',other:'Autre son'};
+/* ---------- données ---------- */
+const SP=G.sp.map((s,i)=>({i,fr:s.fr,sci:s.sci,fam:s.fam,lvl:s.lvl,f:s.f,ph:s.ph||[],grid:s.grid||[],nfr:s.nfr||0,tx:s.tx,sl:s.sl,recs:[]}));
+const BYSCI=Object.fromEntries(SP.map(s=>[s.sci,s]));
+const REC=G.rec.map(r=>({xc:r[0],sp:SP[r[1]],kind:r[2],type:r[3],loc:r[4],date:r[5],rec:r[6],lic:r[7],t0:r[8],dur:r[9]}));
 REC.forEach(r=>r.sp.recs.push(r));
+const RBY=Object.fromEntries(REC.map(r=>[r.xc,r]));
+SP.forEach(s=>s.sos=(s.f.sos||[]).map(x=>BYSCI[x]).filter(Boolean));
 const FAMS=[...new Set(SP.map(s=>s.fam))].sort((a,b)=>a.localeCompare(b,'fr'));
-const $=s=>document.querySelector(s);
-const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
-const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>';
-const store={get(k,d){try{const v=localStorage.getItem('amphfr.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('amphfr.'+k,JSON.stringify(v))}catch(e){}}};
-const KIND_FR={song:"Chant nuptial",call:"Autre cri",drum:"Tambourinage",other:"Autre vocalise"};
-const KIND_S={song:"chant",call:"cri",drum:"tamb.",other:"autre"};
-function typeFr(t){
-  const m={"advertisement call":"chant nuptial","release call":"cri de relâche","distress call":"cri de détresse","social calls":"cris sociaux","unusual call":"cri inhabituel","aberrant":"atypique","song":"chant","call":"cri","alarm call":"cri d'alarme","flight call":"cri en vol","begging call":"cri de quémande","drumming":"tambourinage","subsong":"chant d'ébauche","duet":"duo","dawn song":"chant de l'aube","nocturnal flight call":"cri nocturne en vol","territorial call":"cri territorial","contact call":"cri de contact","juvenile":"juvénile","adult":"adulte","male":"mâle","female":"femelle","imitation":"imitation","wing sound":"bruit d'ailes","courtship song":"chant nuptial","display song":"chant de parade","uncertain":"?"};
-  return (t||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).map(x=>m[x]||x).join(', ');
-}
-function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-function mmss(t){if(!isFinite(t))return '–:––';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function genus(s){return s.sci.split(' ')[0]}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-$('#brandn').textContent=SP.length+' espèces · '+REC.length+' sons';
-
-/* ---------- audio (lecteur HTML5) + spectrogramme facultatif ---------- */
-const au=new Audio(); au.preload='auto';
+const photo=(s,k=0)=>s.ph[k]?'photos/'+s.ph[k].f:'';
+const thumb=(s)=>photo(s,0);
+const typeFr=t=>{const m=G.typeMap;return (t||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).map(x=>m[x]||x).join(', ')};
+/* ---------- stockage ---------- */
+const KEY='chants.'+GRP+'.';
+const store={get(k,d){try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({level:1,kind:'all',diff:'hard',len:'20',focus:false},store.get('set',{}));
+const saveS=()=>store.set('set',S);
+let STATS=store.get('stats',{}), CONF=store.get('conf',{}), BEST=store.get('best',{});
+function record(sp,ok,given){const k=sp.sci;STATS[k]=STATS[k]||[0,0];STATS[k][0]++;if(ok)STATS[k][1]++;
+  if(!ok&&given&&given.sci){const c=sp.sci+'|'+given.sci;CONF[c]=(CONF[c]||0)+1}
+  store.set('stats',STATS);store.set('conf',CONF)}
+const rate=s=>{const t=STATS[s.sci];return t?t[1]/t[0]:null};
+/* ---------- audio ---------- */
+const au=new Audio();au.preload='auto';
 let actx=null,analyser=null,freq=null,graphTried=false,owner=null,seg=null,playing=false,unlocked=false;
-const urls={};
-const SILENT="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
-const pending={};
+const urls={},pending={};
+const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 function packUrl(i){
   if(urls[i])return Promise.resolve(urls[i]);
   if(!pending[i])pending[i]=fetch('sons/'+String(i).padStart(3,'0')+'.mp3').then(r=>{if(!r.ok)throw new Error('son introuvable ('+r.status+')');return r.blob()})
     .then(b=>urls[i]=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})))
-    .catch(e=>{delete pending[i];throw /introuvable/.test(e.message)?e:new Error("pas de connexion, et ce son n'est pas encore téléchargé. Sur l'accueil de l'appli, téléchargez ce niveau pour l'utiliser hors connexion.")});
+    .catch(e=>{delete pending[i];throw /introuvable/.test(e.message)?e:new Error("pas de connexion, et ce son n'est pas encore téléchargé. Sur l'accueil de l'appli, téléchargez ce niveau.")});
   return pending[i];
 }
 function ensureGraph(){
   if(graphTried){if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});return}
   graphTried=true;
   try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();
-    const hook=()=>{if(analyser)return;try{const src=actx.createMediaElementSource(au);const an=actx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
-      src.connect(an);an.connect(actx.destination);freq=new Uint8Array(an.frequencyBinCount);analyser=an}catch(e){}};
+    const hook=()=>{if(analyser)return;try{const src=actx.createMediaElementSource(au);const an=actx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;src.connect(an);an.connect(actx.destination);freq=new Uint8Array(an.frequencyBinCount);analyser=an}catch(e){}};
     if(actx.state==='running')hook();else actx.resume().then(()=>{if(actx.state==='running')hook()}).catch(()=>{});
   }catch(e){actx=null}
 }
-function showErr(e){
-  if(!e||e.name==='AbortError')return;
-  let el=document.getElementById('aerr');
-  if(!el){el=document.createElement('div');el.id='aerr';el.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);border-radius:10px;padding:10px 14px;z-index:20;max-width:90vw;font-weight:600';document.body.appendChild(el)}
-  el.textContent='Lecture impossible : '+(e.message||e.name||e);clearTimeout(el._t);el._t=setTimeout(()=>el.remove(),7000);
-}
-au.addEventListener('playing',()=>{playing=true;syncButtons()});
-au.addEventListener('pause',()=>{playing=false;syncButtons()});
-au.addEventListener('ended',()=>{playing=false;if(seg)seg.done=true;syncButtons()});
-au.addEventListener('error',()=>{if(au.getAttribute('src')&&au.getAttribute('src')!==SILENT)showErr(new Error('format audio non lu par ce navigateur'))});
+function toast(m){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=m;clearTimeout(el._t);el._t=setTimeout(()=>el.remove(),7000)}
+function showErr(e){if(!e||e.name==='AbortError')return;toast('Lecture impossible : '+(e.message||e.name))}
+au.addEventListener('playing',()=>{playing=true;if(Q&&owner==='quiz')Q.loading=false;sync()});
+au.addEventListener('pause',()=>{playing=false;sync()});
+au.addEventListener('ended',()=>{playing=false;if(seg)seg.done=true;sync()});
 setInterval(()=>{
   if(seg&&!au.paused&&au.currentTime>=seg.t0+seg.dur){au.pause();seg.done=true}
-  if(owner==='quiz'&&seg)$('#tcur').textContent=mmss(rel());
-},40);
-function rel(){if(!seg)return 0;return Math.max(0,Math.min(seg.dur,au.currentTime-seg.t0))}
-function setAndPlay(u,my,p){
-  const t=my.t0+p;
-  if(au.getAttribute('src')!==u){
-    au.muted=true; au.src=u;
+  if(seg){const p=rel()/seg.dur;$$('[data-prog="'+seg.xc+'"]').forEach(d=>d.style.width=(p*100)+'%');
+    const tc=$('#tcur');if(tc&&owner==='quiz')tc.textContent=mmss(rel())}
+},60);
+const rel=()=>seg?Math.max(0,Math.min(seg.dur,au.currentTime-seg.t0)):0;
+function setAndPlay(u,my,p){const t=my.t0+p;
+  if(au.getAttribute('src')!==u){au.muted=true;au.src=u;
     au.addEventListener('loadedmetadata',()=>{try{au.currentTime=t}catch(e){}},{once:true});
-    au.addEventListener('seeked',()=>{au.muted=false},{once:true});
-    au.play().catch(showErr);
-  } else {try{au.currentTime=t}catch(e){} au.muted=false; au.play().catch(showErr)}
-}
-function startAt(p){
-  const my=seg; my.done=false;
-  const u=urls[my.sp];
+    au.addEventListener('seeked',()=>{au.muted=false},{once:true});au.play().catch(showErr)}
+  else{try{au.currentTime=t}catch(e){}au.muted=false;au.play().catch(showErr)}}
+function startAt(p){const my=seg;my.done=false;const u=urls[my.sp];
   if(u){setAndPlay(u,my,p);return}
   if(!unlocked){unlocked=true;au.src=SILENT;au.play().catch(()=>{})}
-  packUrl(my.sp).then(u=>{if(seg===my)setAndPlay(u,my,p)}).catch(showErr);
+  packUrl(my.sp).then(u=>{if(seg===my)setAndPlay(u,my,p)}).catch(showErr)}
+function play(xc,who){ensureGraph();const r=RBY[xc];
+  if(owner===who&&seg&&seg.xc===xc){if(playing)au.pause();else{const p=(seg.done||rel()>=seg.dur-0.05)?0:rel();if(p===0&&who==='quiz')clearSpec();startAt(p)}return}
+  au.pause();owner=who;seg={xc,sp:r.sp.i,t0:r.t0,dur:r.dur};
+  if(who==='quiz'){clearSpec();const td=$('#tdur');if(td)td.textContent=mmss(r.dur)}
+  sync();startAt(0)}
+function stopAll(){au.pause();owner=null;seg=null;playing=false;sync()}
+const preload=r=>{if(r)packUrl(r.sp.i).catch(()=>{})};
+function sync(){
+  $$('[data-play]').forEach(b=>{const on=owner===b.dataset.play&&playing;b.classList.toggle('on',on);const ic=b.querySelector('.ic')||b;if(ic.dataset.st!==String(on)){ic.dataset.st=on;ic.innerHTML=on?PAUSE:PLAY}});
 }
-function play(xc,who){
-  ensureGraph(); const r=RBY[xc];
-  if(owner===who&&seg&&seg.xc===xc){
-    if(playing){au.pause()} else {const p=(seg.done||rel()>=seg.dur-0.05)?0:rel(); if(p===0&&who==='quiz')clearSpec(); startAt(p)}
-    return }
-  au.pause(); owner=who; seg={xc,sp:r.sp.i,t0:r.t0,dur:r.dur};
-  if(who==='quiz'){clearSpec();$('#tdur').textContent=mmss(r.dur);$('#tcur').textContent='0:00'}
-  syncButtons(); startAt(0);
+/* spectrogramme */
+let cv=null,cx=null;
+function clearSpec(){if(!cx)return;cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--spec')||'#111';cx.fillRect(0,0,cv.width,cv.height)}
+const col=v=>{const t=v/255;return `rgb(${Math.min(255,Math.max(0,(t-.45)*2.2*255))|0},${Math.min(255,t*1.5*255)|0},${(Math.min(255,Math.max(0,(t-.8)*5*255)+t*60))|0})`};
+(function loop(){requestAnimationFrame(loop);
+  if(!cx||!analyser||owner!=='quiz'||!playing||!seg)return;
+  analyser.getByteFrequencyData(freq);const W=cv.width,H=cv.height,D=seg.dur;const x=Math.floor(rel()/D*W),w=Math.max(2,Math.ceil(W/(D*60)));
+  const maxBin=Math.floor(12000/(actx.sampleRate/2)*freq.length);
+  for(let y=0;y<H;y+=2){cx.fillStyle=col(freq[Math.floor((1-y/H)*maxBin)]);cx.fillRect(x,y,w,2)}})();
+/* ---------- jeux ---------- */
+const GAMES=[
+ {id:'qcm',n:'Quatre choix',d:'Un son, quatre espèces qui se ressemblent. Une seule est la bonne.',k:'Pour apprendre',ic:'<rect x="3" y="3" width="11" height="11" rx="3" fill="currentColor"/><rect x="18" y="3" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="18" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="18" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>'},
+ {id:'libre',n:'Réponse libre',d:'Un son, vous tapez le nom. Aucune proposition, comme sur le terrain.',k:'Le vrai test',ic:'<path d="M5 26h22M8 20 22 6l4 4-14 14H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'},
+ {id:'sosies',n:'Duel de sosies',d:'Deux espèces faciles à confondre, à vous de trancher à l’oreille.',k:'Affûter l’oreille',ic:'<circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="21" cy="16" r="8" fill="currentColor" opacity=".55"/>'},
+ {id:'bonson',n:'Le bon son',d:'On vous donne l’espèce : retrouvez son chant parmi trois sons.',k:'À l’envers',ic:'<path d="M4 16h3l3-8 4 16 4-12 3 6h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'},
+ {id:'chrono',n:'Contre-la-montre',d:'60 secondes, quatre choix, le plus de bonnes réponses possible. Le chrono s’arrête pendant le chargement.',k:'Réflexes',ic:'<circle cx="16" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 18v-6M12 3h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
+ {id:'survie',n:'Survie',d:'Quatre choix, trois vies. Jusqu’où irez-vous ?',k:'Série record',ic:'<path d="M16 28S4 20 4 11.5A6 6 0 0 1 16 8a6 6 0 0 1 12 3.5C28 20 16 28 16 28z" fill="currentColor"/>'}
+];
+const poolSp=()=>SP.filter(s=>s.lvl<=S.level);
+const recOk=r=>S.kind==='all'||(S.kind==='song'?r.kind==='song':r.kind!=='song');
+function renderJouer(){
+  const P=SP.filter(s=>s.ph.length&&s.lvl===1);const h=shuffle(P.slice()).slice(0,3);
+  $('#hero-ph').innerHTML=h.map(s=>`<img src="${photo(s)}" alt="">`).join('');
+  $('#hero-p').textContent=`${SP.length} espèces, ${fmt(REC.length)} sons enregistrés en France sur Xeno-canto. Six jeux, des fiches illustrées et le suivi de vos progrès.`;
+  $('#levels').innerHTML=[1,2,3].map(l=>{const n=SP.filter(s=>s.lvl<=l);return `<button class="lvl" style="--c:${LV[l].c}" data-l="${l}" aria-pressed="${S.level==l}">
+    <b><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${LV[l].n}</b><span>${esc(G.lvlDesc[l-1])}</span><em>${n.length} espèces · ${fmt(n.reduce((a,s)=>a+s.recs.length,0))} sons</em></button>`}).join('');
+  $$('.lvl').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;saveS();renderJouer()});
+  $('#lvl-n').textContent='chaque niveau reprend le précédent';
+  $('#games').innerHTML=GAMES.map(g=>`<button class="game" data-g="${g.id}"><span class="ic"><svg viewBox="0 0 32 32">${g.ic}</svg></span><b>${g.n}</b><span>${g.d}</span><i>${g.k}${BEST[g.id+S.level]!=null?' · record '+BEST[g.id+S.level]:''}</i></button>`).join('');
+  $$('.game').forEach(b=>b.onclick=()=>start(b.dataset.g));
+  const row=(lab,key,opts)=>`<div class="row"><span>${lab}</span><div class="chips">${opts.map(([v,t])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${String(S[key])===v}">${t}</button>`).join('')}</div></div>`;
+  $('#sets').innerHTML=row('Sons','kind',[['all',G.kindAll],['song',G.kindSongOnly],['call',G.kindCallOnly]])+
+    row('Propositions','diff',[['hard','Espèces proches'],['easy','Au hasard']])+
+    row('Longueur des séries','len',[['10','10'],['20','20'],['40','40'],['sp','Toutes les espèces du niveau']])+
+    row('Insister sur mes erreurs','focus',[['false','Non'],['true','Oui']]);
+  $$('#sets .chip').forEach(b=>b.onclick=()=>{const k=b.dataset.k;let v=b.dataset.v;if(k==='focus')v=v==='true';S[k]=v;saveS();renderJouer()});
 }
-function stopAll(){au.pause();owner=null;seg=null;playing=false;syncButtons()}
-function preload(r){if(r)packUrl(r.sp.i).catch(()=>{})}
-function syncButtons(){
-  const qp=$('#qplay'); const on=owner==='quiz'&&playing;
-  qp.innerHTML=on?ICON_PAUSE:ICON_PLAY; qp.setAttribute('aria-label',on?'Pause':'Écouter le son');
-  document.querySelectorAll('.mini').forEach(b=>{const p=owner==='lib:'+b.dataset.xc&&playing;b.classList.toggle('on',p);b.querySelector('span.ic').innerHTML=p?ICON_PAUSE:ICON_PLAY});
-  document.querySelectorAll('.fbplay').forEach(b=>{const p=owner===b.dataset.who&&playing;b.firstElementChild.innerHTML=p?ICON_PAUSE:ICON_PLAY});
+let Q=null;
+function seriesLen(pool){return S.len==='sp'?pool.length:+S.len}
+function buildList(pool,n){
+  // un son différent à chaque question ; chaque espèce une fois tant que possible
+  const by={};pool.forEach(s=>{const rs=shuffle(s.recs.filter(recOk));if(rs.length)by[s.i]=rs});
+  let sps=Object.keys(by).map(Number);
+  const w=i=>{if(!S.focus)return Math.random();const r=rate(SP[i]);return Math.random()*(r==null?0.7:0.25+r)};
+  sps.sort((a,b)=>w(a)-w(b));
+  const list=[];let round=0;
+  while(list.length<n){let added=false;for(const i of sps){if(list.length>=n)break;if(by[i][round]){list.push(by[i][round]);added=true}}if(!added)break;round++}
+  return list;
 }
-const cv=$('#spec'),cx=cv.getContext('2d');
-function clearSpec(){cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--spec-bg')||'#111';cx.fillRect(0,0,cv.width,cv.height)}
-clearSpec();
-function colour(v){ // 0..255 -> palette sombre -> vert -> jaune -> blanc
-  const t=v/255; const r=Math.min(255,Math.max(0,(t-.45)*2.2*255)); const g=Math.min(255,t*1.5*255); const b=Math.min(255,Math.max(0,(t-.8)*5*255)+t*60);
-  return `rgb(${r|0},${g|0},${b|0})`;
-}
-function drawLoop(){
-  requestAnimationFrame(drawLoop);
-  if(!analyser||owner!=='quiz'||!playing||!seg)return;
-  analyser.getByteFrequencyData(freq);
-  const W=cv.width,H=cv.height; const D=seg.dur; const x=Math.floor(rel()/D*W); const w=Math.max(2,Math.ceil(W/(D*60)));
-  const ny=actx.sampleRate/2; const maxBin=Math.floor(12000/ny*freq.length);
-  for(let y=0;y<H;y+=2){const b=Math.floor((1-y/H)*maxBin);cx.fillStyle=colour(freq[b]);cx.fillRect(x,y,w,2)}
-}
-drawLoop();
-
-/* ---------- réglages ---------- */
-const S=Object.assign({level:1,kind:'all',mode:'qcm',diff:'hard',len:'sp'},store.get('set',{}));
-function segInit(id,key){
-  const el=$(id);
-  el.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===S[key]);
-    b.onclick=()=>{S[key]=b.dataset.v;store.set('set',S);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));summ();if(key!=='mode'&&key!=='diff')newSeries();else render()}});
-}
-segInit('#seg-kind','kind');segInit('#seg-mode','mode');segInit('#seg-diff','diff');segInit('#seg-len','len');
-function summ(){$('#setsum').textContent=[{all:'Chants et cris',song:'Chants',call:'Cris'}[S.kind],S.mode==='qcm'?'4 propositions':'Saisie libre',S.diff==='hard'?'espèces proches':'au hasard',(S.len==='sp'?'toutes les espèces':S.len+' sons')].join(' · ')}
-summ();
-function poolSp(level){return SP.filter(s=>s.lvl<=level)}
-function renderLevels(){
-  const best=store.get('best',{});
-  $('#levels').innerHTML=[1,2,3].map(l=>{
-    const n=poolSp(l).length; const L=LVL[l];
-    return `<button class="lvl" type="button" data-l="${l}" aria-pressed="${S.level==l}" style="--c:${L.c}">
-      <span class="t"><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${L.name}</span>
-      <span class="d">${L.d}</span>
-      <span class="n">${n} espèces · ${poolSp(l).reduce((a,s)=>a+s.recs.length,0)} sons</span>
-      ${best[l]!=null?`<span class="best">Meilleur score : ${best[l]} %</span>`:''}
-    </button>`}).join('');
-  $('#levels').querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;store.set('set',S);renderLevels();newSeries()});
-}
-
-/* ---------- quiz ---------- */
-let Q={};
-function recPool(){
-  return REC.filter(r=>r.sp.lvl<=S.level && (S.kind==='all' || (S.kind==='song'?r.kind==='song':r.kind!=='song')));
-}
-function newSeries(){
+function start(mode,opts={}){
   stopAll();
-  let pool=recPool();
-  // une espèce au plus une fois par série tant que possible
-  const bySp={}; shuffle(pool).forEach(r=>{(bySp[r.sp.i]=bySp[r.sp.i]||[]).push(r)});
-  const sps=shuffle(Object.keys(bySp)); const n=Math.min(S.len==='sp'?sps.length:+S.len,pool.length); const list=[];
-  let round=0; while(list.length<n){let added=false;for(const k of sps){if(list.length>=n)break;if(bySp[k][round]){list.push(bySp[k][round]);added=true}} if(!added)break; round++}
-  Q={list,pos:0,score:0,streak:0,answered:false,hint:0,missed:[],attempts:0};
-  render();
-}
-function cur(){return Q.list[Q.pos]}
-function distractors(r){
-  const pool=poolSp(S.level).filter(s=>s!==r.sp); let pick=[];
-  if(S.diff==='hard'){
-    const same=shuffle(pool.filter(s=>s.fam===r.sp.fam)); const gen=same.filter(s=>genus(s)===genus(r.sp));
-    pick=[...new Set([...gen,...same])].slice(0,3);
+  let pool=opts.pool||poolSp();
+  const g=GAMES.find(x=>x.id===mode);
+  Q={mode,g,pos:0,score:0,att:0,streak:0,lives:3,missed:[],ans:false,hint:0,used:new Set(),custom:!!opts.pool,t0:null,left:60,loading:false};
+  if(mode==='chrono'||mode==='survie'){Q.list=buildList(pool,9999);Q.endless=true}
+  else if(mode==='sosies'){
+    const pairs=[];const seen=new Set();
+    pool.forEach(s=>s.sos.forEach(o=>{if(pool.includes(o)){const k=[s.sci,o.sci].sort().join('|');if(!seen.has(k)){seen.add(k);pairs.push([s,o])}}}));
+    Q.pairs=shuffle(pairs);const n=Math.min(seriesLen(pool),pairs.length*2);Q.list=[];
+    const usedRec=new Set();let k=0;
+    while(Q.list.length<n&&k<n*4){const pr=Q.pairs[k%Q.pairs.length];k++;const s=pick(pr);const rs=shuffle(s.recs.filter(r=>recOk(r)&&!usedRec.has(r.xc)));if(!rs.length)continue;usedRec.add(rs[0].xc);Q.list.push(Object.assign({},rs[0],{pair:pr}))}
   }
-  const rest=shuffle(pool.filter(s=>!pick.includes(s)));
-  while(pick.length<3&&rest.length)pick.push(rest.pop());
-  return shuffle([r.sp,...pick]);
+  else if(mode==='bonson'){
+    const l=buildList(pool,seriesLen(pool));Q.list=l;
+  }
+  else Q.list=buildList(pool,seriesLen(pool));
+  if(!Q.list.length){toast('Pas assez de sons pour ce jeu avec ces réglages.');return}
+  location.hash='#partie';
+  $('#p-title').textContent=g.n+(opts.label?' · '+opts.label:'');
+  render();
+  if(mode==='chrono'){Q.timer=setInterval(()=>{if(!Q||Q.over||Q.loading)return;Q.left-=0.25;if(Q.left<=0){Q.left=0;finish()}else upd()},250)}
 }
+const cur=()=>Q&&Q.list[Q.pos];
+function distract(sp,n){
+  const pool=poolSp().filter(s=>s!==sp);let out=[];
+  if(S.diff==='hard'){out=shuffle(sp.sos.filter(s=>pool.includes(s)));const fam=shuffle(pool.filter(s=>s.fam===sp.fam&&!out.includes(s)));out=out.concat(fam)}
+  const rest=shuffle(pool.filter(s=>!out.includes(s)));out=out.concat(rest);
+  return out.slice(0,n);
+}
+function upd(){
+  if(!Q)return;
+  const end=Q.endless?'':' / '+Q.list.length;
+  $('#p-count').textContent=Q.mode==='chrono'?'⏱ '+Math.ceil(Q.left)+' s':'Question '+(Q.pos+1)+end;
+  $('#p-score').textContent=Q.score;
+  const ex=$('#p-extra');
+  if(Q.mode==='survie'){ex.hidden=false;ex.innerHTML='<span class="lives">'+'♥'.repeat(Q.lives)+'<span style="opacity:.25">'+'♥'.repeat(3-Q.lives)+'</span></span>'}
+  else if(Q.streak>=3){ex.hidden=false;ex.textContent='Série '+Q.streak}else ex.hidden=true;
+  $('#p-bar').style.width=(Q.mode==='chrono'?(1-Q.left/60):Q.endless?0:Q.pos/Q.list.length)*100+'%';
+}
+function playerHTML(){return `<div class="player"><button class="playbig" type="button" data-play="quiz" id="qplay" aria-label="Écouter"><span class="ic"></span></button>
+  <div class="spec"><canvas id="spec" width="900" height="236"></canvas><div class="ax"><span>12 kHz</span><span>8</span><span>4</span><span>0</span></div><div class="t"><span id="tcur">0:00</span><span id="tdur">–:––</span></div></div></div>
+  <div class="tools"><button class="btn" id="hintbtn" type="button">Indice</button><span class="hint" id="hint"></span></div>`}
 function render(){
-  const r=cur(); const body=$('#qdone');
-  $('#qbody').hidden=!r; body.hidden=!!r;
-  $('#score').textContent=Q.score;$('#streak').textContent=Q.streak;
-  if(!r){
-    const pct=Q.attempts?Math.round(Q.score/Q.attempts*100):0;
-    const best=store.get('best',{}); if(best[S.level]==null||pct>best[S.level]){best[S.level]=pct;store.set('best',best)}
-    $('#count').textContent='Série terminée · '+LVL[S.level].name; $('#pbar').style.width='100%';
-    const miss=[...new Map(Q.missed.map(m=>[m.sp.i,m])).values()];
-    body.innerHTML=`<div class="done"><div class="score">${Q.score} / ${Q.attempts} <span style="font-size:1rem;color:var(--muted)">(${pct} %)</span></div>
-      ${miss.length?`<div><b>À retravailler</b><ul class="miss">${miss.map(m=>`<li><button class="btn fbplay" data-who="miss:${m.xc}" data-xc="${m.xc}" type="button" aria-label="Écouter"><span>${ICON_PLAY}</span></button> ${esc(m.sp.fr)} <i class="sp" style="color:var(--muted)">${m.sp.sci}</i> <a href="#sonotheque" data-go="${m.sp.i}" style="color:var(--muted);font-size:.85rem">tous ses sons</a></li>`).join('')}</ul></div>`:'<div>Aucune erreur, bravo !</div>'}
-      <div><button class="btn primary" id="again" type="button">Nouvelle série</button></div></div>`;
-    $('#again').onclick=newSeries; bindFbPlay(body); bindGo(body); renderLevels(); return;
+  const r=cur();upd();
+  if(!r){finish();return}
+  const body=$('#p-body');
+  if(Q.mode==='bonson'){renderBonson(r);return}
+  if(!Q.ans){
+    body.innerHTML=playerHTML()+'<div class="ans" id="ans"></div><div id="fbk"></div>';
+    cv=$('#spec');cx=cv.getContext('2d');clearSpec();$('#tdur').textContent=mmss(r.dur);
+    $('#qplay').onclick=()=>play(r.xc,'quiz');
+    $('#hintbtn').onclick=()=>{if(Q.hint<3){Q.hint++;hint()}};hint();
+    const ans=$('#ans');
+    if(Q.mode==='libre'){
+      ans.innerHTML=`<form class="free" id="ff"><input id="fi" list="dl" autocomplete="off" placeholder="Nom français ou scientifique"><button class="btn pri">Valider</button></form><datalist id="dl">${poolSp().map(s=>`<option value="${esc(s.fr)}">`).join('')}</datalist>`;
+      $('#ff').onsubmit=e=>{e.preventDefault();const v=norm($('#fi').value);if(!v)return;const s=SP.find(s=>norm(s.fr)===v||norm(s.sci)===v);answer(s||{fr:$('#fi').value,sci:''})};
+    }else{
+      let opts;
+      if(Q.mode==='sosies'){opts=shuffle(r.pair.slice());}
+      else opts=shuffle([r.sp,...distract(r.sp,3)]);
+      Q.opts=opts;
+      const duo=Q.mode==='sosies';
+      ans.innerHTML=`<div class="choices ${duo?'duo':''}">${opts.map((s,k)=>duo?`<button class="choice" data-i="${s.i}"><img src="${photo(s)}" alt=""><span class="tx"><b>${esc(s.fr)}</b><small>${esc(s.sci)}</small></span></button>`:`<button class="choice" data-i="${s.i}"><span class="k">${k+1}</span><span><b>${esc(s.fr)}</b><small>${esc(s.sci)}</small></span></button>`).join('')}</div>`;
+      $$('.choice').forEach(b=>b.onclick=()=>answer(SP[+b.dataset.i]));
+    }
+    sync();
+    preload(Q.list[Q.pos+1]);
+    if(Q.mode==='chrono')Q.loading=true;
+    setTimeout(()=>{if(cur()===r&&!Q.ans)play(r.xc,'quiz')},250);
   }
-  $('#count').textContent=`Son ${Q.pos+1} / ${Q.list.length} · ${LVL[S.level].name}`;
-  $('#pbar').style.width=(Q.pos/Q.list.length*100)+'%';
-  $('#hint').textContent=Q.hint>=1?[KIND_FR[r.kind]+(r.type?' ('+typeFr(r.type)+')':''),Q.hint>=2?'groupe : '+r.sp.fam:'',Q.hint>=3?'initiale : '+r.sp.fr[0]+'…':''].filter(Boolean).join(' · '):'';
-  $('#hintbtn').disabled=Q.answered||Q.hint>=3;
-  const ans=$('#answer');
-  if(S.mode==='qcm'){
-    if(!Q.opts||Q.optsFor!==r){Q.opts=distractors(r);Q.optsFor=r}
-    ans.innerHTML='<div class="choices">'+Q.opts.map((s,i)=>`<button type="button" class="choice" data-i="${s.i}" ${Q.answered?'disabled':''}><span class="k">${i+1}</span><span><span class="nm">${esc(s.fr)}</span><span class="vn"><i class="sp">${s.sci}</i></span></span></button>`).join('')+'</div>';
-    ans.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(SP[+b.dataset.i]));
-    if(Q.answered){ans.querySelectorAll('.choice').forEach(b=>{const s=SP[+b.dataset.i];if(s===r.sp)b.classList.add('right');else if(s===Q.given)b.classList.add('wrong')})}
-  } else {
-    ans.innerHTML=`<form class="free" id="freef"><input id="freein" list="splist" autocomplete="off" placeholder="Nom français ou scientifique" ${Q.answered?'disabled':''}><button class="btn primary" ${Q.answered?'disabled':''}>Valider</button></form><datalist id="splist">${poolSp(S.level).map(s=>`<option value="${esc(s.fr)}">`).join('')}</datalist>`;
-    $('#freef').onsubmit=e=>{e.preventDefault();const v=norm($('#freein').value);if(!v)return;
-      const s=SP.find(s=>norm(s.fr)===v||norm(s.sci)===v)||{fr:$('#freein').value,sci:'',i:-1};answer(s)};
-    if(!Q.answered)setTimeout(()=>$('#freein')&&$('#freein').focus(),0);
+}
+function hint(){const r=cur();const h=$('#hint');if(!h)return;
+  h.textContent=Q.hint?[KIND[r.kind]+(r.type?' ('+typeFr(r.type)+')':''),Q.hint>=2?'groupe : '+r.sp.fam:'',Q.hint>=3?'initiale : '+r.sp.fr[0]+'…':''].filter(Boolean).join(' · '):'';
+  const b=$('#hintbtn');if(b)b.disabled=Q.hint>=3}
+function feedback(r,ok,given){
+  const s=r.sp,ph=s.ph[0];
+  return `<div class="fb ${ok?'':'ko'}">${ph?`<img src="${photo(s)}" alt="${esc(s.fr)}">`:'<div></div>'}<div class="tx">
+    <span class="v">${ok?'Bonne réponse !':'Raté'+(given&&given.fr?' — vous avez répondu '+esc(given.fr):'')}</span>
+    <span class="big">${esc(s.fr)} <span class="sp" style="font-size:1rem;font-weight:500;color:var(--mute)">${esc(s.sci)}</span></span>
+    <span class="meta">${KIND[r.kind]}${r.type&&typeFr(r.type)!==KIND[r.kind].toLowerCase()?' — '+esc(typeFr(r.type)):''} · ${esc(r.loc)} · ${esc(r.date)}</span>
+    <span class="meta">Son <a href="https://xeno-canto.org/${r.xc}" target="_blank" rel="noopener">XC${r.xc}</a> · ${esc(r.rec)} · ${esc(r.lic)}${ph?` — photo ${esc(ph.attr||'')}`:''}</span>
+    <span class="meta" style="color:var(--fg)">${esc(s.f.mn)}</span>
+    <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`}
+function answer(given){
+  if(Q.ans)return;const r=cur();Q.ans=true;Q.att++;
+  const ok=given===r.sp;record(r.sp,ok,given);
+  if(ok){Q.score++;Q.streak++}else{Q.streak=0;Q.missed.push(r);if(Q.mode==='survie')Q.lives--}
+  $$('.choice').forEach(b=>{b.disabled=true;const s=SP[+b.dataset.i];if(s===r.sp)b.classList.add('ok');else if(s===given)b.classList.add('ko')});
+  const fi=$('#fi');if(fi)fi.disabled=true;
+  if(Q.mode==='chrono'){upd();setTimeout(()=>{if(Q&&!Q.over)next()},ok?450:1100);if(!ok)$('#fbk').innerHTML=`<p class="note" style="padding:0 18px 14px">C'était : <b>${esc(r.sp.fr)}</b></p>`;return}
+  $('#fbk').innerHTML=feedback(r,ok,given);
+  $('#next').onclick=next;$('#tofiche').onclick=()=>{Q.keep=true};
+  upd();
+  if(Q.mode==='survie'&&Q.lives<=0){$('#next').textContent='Voir le résultat';$('#next').onclick=finish}
+}
+function next(){if(!Q)return;stopAll();Q.pos++;Q.ans=false;Q.hint=0;
+  if(Q.endless&&Q.pos>=Q.list.length){Q.list=Q.list.concat(buildList(poolSp(),9999))}
+  render();window.scrollTo({top:0,behavior:'smooth'})}
+function renderBonson(r){
+  const body=$('#p-body');const s=r.sp;
+  if(!Q.ans){
+    const others=distract(s,6).filter(o=>o.recs.some(recOk));
+    const ds=[];for(const o of others){if(ds.length>=2)break;const rr=shuffle(o.recs.filter(recOk))[0];if(rr)ds.push(rr)}
+    Q.trio=shuffle([r,...ds]);
+    body.innerHTML=`<div class="target">${s.ph[0]?`<img src="${photo(s)}" alt="">`:''}<div><div class="note">Trouvez le son de</div><h3>${esc(s.fr)}</h3><div class="sp note">${esc(s.sci)}</div></div></div>
+    <div class="ans"><div class="trio">${Q.trio.map((x,k)=>`<div class="snd" data-x="${x.xc}"><button class="pb" type="button" data-play="b${k}" aria-label="Écouter le son ${'ABC'[k]}"><span class="ic"></span></button><b>Son ${'ABC'[k]}</b><button class="btn pick" type="button" data-k="${k}">C'est lui</button></div>`).join('')}</div></div><div id="fbk"></div>`;
+    $$('.snd .pb').forEach((b,k)=>b.onclick=()=>play(Q.trio[k].xc,'b'+k));
+    $$('.snd .pick').forEach(b=>b.onclick=()=>{if(Q.ans)return;const x=Q.trio[+b.dataset.k];Q.ans=true;Q.att++;const ok=x===r;record(s,ok,ok?null:x.sp);
+      if(ok){Q.score++;Q.streak++}else{Q.streak=0;Q.missed.push(r)}
+      $$('.snd').forEach((d,k)=>{const y=Q.trio[k];if(y===r)d.classList.add('ok');else if(k===+b.dataset.k)d.classList.add('ko');d.insertAdjacentHTML('beforeend',`<small class="note" style="text-align:center">${esc(y.sp.fr)}</small>`);d.querySelector('.pick').disabled=true});
+      $('#fbk').innerHTML=feedback(r,ok,ok?null:x.sp);$('#next').onclick=next;upd()});
+    sync();preload(Q.trio[0]);preload(Q.trio[1]);preload(Q.trio[2]);
   }
-  const fb=$('#fb');
-  if(Q.answered){
-    const ok=Q.given===r.sp;
-    fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}"><span class="verdict">${ok?'Bonne réponse':'Raté'+(Q.given&&Q.given.fr?' — tu as répondu '+esc(Q.given.fr):'')}</span>
-      <span class="big">${esc(r.sp.fr)} <i class="sp" style="font-weight:600;font-size:1rem">${r.sp.sci}</i></span>
-      <span class="meta">${KIND_FR[r.kind]}${r.type&&typeFr(r.type)!==KIND_FR[r.kind].toLowerCase()?' — '+esc(typeFr(r.type)):''} · ${esc(r.loc)} · ${r.date}</span>
-      <span class="meta">Enregistrement <a href="https://xeno-canto.org/${r.xc}" target="_blank" rel="noopener">XC${r.xc}</a> de ${esc(r.rec)} · ${r.lic}</span>
-      <div class="row"><button class="btn primary" id="next" type="button">Suivant <span class="kbd">Entrée</span></button>
-      ${(()=>{const c={};return r.sp.recs.filter(x=>x!==r).map(x=>{c[x.kind]=(c[x.kind]||0)+1;return `<button class="btn fbplay" type="button" data-who="other:${x.xc}" data-xc="${x.xc}"><span>${ICON_PLAY}</span>${KIND_FR[x.kind]} ${c[x.kind]}</button>`}).join('')})()}</div></div>`;
-    $('#next').onclick=next; bindFbPlay(fb);
-  } else fb.innerHTML='';
-  syncButtons();
 }
-function bindFbPlay(root){root.querySelectorAll('.fbplay').forEach(b=>b.onclick=()=>play(b.dataset.xc,b.dataset.who))}
-function bindGo(root){root.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();goSp(+a.dataset.go)})}
-function answer(s){
-  if(Q.answered)return; const r=cur(); Q.answered=true; Q.given=s; Q.attempts++;
-  if(s===r.sp){Q.score++;Q.streak++}else{Q.streak=0;Q.missed.push(r);
+function finish(){
+  if(!Q||Q.over)return;Q.over=true;clearInterval(Q.timer);stopAll();
+  const key=Q.mode+S.level;let rec=false;
+  const val=Q.mode==='chrono'||Q.mode==='survie'?Q.score:Math.round(Q.score/Math.max(1,Q.att)*100);
+  if(!Q.custom&&(BEST[key]==null||val>BEST[key])){BEST[key]=val;store.set('best',BEST);rec=Q.att>0}
+  const miss=[...new Map(Q.missed.map(m=>[m.sp.i,m.sp])).values()];
+  $('#p-bar').style.width='100%';$('#p-count').textContent='Terminé';
+  $('#p-body').innerHTML=`<div class="done"><div class="note">${esc(Q.g.n)} · ${LV[S.level].n}</div>
+   <div class="sc">${Q.mode==='chrono'||Q.mode==='survie'?Q.score+' <span style="font-size:1.1rem;color:var(--mute)">bonne'+(Q.score>1?'s':'')+' réponse'+(Q.score>1?'s':'')+'</span>':Q.score+' / '+Q.att}</div>
+   ${Q.mode!=='chrono'&&Q.mode!=='survie'?`<div class="note">${val} % de réussite</div>`:''}
+   ${rec?'<div class="rec">★ Nouveau record !</div>':BEST[key]!=null&&!Q.custom?`<div class="note">Record : ${BEST[key]}${Q.mode==='chrono'||Q.mode==='survie'?'':' %'}</div>`:''}
+   ${miss.length?`<div><div class="note" style="margin-bottom:8px">À revoir</div><div class="miss">${miss.map(s=>`<a class="mchip" href="#fiche-${s.i}">${s.ph[0]?`<img src="${photo(s)}" alt="">`:''}${esc(s.fr)}</a>`).join('')}</div></div>`:'<div>Aucune erreur, bravo !</div>'}
+   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri" id="again">Rejouer</button><a class="btn" href="#jouer">Changer de jeu</a></div></div>`;
+  $('#again').onclick=()=>start(Q.mode,Q.custom?{pool:Q.customPool}:{});
 }
-  render();
+/* ---------- fiches ---------- */
+FAMS.forEach(f=>$('#f-f').insertAdjacentHTML('beforeend',`<option>${esc(f)}</option>`));
+function renderFiches(){
+  const q=norm($('#f-q').value),l=$('#f-l').value,f=$('#f-f').value;
+  const L=SP.filter(s=>(!l||s.lvl==l)&&(!f||s.fam===f)&&(!q||norm(s.fr+' '+s.sci).includes(q)));
+  $('#f-n').textContent=L.length+' / '+SP.length;
+  $('#f-grid').innerHTML=L.map(s=>{const r=rate(s);return `<a class="sc-card" href="#fiche-${s.i}"><div class="im" style="--c:${LV[s.lvl].c}">${s.ph[0]?`<img loading="lazy" src="${photo(s)}" alt="">`:''}<span class="lv">${LV[s.lvl].n}</span></div>
+    ${r!=null?`<div class="pc" title="Réussite ${Math.round(r*100)} %"><div style="width:${r*100}%"></div></div>`:''}<div class="t"><b>${esc(s.fr)}</b><small>${esc(s.sci)}</small></div></a>`}).join('')||'<p class="note">Aucune espèce.</p>';
 }
-function next(){stopAll();preload(Q.list[Q.pos+1]);Q.pos++;Q.answered=false;Q.hint=0;Q.given=null;Q.opts=null;clearSpec();$('#tcur').textContent='0:00';$('#tdur').textContent='–:––';render();setTimeout(()=>{const r=cur();if(r)play(r.xc,'quiz')},150)}
-$('#qplay').onclick=()=>{const r=cur();if(r)play(r.xc,'quiz')};
-$('#hintbtn').onclick=()=>{if(!Q.answered&&Q.hint<3){Q.hint++;render()}};
-$('#restart').onclick=()=>{newSeries();$('#settings').open=false};
-document.addEventListener('keydown',e=>{
-  if(location.hash==='#sonotheque')return;
-  if(e.target.matches('input,select,textarea'))return;
-  if(e.key===' '){e.preventDefault();$('#qplay').click()}
-  else if(/^[1-4]$/.test(e.key)&&S.mode==='qcm'&&!Q.answered){const b=document.querySelectorAll('.choice')[+e.key-1];b&&b.click()}
-  else if(e.key==='Enter'&&Q.answered){next()}
-  else if(e.key==='h'||e.key==='H'){$('#hintbtn').click()}
-});
-
-/* ---------- sonothèque ---------- */
-FAMS.forEach(f=>$('#famsel').insertAdjacentHTML('beforeend',`<option>${esc(f)}</option>`));
-function renderLib(){
-  const q=norm($('#q').value), fam=$('#famsel').value, lv=$('#lvlsel').value;
-  const list=SP.filter(s=>(!fam||s.fam===fam)&&(!lv||s.lvl==lv)&&(!q||norm(s.fr+' '+s.sci).includes(q)));
-  if(!list.length){$('#lib').innerHTML='<p class="empty">Aucune espèce ne correspond.</p>';return}
-  $('#lib').innerHTML=FAMS.filter(f=>list.some(s=>s.fam===f)).map(f=>{
-    const ss=list.filter(s=>s.fam===f).sort((a,b)=>a.lvl-b.lvl||a.fr.localeCompare(b.fr,'fr'));
-    return `<section class="fam"><h2>${esc(f)} <span class="c">${ss.length}</span></h2><div class="rows">${ss.map(s=>`
-      <div class="sprow" id="sp-${s.i}">
-        <div><span class="nm">${esc(s.fr)}</span> <span class="tag" style="--c:${LVL[s.lvl].c}">${LVL[s.lvl].name}</span><div class="sub"><i class="sp">${s.sci}</i></div></div>
-        <div class="minis">${s.recs.map(r=>`<button class="mini" type="button" data-xc="${r.xc}" title="${KIND_FR[r.kind]} — ${esc(typeFr(r.type))}"><span class="ic">${ICON_PLAY}</span>${KIND_S[r.kind]}</button>`).join('')}</div>
-        <div class="nowp" hidden></div>
-      </div>`).join('')}</div></section>`}).join('');
-  $('#lib').querySelectorAll('.mini').forEach(b=>b.onclick=()=>{
-    play(b.dataset.xc,'lib:'+b.dataset.xc);
-    const r=RBY[b.dataset.xc]; document.querySelectorAll('.nowp').forEach(n=>n.hidden=true);
-    const n=b.closest('.sprow').querySelector('.nowp'); n.hidden=false;
-    n.innerHTML=`${KIND_FR[r.kind]} (${esc(typeFr(r.type))}) · ${esc(r.loc)}, ${r.date} · <a href="https://xeno-canto.org/${r.xc}" target="_blank" rel="noopener">XC${r.xc}</a> de ${esc(r.rec)} · ${r.lic}`;
-  });
-  syncButtons();
+['#f-q','#f-l','#f-f'].forEach(id=>$(id).addEventListener('input',renderFiches));
+function renderFiche(i){
+  const s=SP[i];if(!s){location.hash='#fiches';return}
+  const F=s.f,r=rate(s),st=STATS[s.sci];
+  const wiki='https://fr.wikipedia.org/wiki/'+encodeURIComponent(s.fr.replace(/ /g,'_'));
+  $('#fiche').innerHTML=`<a href="#fiches" class="note">‹ Toutes les fiches</a>
+  <div class="fhead" style="margin-top:12px"><div><div class="gal" id="gal"></div><div class="thumbs" id="thumbs"></div></div>
+   <div><span class="fpill"><span style="width:8px;height:8px;border-radius:50%;background:${LV[s.lvl].c};display:inline-block"></span>${LV[s.lvl].n} · ${esc(s.fam)}</span>
+    <h1>${esc(s.fr)}</h1><p class="la">${esc(s.sci)}</p>
+    <dl class="facts"><dt>Taille</dt><dd>${esc(F.t)}</dd><dt>Statut</dt><dd>${esc(F.st)}</dd><dt>${GRP==='oiseaux'?'Période de chant':'Période de chant'}</dt><dd>${esc(F.per)}</dd>
+     <dt>Sons</dt><dd>${s.recs.length} enregistrements</dd>${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes (${Math.round(r*100)} %)</dd>`:''}</dl>
+    <div class="links"><button class="btn pri" id="train" type="button">S'entraîner sur cette espèce et ses sosies</button>
+     ${s.tx?`<a class="btn" href="https://www.inaturalist.org/taxa/${s.tx}" target="_blank" rel="noopener">iNaturalist</a>`:''}
+     <a class="btn" href="https://xeno-canto.org/explore?query=${encodeURIComponent(s.sci.replace(/'/g,''))}" target="_blank" rel="noopener">Xeno-canto</a>
+     <a class="btn" href="${wiki}" target="_blank" rel="noopener">Wikipédia</a></div></div></div>
+  <div class="ear"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15a6 6 0 1 1 11-3c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 11a2 2 0 1 1 3 2"/></svg>À l'oreille</h2>
+   <div class="mn"><small>Pour s'en souvenir</small>${esc(F.mn)}</div>
+   <div class="two"><div><h3>${GRP==='oiseaux'?'Chant':'Chant nuptial'}</h3><p>${esc(F.ch)}</p></div><div><h3>Cris</h3><p>${esc(F.cr)}</p></div></div>
+   <div><h3>Les ${s.recs.length} sons de l'appli</h3><div class="sounds">${s.recs.map((x,k)=>`<div class="srow"><button class="pb" type="button" data-play="f${x.xc}" data-x="${x.xc}" aria-label="Écouter"><span class="ic"></span></button>
+     <div><span class="k">${KIND[x.kind]}</span> <span class="m">${x.type&&typeFr(x.type)!==KIND[x.kind].toLowerCase()?esc(typeFr(x.type))+' · ':''}${esc(x.loc)} · ${esc(x.date)}</span><div class="m"><a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a> · ${esc(x.rec)} · ${esc(x.lic)}</div></div>
+     <span class="d">${mmss(x.dur)}</span><div class="prog"><div data-prog="${x.xc}"></div></div></div>`).join('')}</div></div></div>
+  <div class="blocks">
+   <div class="blk"><h3>Habitat</h3><p>${esc(F.hab)}</p></div>
+   <div class="blk"><h3>Mode de vie</h3><p>${esc(F.bio)}</p></div>
+   <div class="blk"><h3>Répartition en France</h3><p>${esc(F.rep)}</p></div>
+   <div class="blk"><h3>Confusions possibles</h3><p>${esc(F.cf)}</p>${s.sos.length?`<div class="sos">${s.sos.map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}</div>`:''}</div>
+  </div>
+  <div class="sect"><h2>Observations en France <small>iNaturalist</small></h2>
+   <div class="mapbox"><div id="map"></div><div class="legend"><span><b style="background:#fec44f"></b>1 obs.</span><span><b style="background:#fe9929"></b>2–4</span><span><b style="background:#d95f0e"></b>5–19</span><span><b style="background:#8c2d04"></b>20 et +</span><span id="map-msg"></span></div></div>
+   <p class="note">Mailles d'environ 13 km. Une zone vide peut aussi être peu prospectée : complétez avec le texte de répartition.</p></div>`;
+  // galerie
+  let k=0;const gal=()=>{const p=s.ph[k];
+    $('#gal').innerHTML=p?`<img src="photos/${p.f}" alt="${esc(s.fr)}"><div class="cap">${esc(p.attr||'')}${p.lieu?' · '+esc(p.lieu):''} · <a href="${p.obs?'https://www.inaturalist.org/observations/'+p.obs:'https://www.inaturalist.org/photos/'+p.pid}" target="_blank" rel="noopener">iNaturalist</a></div>${s.ph.length>1?'<button class="nav prev" aria-label="Photo précédente">‹</button><button class="nav next" aria-label="Photo suivante">›</button>':''}`:'<div class="note" style="padding:20px">Pas de photo disponible.</div>';
+    $('#thumbs').innerHTML=s.ph.length>1?s.ph.map((p,j)=>`<button data-j="${j}" ${j===k?'aria-current="true"':''}><img src="photos/${p.f}" alt=""></button>`).join(''):'';
+    const pv=$('#gal .prev'),nx=$('#gal .next');if(pv){pv.onclick=()=>{k=(k+s.ph.length-1)%s.ph.length;gal()};nx.onclick=()=>{k=(k+1)%s.ph.length;gal()}}
+    $$('#thumbs button').forEach(b=>b.onclick=()=>{k=+b.dataset.j;gal()})};gal();
+  $$('#fiche .srow .pb').forEach(b=>b.onclick=()=>play(b.dataset.x,'f'+b.dataset.x));
+  $('#train').onclick=()=>{const pool=[s,...s.sos];start('qcm',{pool,label:s.fr});Q.customPool=pool};
+  drawMap(s);sync();window.scrollTo(0,0);
 }
-$('#q').oninput=renderLib;$('#famsel').onchange=renderLib;$('#lvlsel').onchange=renderLib;
-function goSp(i){location.hash='sonotheque';$('#q').value='';$('#famsel').value='';$('#lvlsel').value='';renderLib();
-  setTimeout(()=>{const el=$('#sp-'+i);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('hl'),2500)}},50)}
-
+function drawMap(s){
+  if(!window.FRMAP){$('#map').innerHTML='<p class="note">Carte indisponible.</p>';return}
+  const land=FRMAP.regions.map(r=>r[2]).join('');const c=n=>n>=20?'#8c2d04':n>=5?'#d95f0e':n>=2?'#fe9929':'#fec44f';
+  $('#map').innerHTML=`<svg viewBox="15 92 690 662" role="img" aria-label="Carte des observations de ${esc(s.fr)} en France"><defs><clipPath id="clip"><path d="${land}"/></clipPath></defs>
+   <path d="${land}" class="land"/><g clip-path="url(#clip)">${s.grid.map(([x,y,n])=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${c(n)}"/>`).join('')}</g>
+   <g class="dep">${FRMAP.departements.map(d=>`<path d="${d[2]}"><title>${esc(d[1])} (${esc(d[0])})</title></path>`).join('')}</g><g class="reg">${FRMAP.regions.map(r=>`<path d="${r[2]}"><title>${esc(r[1])}</title></path>`).join('')}</g></svg>`;
+  $('#map-msg').textContent=s.nfr?fmt(s.nfr)+' observations en France sur iNaturalist'+(s.nfr>1000?' (carte établie sur 1 000 d’entre elles)':''):'Aucune observation iNaturalist en France.';
+}
+/* ---------- progrès ---------- */
+function renderProgres(){
+  const tot=Object.values(STATS).reduce((a,v)=>[a[0]+v[0],a[1]+v[1]],[0,0]);
+  const seen=SP.filter(s=>STATS[s.sci]);const mast=seen.filter(s=>STATS[s.sci][0]>=3&&rate(s)>=0.8);
+  const rows=seen.slice().sort((a,b)=>rate(a)-rate(b)||STATS[b.sci][0]-STATS[a.sci][0]);
+  const conf=Object.entries(CONF).sort((a,b)=>b[1]-a[1]).slice(0,15);
+  const rec=(id,l)=>BEST[id+l];
+  $('#progres').innerHTML=`<div class="sect" style="margin-top:0"><h2>Vos progrès</h2>
+   <div class="kpis"><div class="kpi"><b>${fmt(tot[0])}</b><span>réponses</span></div><div class="kpi"><b>${tot[0]?Math.round(tot[1]/tot[0]*100):0} %</b><span>de réussite</span></div>
+   <div class="kpi"><b>${seen.length}</b><span>espèces rencontrées sur ${SP.length}</span></div><div class="kpi"><b>${mast.length}</b><span>espèces maîtrisées (≥ 80 %)</span></div></div></div>
+   <div class="sect"><h2>Records</h2><div class="scroll"><table class="tbl"><thead><tr><th>Jeu</th>${[1,2,3].map(l=>`<th class="n">${LV[l].n}</th>`).join('')}</tr></thead><tbody>
+   ${GAMES.map(g=>`<tr><td>${g.n}</td>${[1,2,3].map(l=>`<td class="n">${rec(g.id,l)!=null?rec(g.id,l)+(g.id==='chrono'||g.id==='survie'?'':' %'):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+   ${conf.length?`<div class="sect"><h2>Vos confusions les plus fréquentes</h2><div class="scroll"><table class="tbl"><thead><tr><th>C'était…</th><th>Vous avez répondu…</th><th class="n">Fois</th></tr></thead><tbody>
+   ${conf.map(([k,v])=>{const [a,b]=k.split('|').map(x=>BYSCI[x]);return a&&b?`<tr><td><a href="#fiche-${a.i}">${esc(a.fr)}</a></td><td><a href="#fiche-${b.i}">${esc(b.fr)}</a></td><td class="n">${v}</td></tr>`:''}).join('')}</tbody></table></div></div>`:''}
+   <div class="sect"><h2>Par espèce</h2>${rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Espèce</th><th>Réussite</th><th class="n">Réponses</th></tr></thead><tbody>
+   ${rows.map(s=>`<tr><td><a href="#fiche-${s.i}">${esc(s.fr)}</a></td><td><div class="meter"><div style="width:${rate(s)*100}%"></div></div></td><td class="n">${STATS[s.sci][1]} / ${STATS[s.sci][0]}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Jouez une partie pour voir vos résultats ici.</p>'}</div>
+   <div class="sect"><button class="btn" id="reset">Effacer mes progrès</button></div>`;
+  $('#reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toucher encore pour confirmer';return}STATS={};CONF={};BEST={};store.set('stats',STATS);store.set('conf',CONF);store.set('best',BEST);renderProgres()};
+}
 /* ---------- navigation ---------- */
+function show(v){['jouer','partie','fiches','fiche','progres'].forEach(x=>$('#v-'+x).hidden=x!==v);
+  const nav=v==='partie'?'jouer':v==='fiche'?'fiches':v;$$('nav.tabs a').forEach(a=>{if(a.dataset.v===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function route(){
-  const lib=location.hash==='#sonotheque';
-  $('#view-quiz').hidden=lib;$('#view-lib').hidden=!lib;
-  $('#tab-quiz').toggleAttribute('aria-current',!lib);$('#tab-lib').toggleAttribute('aria-current',lib);
-  if(lib){$('#tab-lib').setAttribute('aria-current','page');if(!$('#lib').innerHTML)renderLib()}else $('#tab-quiz').setAttribute('aria-current','page');
-  if(owner&&owner.startsWith(lib?'quiz':'lib'))stopAll();
+  const h=location.hash.slice(1)||'jouer';
+  if(h!=='partie'&&Q&&!Q.keep){clearInterval(Q.timer);Q=null}
+  if(h!=='partie')stopAll();
+  if(h.startsWith('fiche-')){show('fiche');renderFiche(+h.slice(6));return}
+  if(h==='partie'){if(!Q){location.hash='#jouer';return}if(Q.keep){Q.keep=false;show('partie');return}show('partie');return}
+  if(h==='fiches'){show('fiches');renderFiches();return}
+  if(h==='progres'){show('progres');renderProgres();return}
+  show('jouer');renderJouer();
 }
-window.addEventListener('hashchange',route);
-renderLevels();newSeries();route();preload(Q.list[0]);
+$('#quit').onclick=()=>{if(Q&&Q.att&&!Q.over){finish()}else location.hash='#jouer'};
+document.addEventListener('keydown',e=>{if(location.hash!=='#partie'||!Q||e.target.matches('input'))return;
+  if(e.key===' '){e.preventDefault();const r=cur();if(r&&Q.mode!=='bonson')play(r.xc,'quiz')}
+  else if(/^[1-4]$/.test(e.key)&&!Q.ans){const b=$$('.choice')[+e.key-1];if(b)b.click()}
+  else if(e.key==='Enter'&&Q.ans){const n=$('#next');if(n)n.click()}
+  else if(e.key==='h'||e.key==='H'){const b=$('#hintbtn');if(b)b.click()}});
+if(matchMedia('(hover:none)').matches)$('#p-keys').hidden=true;
+$('#foot').innerHTML=G.foot;
+addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
 </script>
 </body>

@@ -1,11 +1,11 @@
 /* Service worker : l'appli s'ouvre sans connexion, et les sons écoutés ou téléchargés restent disponibles. */
-const SHELL_CACHE = 'chants-shell-v1';
+const SHELL_CACHE = 'chants-shell-v2';
 const SOUND_CACHE = 'chants-sons';      // partagé avec la page d'accueil (téléchargements)
 const FONT_CACHE = 'chants-polices';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'catalog.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
-  'oiseaux/', 'oiseaux/index.html', 'amphibiens/', 'amphibiens/index.html'
+  'frmap.js', 'oiseaux/', 'oiseaux/index.html', 'oiseaux/data.js', 'amphibiens/', 'amphibiens/index.html', 'amphibiens/data.js'
 ];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
 
   // Sons : d'abord le cache, sinon le réseau (et on garde une copie)
-  if (url.origin === location.origin && /\/sons\/\d{3}\.mp3$/.test(url.pathname)) {
+  if (url.origin === location.origin && /\/(sons\/\d{3}\.mp3|photos\/[^/]+\.webp)$/.test(url.pathname)) {
     e.respondWith(caches.open(SOUND_CACHE).then(async c => {
       const hit = await c.match(url.pathname);
       if (hit) return hit;
