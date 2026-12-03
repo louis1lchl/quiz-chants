@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chants — oiseaux et amphibiens de France</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chants">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f3f1ea; --surface:#fff; --sunk:#e8e5da; --line:#d4cfc0; --fg:#1d1f17; --muted:#5f6253;
+  --bird:#2f6b3a; --frog:#0d5f7c; --ok:#1f7a45; --bad:#b3261e; --hero:#1f4a2e;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#11140f;--surface:#1a1e17;--sunk:#232820;--line:#343b2f;--fg:#e7e9df;--muted:#a2a895;--bird:#7cc48a;--frog:#5db4d4;--ok:#6fcf97;--bad:#f2867d;--hero:#16301f;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5}
+[hidden]{display:none!important}
+.hero{background:var(--hero);color:#eef5ea;padding:calc(env(safe-area-inset-top,0px) + 26px) max(18px,env(safe-area-inset-right,0px)) 26px max(18px,env(safe-area-inset-left,0px))}
+.hero .in{max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.hero img{width:64px;height:64px;border-radius:15px;flex:none}
+.hero h1{font-family:var(--f-display);font-weight:750;font-size:clamp(1.45rem,5vw,2rem);line-height:1.1;margin:0;letter-spacing:-.015em}
+.hero p{margin:.3rem 0 0;color:#bcd2bf;font-size:.95rem}
+main{max-width:720px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:16px}
+.install{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.install b{font-family:var(--f-display)}
+.install ol{margin:0;padding-left:1.2rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.card .top{display:flex;gap:14px;align-items:center;padding:16px;text-decoration:none;color:inherit;border-left:6px solid var(--c)}
+.card .top:hover{background:var(--sunk)}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);flex:none}
+.card .ic svg{width:30px;height:30px}
+.card h2{font-family:var(--f-display);font-weight:750;margin:0;font-size:1.3rem;letter-spacing:-.01em}
+.card .sub{color:var(--muted);font-size:.9rem;font-family:var(--f-mono)}
+.card .go{margin-left:auto;font-weight:600;color:var(--c);white-space:nowrap}
+.off{border-top:1px solid var(--line);padding:12px 16px 16px;display:grid;gap:10px}
+.off .h{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.lv .nm{font-weight:600}
+.lv .meta{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+.lv button{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--c);color:var(--c);background:transparent;border-radius:8px;padding:6px 12px;cursor:pointer;grid-row:span 2}
+.lv button:disabled{opacity:.6;cursor:default}
+.lv button.done{border-color:var(--ok);color:var(--ok)}
+.prog{grid-column:1/-1;height:4px;border-radius:2px;background:var(--sunk);overflow:hidden}
+.prog>div{height:100%;width:0;background:var(--c);transition:width .2s}
+.foot{color:var(--muted);font-size:.85rem;display:grid;gap:8px}
+.foot a{color:inherit}
+.foot button{font:inherit;color:var(--bad);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;justify-self:start}
+.net{white-space:nowrap;font-family:var(--f-mono);font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-left:auto;align-self:start}
+button:focus-visible,a:focus-visible{outline:2px solid var(--bird);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <img src="icons/icon-192.png" alt="">
+  <div><h1>Chants de France</h1><p>Reconnaître oiseaux et amphibiens à l'oreille</p></div>
+  <span class="net" id="net"></span>
+</div></header>
+
+<main>
+  <div class="install" id="install" hidden></div>
+
+  <section class="card" style="--c:var(--bird)" data-q="oiseaux">
+    <a class="top" href="oiseaux/">
+      <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4 0 6-6 12-6 4 0 7 3 7 6"/><path d="M23 18l5-2-5-1"/><path d="M9 18c0 5 4 8 9 8"/><circle cx="19" cy="15" r=".9" fill="currentColor"/><path d="M14 26v3M18 26v3"/></svg></span>
+      <span><h2>Oiseaux</h2><span class="sub" id="sub-oiseaux"></span></span>
+      <span class="go">Ouvrir ›</span>
+    </a>
+    <div class="off"><span class="h">Sons hors connexion</span><div id="lv-oiseaux" style="display:grid;gap:12px"></div></div>
+  </section>
+
+  <section class="card" style="--c:var(--frog)" data-q="amphibiens">
+    <a class="top" href="amphibiens/">
+      <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.5"/><circle cx="22" cy="10" r="3.5"/><path d="M5 17c0 6 5 9 11 9s11-3 11-9"/><path d="M11 20c2 1.5 8 1.5 10 0"/><path d="M5 26l3-3M27 26l-3-3"/></svg></span>
+      <span><h2>Amphibiens</h2><span class="sub" id="sub-amphibiens"></span></span>
+      <span class="go">Ouvrir ›</span>
+    </a>
+    <div class="off"><span class="h">Sons hors connexion</span><div id="lv-amphibiens" style="display:grid;gap:12px"></div></div>
+  </section>
+
+  <div class="foot">
+    <span id="store"></span>
+    <span>Sans téléchargement, chaque son écouté en ligne reste ensuite disponible hors connexion.</span>
+    <button type="button" id="wipe">Supprimer les sons téléchargés</button>
+    <span>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a> — auteurs et licences Creative Commons cités avec chaque son.</span>
+  </div>
+</main>
+
+<script>
+const CAT = {"oiseaux": {"levels": [{"n": 80, "packs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79], "bytes": 74438064}, {"n": 150, "packs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149], "bytes": 135618462}, {"n": 250, "packs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249], "bytes": 222450066}], "species": 250, "sounds": 1497}, "amphibiens": {"levels": [{"n": 11, "packs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "bytes": 9620847}, {"n": 18, "packs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "bytes": 15798762}, {"n": 23, "packs": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "bytes": 19334475}], "species": 23, "sounds": 130}};
+const LV = ["Débutant","Intermédiaire","Confirmé"];
+const SOUND_CACHE='chants-sons';
+const $=s=>document.querySelector(s);
+const mb=b=>b>=1e6?Math.round(b/1e6)+' Mo':Math.max(1,Math.round(b/1e3))+' ko';
+const key=(q,i)=>new URL(q+'/sons/'+String(i).padStart(3,'0')+'.mp3',location.href).pathname;
+const hasCache='caches' in window;
+let busy=false;
+
+async function cachedSet(){
+  if(!hasCache)return new Set();
+  const c=await caches.open(SOUND_CACHE);const ks=await c.keys();
+  return new Set(ks.map(r=>new URL(r.url).pathname));
+}
+async function render(){
+  const have=await cachedSet();
+  for(const q of ['oiseaux','amphibiens']){
+    const C=CAT[q];
+    $('#sub-'+q).textContent=C.species+' espèces · '+C.sounds+' sons';
+    const box=$('#lv-'+q);
+    if(!hasCache){box.innerHTML='<span class="meta">Ce navigateur ne permet pas le téléchargement hors connexion.</span>';continue}
+    box.innerHTML=C.levels.map((L,k)=>{
+      const got=L.packs.filter(i=>have.has(key(q,i))).length, all=L.packs.length, done=got===all;
+      return `<div class="lv" data-q="${q}" data-l="${k}">
+        <span class="nm">${LV[k]}${k?` <span class="meta">(inclut ${LV[k-1].toLowerCase()})</span>`:''}</span>
+        <button type="button" class="${done?'done':''}" ${done||busy?'disabled':''}>${done?'✓ Disponible':'Télécharger'}</button>
+        <span class="meta">${L.n} espèces · ${mb(L.bytes)}${got&&!done?` · ${got}/${all} déjà là`:''}</span>
+        <div class="prog"><div style="width:${got/all*100}%"></div></div></div>`}).join('');
+    box.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>download(b.closest('.lv')));
+  }
+  if(navigator.storage&&navigator.storage.estimate){try{const e=await navigator.storage.estimate();$('#store').textContent='Espace utilisé par l’appli : '+mb(e.usage||0)+(e.quota?' (disponible : '+mb(e.quota)+')':'')}catch(e){}}
+}
+async function download(row){
+  if(busy)return; busy=true;
+  const q=row.dataset.q, L=CAT[q].levels[+row.dataset.l];
+  try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}
+  document.querySelectorAll('.lv button').forEach(b=>b.disabled=true);
+  const btn=row.querySelector('button'), bar=row.querySelector('.prog>div');
+  const c=await caches.open(SOUND_CACHE); const have=await cachedSet();
+  const todo=L.packs.filter(i=>!have.has(key(q,i)));
+  let done=L.packs.length-todo.length, fail=0;
+  const step=()=>{bar.style.width=(done/L.packs.length*100)+'%';btn.textContent=Math.round(done/L.packs.length*100)+' %'};
+  step();
+  const queue=todo.slice();
+  async function worker(){
+    while(queue.length){
+      const i=queue.shift(); const k=key(q,i);
+      try{const r=await fetch(k,{cache:'no-store'});if(!r.ok)throw 0;await c.put(k,r);done++}catch(e){fail++}
+      step();
+    }
+  }
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  busy=false;
+  if(fail)alertBox(fail+' fichier(s) n’ont pas pu être téléchargés. Vérifiez la connexion et relancez : seuls les manquants seront récupérés.');
+  render();
+}
+function alertBox(msg){const d=document.createElement('div');d.className='install';d.style.borderColor='var(--bad)';d.textContent=msg;$('main').prepend(d);setTimeout(()=>d.remove(),9000)}
+$('#wipe').onclick=async()=>{
+  if(busy||!hasCache)return;
+  const b=$('#wipe'); if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toucher encore pour confirmer la suppression';setTimeout(()=>{b.dataset.c='';b.textContent='Supprimer les sons téléchargés'},4000);return}
+  await caches.delete(SOUND_CACHE); b.dataset.c=''; b.textContent='Supprimer les sons téléchargés'; render();
+};
+
+/* état réseau */
+function net(){const n=$('#net');n.textContent=navigator.onLine?'en ligne':'hors ligne';n.style.color=navigator.onLine?'#bcd2bf':'#f2c26b'}
+addEventListener('online',net);addEventListener('offline',net);net();
+
+/* installation */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let deferred=null;
+function showInstall(){
+  const box=$('#install'); if(standalone){box.hidden=true;return}
+  if(deferred){box.hidden=false;box.innerHTML='<b>Installer l’appli sur ce téléphone</b><span>Une icône sur l’écran d’accueil, en plein écran, utilisable sans connexion.</span><button type="button" id="ibtn" style="justify-self:start;font:inherit;font-weight:600;background:var(--bird);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer">Installer</button>';
+    $('#ibtn').onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;showInstall()};return}
+  if(ios){box.hidden=false;box.innerHTML='<b>Installer sur iPhone / iPad</b><ol><li>Ouvrez cette page dans <b>Safari</b>.</li><li>Touchez le bouton <b>Partager</b> (carré avec une flèche).</li><li>Choisissez <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li></ol>';return}
+  box.hidden=false;box.innerHTML='<b>Installer sur Android</b><span>Dans Chrome, ouvrez le menu <b>⋮</b> puis <b>Installer l’application</b> (ou <b>Ajouter à l’écran d’accueil</b>).</span>';
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall()});
+addEventListener('appinstalled',()=>{deferred=null;$('#install').hidden=true});
+showInstall();
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>

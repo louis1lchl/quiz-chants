@@ -1,0 +1,22 @@
+{
+  "name": "Chants d'oiseaux et d'amphibiens de France",
+  "short_name": "Chants",
+  "description": "Quiz auditif : reconnaître les oiseaux et les amphibiens de France à leurs chants et cris (sons Xeno-canto).",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f1ea",
+  "theme_color": "#1f4a2e",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Quiz oiseaux", "url": "oiseaux/", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Quiz amphibiens", "url": "amphibiens/", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chants d'amphibiens de France — quiz auditif</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f4a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Chants">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="icon" href="../icons/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#eef2ee; --surface:#ffffff; --sunk:#e2e8e3; --line:#c9d3cc;
+  --fg:#1d1f17; --muted:#5f6253;
+  --accent:#0d5f7c; --accent-ink:#ffffff; --amber:#a76a00;
+  --l1:#2f7d4f; --l2:#b57a12; --l3:#a43d2a;
+  --ok:#1f7a45; --ok-bg:#dcefe3; --bad:#b3261e; --bad-bg:#f6dedb;
+  --spec-bg:#12160f;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --r:10px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#11140f; --surface:#1a1e17; --sunk:#232820; --line:#343b2f;
+  --fg:#e7e9df; --muted:#a2a895;
+  --accent:#7cc48a; --accent-ink:#0d2312; --amber:#e3b04f;
+  --l1:#73c995; --l2:#e3b04f; --l3:#ee8a73;
+  --ok:#6fcf97; --ok-bg:#16301f; --bad:#f2867d; --bad-bg:#3a1a17;
+  --spec-bg:#090b07; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+[hidden]{display:none!important}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:10px}
+.brand{font-family:var(--f-display);font-weight:750;font-size:1.05rem;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand small{font-family:var(--f-mono);font-weight:400;font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+nav.tabs{display:flex;gap:4px;background:var(--sunk);padding:3px;border-radius:999px}
+nav.tabs a{font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none;padding:5px 14px;border-radius:999px}
+nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+main{padding-block:22px 40px}
+h1,h2,h3{font-family:var(--f-display);font-weight:750;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.1}
+.lede{color:var(--muted);max-width:64ch;margin:.4rem 0 0}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+i.sp{font-style:italic}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.kbd{font-family:var(--f-mono);font-size:.7rem;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;color:var(--muted)}
+
+/* niveaux */
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+@media (max-width:620px){.levels{grid-template-columns:1fr}}
+.lvl{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;display:grid;gap:2px;position:relative}
+.lvl::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--c)}
+.lvl .t{font-family:var(--f-display);font-weight:750;font-size:1.1rem;display:flex;gap:8px;align-items:center}
+.lvl .dots{display:inline-flex;gap:3px}
+.lvl .dots i{width:7px;height:7px;border-radius:50%;background:var(--c);opacity:.25}
+.lvl .dots i.on{opacity:1}
+.lvl .d{font-size:.88rem;color:var(--muted)}
+.lvl .n{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.lvl .best{font-family:var(--f-mono);font-size:.75rem;color:var(--c)}
+.lvl[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset;background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.lvl:hover{border-color:var(--c)}
+
+details.settings{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+details.settings summary{padding:10px 14px;font-weight:600;cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+details.settings summary .sum{font-weight:400;color:var(--muted);font-size:.9rem}
+.set-body{padding:4px 14px 14px;display:grid;gap:14px}
+.set-row{display:grid;gap:6px}
+.set-row>span{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:100%;flex-wrap:wrap}
+.seg button{border:0;background:var(--surface);padding:6px 12px;font-size:.9rem}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+/* carte quiz */
+.card{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card-head{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line)}
+.card-head .count{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);margin-right:auto}
+.stat{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.stat b{font-weight:500;color:var(--fg)}
+.bar{height:3px;background:var(--sunk)}
+.bar>div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.player{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:18px}
+.playbig{width:72px;height:72px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.playbig svg{width:30px;height:30px}
+.spec{position:relative;min-width:0}
+.spec canvas{display:block;width:100%;height:120px;background:var(--spec-bg);border-radius:8px}
+.spec .ax{position:absolute;left:6px;top:4px;height:112px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--f-mono);font-size:.62rem;color:#a9b59c;pointer-events:none}
+.spec .t{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.75rem;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 14px;align-items:center}
+.hint{font-size:.92rem;color:var(--amber);font-weight:600}
+.answer{padding:0 18px 18px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.choices{grid-template-columns:1fr}.player{grid-template-columns:1fr;justify-items:center}.spec{width:100%}}
+.choice{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;min-width:0}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice .k{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);padding-top:2px}
+.choice .nm{display:block;font-weight:600}
+.choice .vn{display:block;font-size:.85rem;color:var(--muted)}
+.choice.right{background:var(--ok-bg);border-color:var(--ok)}
+.choice.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.choice:disabled{cursor:default}
+.free{display:flex;gap:8px;flex-wrap:wrap}
+.free input{flex:1 1 240px;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.fb{margin:0 18px 18px;border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.fb.ok{background:var(--ok-bg)} .fb.ko{background:var(--bad-bg)}
+.fb .verdict{font-weight:700}
+.fb.ok .verdict{color:var(--ok)} .fb.ko .verdict{color:var(--bad)}
+.fb .big{font-family:var(--f-display);font-size:1.3rem;font-weight:750;line-height:1.2}
+.fb .meta{font-size:.88rem;color:var(--muted)}
+.fb .meta a{color:inherit}
+.fb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.done{padding:22px 18px;display:grid;gap:12px}
+.done .score{font-family:var(--f-display);font-size:2.4rem;font-weight:750}
+ul.miss{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+ul.miss li{display:flex;gap:8px;align-items:center;font-size:.95rem}
+
+/* sonothèque */
+.libbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.libbar input,.libbar select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);min-width:0}
+.libbar input{flex:1 1 260px}
+.fam{margin-top:26px}
+.fam h2{font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.fam h2 .c{font-family:var(--f-mono);font-size:.75rem;color:var(--muted);font-weight:400}
+.rows{margin-top:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
+.sprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.sprow:first-child{border-top:0}
+.sprow.hl{background:var(--sunk);box-shadow:inset 3px 0 0 var(--amber)}
+.sprow .nm{font-weight:600}
+.sprow .sub{font-size:.86rem;color:var(--muted)}
+.tag{font-family:var(--f-mono);font-size:.7rem;padding:1px 6px;border-radius:4px;border:1px solid var(--c);color:var(--c);white-space:nowrap}
+.minis{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mini{height:32px;min-width:32px;border-radius:16px;border:1px solid var(--line);background:var(--bg);display:inline-flex;gap:4px;align-items:center;justify-content:center;padding:0 8px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted)}
+.mini svg{width:11px;height:11px;color:var(--fg)}
+.mini.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mini.on svg{color:var(--accent-ink)}
+@media (max-width:620px){.sprow{grid-template-columns:1fr}.minis{justify-content:flex-start}.brand small{display:none}}
+.nowp{grid-column:1/-1;font-size:.82rem;color:var(--muted)}
+.nowp a{color:inherit}
+.empty{color:var(--muted);padding:20px 0}
+footer{color:var(--muted);font-size:.82rem;padding-block:24px 40px;border-top:1px solid var(--line)}
+footer a{color:inherit}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (hover:none){.keys{display:none}}
+.home{font-size:1.6rem;line-height:1;text-decoration:none;color:var(--muted);padding:0 4px 3px 0;font-weight:600}.home:hover{color:var(--fg)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="home" href="../" aria-label="Accueil de l'appli">‹</a><div class="brand">Chants d'amphibiens de France <small id="brandn"></small></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#quiz" id="tab-quiz">Quiz</a>
+    <a href="#sonotheque" id="tab-lib">Sonothèque</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section id="view-quiz">
+  <p class="eyebrow">Entraînement à l'oreille</p>
+  <h1>Qui chante dans la mare ?</h1>
+  <p class="lede">Grenouilles, crapauds et rainettes de France (tritons et salamandres ne chantent pas). Écoute, regarde le spectrogramme, puis nomme l'espèce. Un même son n'est jamais utilisé deux fois dans une série, et chaque niveau reprend les espèces du précédent.</p>
+
+  <div class="levels" id="levels"></div>
+
+  <details class="settings" id="settings">
+    <summary>Réglages <span class="sum" id="setsum"></span></summary>
+    <div class="set-body">
+      <div class="set-row"><span>Sons</span><div class="seg" id="seg-kind"><button type="button" data-v="all">Chants et cris</button><button type="button" data-v="song">Chants nuptiaux seulement</button><button type="button" data-v="call">Autres cris seulement</button></div></div>
+      <div class="set-row"><span>Réponse</span><div class="seg" id="seg-mode"><button type="button" data-v="qcm">4 propositions</button><button type="button" data-v="free">Saisie libre</button></div></div>
+      <div class="set-row"><span>Propositions</span><div class="seg" id="seg-diff"><button type="button" data-v="hard">Espèces proches</button><button type="button" data-v="easy">Au hasard</button></div></div>
+      <div class="set-row"><span>Longueur de la série</span><div class="seg" id="seg-len"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="40">40</button><button type="button" data-v="sp">Toutes les espèces du niveau</button></div></div>
+      <div><button class="btn primary" id="restart" type="button">Lancer une nouvelle série</button></div>
+    </div>
+  </details>
+
+  <div class="card" id="qcard">
+    <div class="card-head">
+      <span class="count" id="count"></span>
+      <span class="stat">Score <b id="score">0</b></span>
+      <span class="stat">Série <b id="streak">0</b></span>
+    </div>
+    <div class="bar"><div id="pbar"></div></div>
+    <div id="qbody">
+      <div class="player">
+        <button class="playbig" id="qplay" type="button" aria-label="Écouter le son"></button>
+        <div class="spec">
+          <canvas id="spec" width="900" height="240" aria-label="Spectrogramme"></canvas>
+          <div class="ax"><span>12 kHz</span><span>8</span><span>4</span><span>0</span></div>
+          <div class="t"><span id="tcur">0:00</span><span id="tdur">–:––</span></div>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="btn" id="hintbtn" type="button">Indice <span class="kbd">H</span></button>
+        <span class="hint" id="hint"></span>
+      </div>
+      <div class="answer" id="answer"></div>
+      <div id="fb"></div>
+    </div>
+    <div id="qdone" hidden></div>
+  </div>
+  <p class="eyebrow keys" style="margin-top:10px">Raccourcis : <span class="kbd">Espace</span> lecture · <span class="kbd">1</span>–<span class="kbd">4</span> réponse · <span class="kbd">Entrée</span> suivant · <span class="kbd">H</span> indice</p>
+</section>
+
+<section id="view-lib" hidden>
+  <p class="eyebrow">Toutes les espèces, tous les sons</p>
+  <h1>Sonothèque</h1>
+  <p class="lede">Les enregistrements du quiz, rangés par groupe d'amphibiens. Le lien renvoie à la fiche Xeno-canto de l'enregistrement.</p>
+  <div class="libbar">
+    <input id="q" type="search" placeholder="Chercher un nom français ou scientifique…" aria-label="Chercher">
+    <select id="lvlsel" aria-label="Niveau"><option value="">Tous les niveaux</option><option value="1">Débutant</option><option value="2">Intermédiaire (ajouts)</option><option value="3">Confirmé (ajouts)</option></select>
+    <select id="famsel" aria-label="Groupe"><option value="">Tous les groupes</option></select>
+  </div>
+  <div id="lib"></div>
+</section>
+
+<footer>Sons : <a href="https://xeno-canto.org" target="_blank" rel="noopener">xeno-canto.org</a>, découpés en extraits de 20 s au plus ; le pays est indiqué quand l'enregistrement n'a pas été fait en France. Chaque auteur et sa licence Creative Commons sont cités avec le son. Xeno-canto ne propose aucun enregistrement de discoglosses (peint, sarde, corse), de grenouille des Pyrénées ni de crapaud vert des Baléares : ces espèces de France sont absentes du quiz.</footer>
+</main>
+
+
+<script>
+const DATA = {"sp":[["Crapaud commun","Bufo bufo","Crapauds",1],["Crapaud calamite","Epidalea calamita","Crapauds",1],["Rainette verte","Hyla arborea","Rainettes",1],["Rainette méridionale","Hyla meridionalis","Rainettes",1],["Grenouille rousse","Rana temporaria","Grenouilles brunes",1],["Grenouille agile","Rana dalmatina","Grenouilles brunes",1],["Grenouille rieuse","Pelophylax ridibundus","Grenouilles vertes",1],["Alyte accoucheur","Alytes obstetricans","Alytes et sonneurs",1],["Sonneur à ventre jaune","Bombina variegata","Alytes et sonneurs",1],["Pélodyte ponctué","Pelodytes punctatus","Pélobates et pélodytes",1],["Grenouille taureau","Aquarana catesbeiana","Grenouilles vertes",1],["Petite grenouille verte","Pelophylax lessonae","Grenouilles vertes",2],["Grenouille commune (verte)","Pelophylax 'esculentus'","Grenouilles vertes",2],["Grenouille de Perez","Pelophylax perezi","Grenouilles vertes",2],["Crapaud épineux","Bufo spinosus","Crapauds",2],["Crapaud vert","Bufotes viridis","Crapauds",2],["Grenouille des champs","Rana arvalis","Grenouilles brunes",2],["Rainette ibérique","Hyla molleri","Rainettes",2],["Rainette sarde","Hyla sarda","Rainettes",3],["Pélobate brun","Pelobates fuscus","Pélobates et pélodytes",3],["Pélobate cultripède","Pelobates cultripes","Pélobates et pélodytes",3],["Grenouille de Graf","Pelophylax 'grafi'","Grenouilles vertes",3],["Xénope lisse","Xenopus laevis","Alytes et sonneurs",3]],"rec":[["951971",0,"song","advertisement call","Seine-et-Marne, Île-de-France","2009-04-05","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["949868",0,"song","advertisement call","Normandie, BSN208","2022-04-13","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["723256",0,"song","advertisement call","Hauts-de-Seine, Île-de-France","2022-03-24","Stanislas Wroza","CC BY-NC-SA 4.0",42.0,20.0],["949870",0,"song","advertisement call","Moselle, Grand Est","2016-04-13","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",63.0,20.0],["983406",0,"call","","Seine-Maritime, Normandy","2025-03-26","Le Louaver Manuel","CC BY-NC-SA 4.0",84.0,4.7],["951970",0,"song","advertisement call","Seine-et-Marne, Île-de-France","2009-04-04","Olivier SWIFT","CC BY-NC-SA 4.0",89.7,12.09],["1157573",1,"song","advertisement call","Bas-Rhin, Grand Est","2026-07-18","Guillaume Dillenseger","CC BY-NC-SA 4.0",0.0,20.0],["1157572",1,"song","advertisement call","Bas-Rhin, Grand Est","2026-07-18","Guillaume Dillenseger","CC BY-NC-SA 4.0",21.0,20.0],["1106303",1,"call","uncertain","Pas-de-Calais, Hauts-de-France","2026-05-04","Alain Malengreau","CC BY-NC-SA 4.0",42.0,20.0],["1105920",1,"song","advertisement call","Gard, Occitanie","2026-05-05","Thierry THOMAS","CC BY-NC-SA 4.0",63.0,20.0],["1105919",1,"song","advertisement call","Gard, Occitanie","2026-05-05","Thierry THOMAS","CC BY-NC-SA 4.0",84.0,20.0],["1104564",1,"call","territorial call","Calvados, Normandy","2026-04-27","Le Louaver Manuel","CC BY-NC-SA 4.0",105.0,13.036],["1156440",2,"song","advertisement call","Lureuil, Boutardières","2026-05-19","SWIFT Olivier","CC BY-NC 4.0",0.0,20.0],["1156439",2,"song","advertisement call","Brenne, étang Beauregard","2026-05-19","SWIFT Olivier","CC BY-NC 4.0",21.0,13.92],["1138662",2,"song","advertisement call","Yvelines, Île-de-France","2026-05-11","Olivier SWIFT","CC BY-NC-SA 4.0",35.92,20.0],["1138661",2,"song","advertisement call","Yvelines, Île-de-France","2026-05-11","Olivier SWIFT","CC BY-NC-SA 4.0",56.92,7.119],["893216",2,"call","territorial call","Yvelines, Île-de-France","2020-06-10","Tanguy Loïs","CC BY-SA 4.0",65.039,20.0],["1152342",2,"call","territorial call","Manche, Normandy","2026-06-11","Le Louaver Manuel","CC BY-NC-SA 4.0",86.039,7.027],["1101374",3,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",0.0,9.677],["1101373",3,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",10.677,20.0],["997082",3,"song","advertisement call","Nouvelle-Aquitaine, mare de Peu-Vert","2025-05-02","Olivier SWIFT","CC BY-NC-SA 4.0",31.677,20.0],["991906",3,"song","advertisement call","Occitanie, mare de Valliguières","2025-04-24","Olivier SWIFT","CC BY-NC-SA 4.0",52.677,20.0],["974055",3,"call","territorial call","Gard, Occitanie","2025-02-18","Christian Kerihuel","CC BY-NC-SA 4.0",73.677,20.0],["893217",3,"call","territorial call","Aude, Occitanie","2020-07-16","Tanguy Loïs","CC BY-SA 4.0",94.677,20.0],["1087327",4,"song","advertisement call","Séméac, Bois de la Barthe NE","2023-11-29","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1087323",4,"song","advertisement call","Séméac, Bois de la Barthe NE","2023-11-29","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,12.52],["781074",4,"song","advertisement call","Yvelines, Île-de-France","2023-02-18","Stanislas Wroza","CC BY-NC-SA 4.0",34.52,19.87],["1087322",4,"song","advertisement call","Séméac, Bois de la Barthe NE","2023-11-29","Olivier SWIFT","CC BY-NC-SA 4.0",55.39,8.418],["894573",4,"song","advertisement call","Berlin, north-eastern part (Allemagne)","2017-03-31","Lars Lachmann","CC BY-NC-SA 4.0",64.808,20.0],["1101437",4,"song","advertisement call","Lancashire, England (Royaume-Uni)","2026-04-08","Andrew McCafferty","CC BY-NC-SA 4.0",85.808,20.0],["1023333",5,"song","advertisement call","Pays de la Loire, la Cribotière","2017-02-28","Olivier SWIFT, Laurent GOURET","CC BY-NC-SA 4.0",0.0,18.829],["1023332",5,"song","advertisement call","Pays de la Loire, la Cribotière","2017-02-28","Olivier SWIFT, Laurent GOURET","CC BY-NC-SA 4.0",19.829,8.76],["1023321",5,"song","advertisement call","Finistère, Brittany","2017-03-01","Olivier SWIFT","CC BY-NC-SA 4.0",29.589,17.23],["1023320",5,"song","advertisement call","Finistère, Brittany","2017-03-01","Olivier SWIFT","CC BY-NC-SA 4.0",47.819,20.0],["1082672",5,"call","","Charente, Nouvelle-Aquitaine","2026-02-20","Cedric Mroczko","CC BY-NC-SA 4.0",68.819,20.0],["1082674",5,"call","","Charente, Nouvelle-Aquitaine","2026-02-21","Cedric Mroczko","CC BY-NC-SA 4.0",89.819,8.0],["1157523",6,"song","advertisement call","Centre-Val de Loire, Brenne","2026-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1156501",6,"song","advertisement call","Le Mans, Jardin des Plantes","2026-06-21","SWIFT Olivier","CC BY-NC 4.0",21.0,16.278],["1156500",6,"song","advertisement call","Le Mans, Jardin des Plantes","2026-06-21","SWIFT Olivier","CC BY-NC 4.0",38.278,16.228],["1138672",6,"song","advertisement call","Yvelines, Île-de-France","2026-05-11","Olivier SWIFT","CC BY-NC-SA 4.0",55.506,20.0],["896406",6,"call","territorial call","Alpes-de-Haute-Provence, Provence-Alpes-Côte d'Azur","2024-04-15","Fabrice Schmitt","CC BY-NC-SA 4.0",76.506,20.0],["896405",6,"call","territorial call","Alpes-de-Haute-Provence, Provence-Alpes-Côte d'Azur","2024-04-15","Fabrice Schmitt","CC BY-NC-SA 4.0",97.506,20.0],["1012056",7,"song","advertisement call","Hautes-Pyrénées, Occitanie","2025-06-22","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1012053",7,"song","advertisement call","Hautes-Pyrénées, Occitanie","2025-06-22","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["949884",7,"song","advertisement call","Deux-Sèvres, Nouvelle-Aquitaine","2010-04-25","Olivier SWIFT, Pierre GRILLET","CC BY-NC-SA 4.0",42.0,5.095],["949882",7,"song","advertisement call","F81 - SENOUILLAC, La Maurenie","2007-07-07","Olivier SWIFT, Blandine DELENATTE","CC BY-NC-SA 4.0",48.095,20.0],["893214",7,"call","territorial call","Aude, Occitanie","2020-07-15","Tanguy Loïs","CC BY-SA 4.0",69.095,20.0],["1140126",7,"call","territorial call","Côte-d'Or, Bourgogne-Franche-Comté","2026-06-01","Noah Telang","CC BY-NC-SA 4.0",90.095,20.0],["894130",8,"song","advertisement call","Yonne, Bourgogne-Franche-Comté","2022-06-02","Tristan Guillebot de Nerville","CC BY-NC-SA 4.0",0.0,20.0],["894129",8,"song","advertisement call","Yonne, Bourgogne-Franche-Comté","2022-06-03","Tristan Guillebot de Nerville","CC BY-NC-SA 4.0",21.0,20.0],["951686",8,"song","advertisement call","Indre, Centre-Val de Loire","2021-06-17","Olivier SWIFT","CC BY-NC-SA 4.0",42.0,20.0],["915246",8,"call","","Hautes-Alpes, Provence-Alpes-Côte d'Azur","2007-07-01","Cedric Mroczko","CC BY-NC-SA 4.0",63.0,15.5],["915245",8,"call","","Hautes-Alpes, Provence-Alpes-Côte d'Azur","2007-07-01","Cedric Mroczko","CC BY-NC-SA 4.0",79.5,15.5],["1139218",8,"song","advertisement call, amplexus call","Jura, Bourgogne-Franche-Comté","2026-05-29","Gautier Laurent","CC BY-NC-SA 4.0",96.0,20.0],["1001996",9,"song","advertisement call","Hode, estacade NW","2017-05-07","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1001995",9,"song","advertisement call","Hode, estacade NW","2017-05-07","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["884127",9,"song","advertisement call","Tarn, Occitanie","2024-03-23","Cedric Mroczko","CC BY-NC-SA 4.0",42.0,20.0],["883373",9,"song","advertisement call","Tarn, Occitanie","2024-03-18","Cedric Mroczko","CC BY-NC-SA 4.0",63.0,20.0],["987180",9,"call","aberrant","Seine-Maritime, Normandy","2025-04-08","Le Louaver Manuel","CC BY-NC-SA 4.0",84.0,6.418],["987179",9,"call","territorial call","Seine-Maritime, Normandy","2025-04-09","Le Louaver Manuel","CC BY-NC-SA 4.0",91.418,20.0],["1103834",10,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-27","Cedric Mroczko","CC BY-NC-SA 4.0",0.0,20.0],["1001883",10,"call","uncertain","Candelaria, Pinar del Rio (Cuba)","2025-04-14","Lionel FREDERIC","CC BY-NC-SA 4.0",21.0,10.596],["899237",10,"song","advertisement call","Aransas National Wildlife Refuge; Rail Trail Bridge (États-Unis)","2018-03-24","Chris Harrison","CC BY-NC-SA 4.0",32.596,14.06],["961812",10,"song","advertisement call","Palmyra, NJ (États-Unis)","2010-05-23","Paul Driver","CC BY-NC-SA 4.0",47.656,19.38],["883640",10,"song","advertisement call","Croton, New York (États-Unis)","2014-05-04","Daniel Parker","CC BY-NC-SA 4.0",68.036,15.787],["1161563",10,"song","advertisement call","Karlsruhe, Baden-Württemberg (Allemagne)","2025-06-19","Marit Kasten","CC BY-NC-SA 4.0",84.823,20.0],["1156477",11,"song","advertisement call","Brenne, étang Chérine","2026-05-17","SWIFT Olivier","CC BY-NC 4.0",0.0,7.328],["1156476",11,"song","advertisement call","Brenne, étang Chérine","2026-05-17","SWIFT Olivier","CC BY-NC 4.0",8.328,10.459],["1098891",11,"song","advertisement call","Normandy, MSH072","2017-06-14","Olivier SWIFT","CC BY-NC 4.0",19.788,20.0],["1098890",11,"song","advertisement call","Normandy, MSH072","2017-06-14","Olivier SWIFT","CC BY-NC 4.0",40.788,13.218],["1152341",11,"call","territorial call","Manche, Normandy","2026-06-10","Le Louaver Manuel","CC BY-NC-SA 4.0",55.005,20.0],["1098889",11,"song","advertisement call","Normandy, MSH072","2017-06-14","Olivier SWIFT","CC BY-NC 4.0",76.005,15.04],["1156473",12,"song","advertisement call","Clavados, Maizet (14) Les Prés","2026-06-17","SWIFT Olivier","CC BY-NC 4.0",0.0,20.0],["1156472",12,"song","advertisement call","Clavados, Maizet (14) Les Prés","2026-06-17","SWIFT Olivier","CC BY-NC 4.0",21.0,20.0],["1105227",12,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2011-07-05","Olivier SWIFT","CC BY-NC-SA 4.0",42.0,20.0],["1099110",12,"song","advertisement call","Normandy, Vanne B","2017-06-16","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,20.0],["1139534",12,"call","territorial call","Somme, Hauts-de-France","2026-05-30","Noé Ferrari","CC BY 4.0",84.0,20.0],["920648",12,"call","","Indre-et-Loire, Centre-Val de Loire","2024-07-13","Cedric Mroczko","CC BY-NC-SA 4.0",105.0,20.0],["1105221",13,"song","advertisement call","Pyrénées-Orientales, Occitanie","2022-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,10.04],["1105219",13,"song","advertisement call","Pyrénées-Orientales, Occitanie","2022-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",11.04,20.0],["1101383",13,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",32.04,7.42],["893218",13,"call","territorial call","Bouches-du-Rhône, Provence-Alpes-Côte d'Azur","2021-05-19","Tanguy Loïs","CC BY-SA 4.0",40.46,20.0],["537286",13,"song","advertisement call","Étang de Crey, Camargue","2017-02-26","Stanislas Wroza","CC BY-NC-SA 4.0",61.46,9.43],["537285",13,"call","","Étang de Crey, Camargue","2017-02-26","Stanislas Wroza","CC BY-NC-SA 4.0",71.89,20.0],["1083402",14,"song","advertisement call","Occitanie, mare pédagogoique","2026-02-25","Olivier SWIFT, Ronan LATTUGA","CC BY-NC-SA 4.0",0.0,20.0],["1083401",14,"song","advertisement call","Occitanie, mare pédagogoique","2026-02-25","Olivier SWIFT, Ronan LATTUGA","CC BY-NC-SA 4.0",21.0,20.0],["1080212",14,"song","advertisement call","Bretagne, étang sud","2026-02-13","Olivier SWIFT","CC BY-NC-SA 4.0",42.0,20.0],["1080211",14,"song","advertisement call","Bretagne, étang sud","2026-02-13","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,17.68],["1083400",14,"song","advertisement call","Occitanie, mare pédagogoique","2026-02-25","Olivier SWIFT, Ronan LATTUGA","CC BY-NC-SA 4.0",81.68,20.0],["1080210",14,"song","advertisement call","Bretagne, étang sud","2026-02-13","Olivier SWIFT","CC BY-NC-SA 4.0",102.68,7.847],["537278",15,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",0.0,20.0],["537277",15,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",21.0,20.0],["949865",15,"song","advertisement call","Moselle, Grand Est","2016-04-14","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",42.0,20.0],["949858",15,"song","advertisement call","Moselle, Grand Est","2016-04-14","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",63.0,20.0],["537276",15,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",84.0,20.0],["1102720",15,"song","advertisement call, call","Haute-Corse, Corse","2026-04-15","Gautier Laurent","CC BY-NC-SA 4.0",105.0,20.0],["889788",16,"song","advertisement call","Nord, Hauts-de-France","2008-03-30","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,15.56],["889676",16,"song","advertisement call","Nord, Hauts-de-France","2008-03-30","Olivier SWIFT","CC BY-NC-SA 4.0",16.56,10.0],["883485",16,"song","advertisement call","Nord, Hauts-de-France","2023-03-25","Stanislas Wroza","CC BY-NC-SA 4.0",27.56,20.0],["883486",16,"song","advertisement call","Nord, Hauts-de-France","2023-03-25","Stanislas Wroza","CC BY-NC-SA 4.0",48.56,20.0],["889791",16,"song","advertisement call","Nord, Hauts-de-France","2008-03-30","Olivier SWIFT","CC BY-NC-SA 4.0",69.56,20.0],["883487",16,"song","advertisement call","Nord, Hauts-de-France","2023-03-25","Stanislas Wroza","CC BY-NC-SA 4.0",90.56,20.0],["1191718",17,"call","territorial call","Gironde, Nouvelle-Aquitaine","2026-04-30","Louis Marsaud","CC BY-NC-SA 4.0",0.0,8.84],["1101380",17,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",9.84,20.0],["1101376",17,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",30.84,20.0],["1191719",17,"call","territorial call","Gironde, Nouvelle-Aquitaine","2026-04-30","Louis Marsaud","CC BY-NC-SA 4.0",51.84,17.03],["1101378",17,"song","advertisement call","Gironde, Nouvelle-Aquitaine","2026-04-18","Olivier SWIFT, Hélène CARTAUD","CC BY-NC-SA 4.0",69.87,20.0],["1095883",17,"song","advertisement call","Pontevedra, Galicia (Espagne)","2026-04-03","Jacobo Ramil Millarengo","CC BY-NC-SA 4.0",90.87,20.0],["949838",18,"song","advertisement call","Corse-du-Sud, Corsica","2012-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["537274",18,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",21.0,20.0],["537273",18,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",42.0,20.0],["949844",18,"song","advertisement call","Haute-Corse, Corse","2014-04-05","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,20.0],["537271",18,"song","advertisement call","Haute-Corse, Corse","2019-04-22","Stanislas Wroza","CC BY-NC-SA 4.0",84.0,13.2],["949840",18,"song","advertisement call","Corse-du-Sud, Corsica","2012-05-12","Olivier SWIFT","CC BY-NC-SA 4.0",98.2,20.0],["949827",19,"song","advertisement call","Moselle, Grand Est","2016-04-12","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",0.0,20.0],["949826",19,"song","advertisement call","Moselle, Grand Est","2016-04-12","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",21.0,20.0],["949821",19,"song","advertisement call","Moselle, Grand Est","2016-04-12","Olivier SWIFT, Ludivine DELAMARE","CC BY-NC-SA 4.0",42.0,20.0],["1178209",19,"song","advertisement call","Milicz County, Lower Silesian Voivodeship (Pologne)","2017-05-15","Adam Gruszczyński","CC BY-NC-SA 4.0",63.0,20.0],["902460",19,"song","advertisement call","Powiat milicki, Województwo dolnośląskie (Pologne)","2017-04-15","Adam Gruszczyński","CC BY-NC-SA 4.0",84.0,20.0],["894583",19,"song","advertisement call","Powiat grajewski, Województwo podlaskie (Pologne)","2009-04-09","Lars Lachmann","CC BY-NC-SA 4.0",105.0,20.0],["979364",20,"song","territorial call, Mating call of varius males under water, also some Pelodytes in background","Barcelona, Catalonia (Espagne)","2025-03-10","Carles Martorell Gendra","CC BY-NC-SA 4.0",0.0,20.0],["1002966",20,"call","distress call","Salamanca, Castilla y León (Espagne)","2025-03-20","João Ferreira Tomás","CC BY-NC-SA 4.0",21.0,6.51],["1105231",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",0.0,20.0],["1105230",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",21.0,20.0],["883384",21,"song","advertisement call","Bouches-du-Rhone, Provence-Alpes-Côte d'Azur","2012-06-18","Cedric Mroczko","CC BY-NC-SA 4.0",42.0,20.0],["1105233",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",63.0,20.0],["1105232",21,"song","advertisement call","Pyrénées-Atlantiques, Nouvelle-Aquitaine","2017-05-21","Olivier SWIFT","CC BY-NC-SA 4.0",84.0,20.0],["883006",22,"call","","Amapá, Serra do Navio (Brésil)","1988-11-10","M.S. Hoogmoed","CC BY 4.0",0.0,20.0],["883007",22,"call","","Amapá, Porot de Santana (Brésil)","1988-11-22","M.S. Hoogmoed","CC BY 4.0",21.0,20.0],["883005",22,"call","","Amapá, Serra do Navio (Brésil)","1988-11-08","M.S. Hoogmoed","CC BY 4.0",42.0,20.0]]};
+const LVL = [null,
+  {name:"Débutant", d:"Les grenouilles, crapauds et rainettes les plus répandus", c:"var(--l1)"},
+  {name:"Intermédiaire", d:"Le complexe des grenouilles vertes et les espèces jumelles", c:"var(--l2)"},
+  {name:"Confirmé", d:"Espèces rares ou localisées : pélobates, Corse, hybride, xénope", c:"var(--l3)"}];
+const SP = DATA.sp.map((s,i)=>({i,fr:s[0],sci:s[1],fam:s[2],lvl:s[3],recs:[]}));
+const REC = DATA.rec.map(r=>({xc:r[0],sp:SP[r[1]],kind:r[2],type:r[3],loc:r[4],date:r[5],rec:r[6],lic:r[7],t0:r[8],dur:r[9]}));
+const RBY = Object.fromEntries(REC.map(r=>[r.xc,r]));
+REC.forEach(r=>r.sp.recs.push(r));
+const FAMS=[...new Set(SP.map(s=>s.fam))].sort((a,b)=>a.localeCompare(b,'fr'));
+const $=s=>document.querySelector(s);
+const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></svg>';
+const store={get(k,d){try{const v=localStorage.getItem('amphfr.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('amphfr.'+k,JSON.stringify(v))}catch(e){}}};
+const KIND_FR={song:"Chant nuptial",call:"Autre cri",drum:"Tambourinage",other:"Autre vocalise"};
+const KIND_S={song:"chant",call:"cri",drum:"tamb.",other:"autre"};
+function typeFr(t){
+  const m={"advertisement call":"chant nuptial","release call":"cri de relâche","distress call":"cri de détresse","social calls":"cris sociaux","unusual call":"cri inhabituel","aberrant":"atypique","song":"chant","call":"cri","alarm call":"cri d'alarme","flight call":"cri en vol","begging call":"cri de quémande","drumming":"tambourinage","subsong":"chant d'ébauche","duet":"duo","dawn song":"chant de l'aube","nocturnal flight call":"cri nocturne en vol","territorial call":"cri territorial","contact call":"cri de contact","juvenile":"juvénile","adult":"adulte","male":"mâle","female":"femelle","imitation":"imitation","wing sound":"bruit d'ailes","courtship song":"chant nuptial","display song":"chant de parade","uncertain":"?"};
+  return (t||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean).map(x=>m[x]||x).join(', ');
+}
+function norm(s){return (s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/œ/g,'oe').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function mmss(t){if(!isFinite(t))return '–:––';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function genus(s){return s.sci.split(' ')[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('#brandn').textContent=SP.length+' espèces · '+REC.length+' sons';
+
+/* ---------- audio (lecteur HTML5) + spectrogramme facultatif ---------- */
+const au=new Audio(); au.preload='auto';
+let actx=null,analyser=null,freq=null,graphTried=false,owner=null,seg=null,playing=false,unlocked=false;
+const urls={};
+const SILENT="data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+const pending={};
+function packUrl(i){
+  if(urls[i])return Promise.resolve(urls[i]);
+  if(!pending[i])pending[i]=fetch('sons/'+String(i).padStart(3,'0')+'.mp3').then(r=>{if(!r.ok)throw new Error('son introuvable ('+r.status+')');return r.blob()})
+    .then(b=>urls[i]=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})))
+    .catch(e=>{delete pending[i];throw /introuvable/.test(e.message)?e:new Error("pas de connexion, et ce son n'est pas encore téléchargé. Sur l'accueil de l'appli, téléchargez ce niveau pour l'utiliser hors connexion.")});
+  return pending[i];
+}
+function ensureGraph(){
+  if(graphTried){if(actx&&actx.state==='suspended')actx.resume().catch(()=>{});return}
+  graphTried=true;
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=new C();
+    const hook=()=>{if(analyser)return;try{const src=actx.createMediaElementSource(au);const an=actx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=0;
+      src.connect(an);an.connect(actx.destination);freq=new Uint8Array(an.frequencyBinCount);analyser=an}catch(e){}};
+    if(actx.state==='running')hook();else actx.resume().then(()=>{if(actx.state==='running')hook()}).catch(()=>{});
+  }catch(e){actx=null}
+}
+function showErr(e){
+  if(!e||e.name==='AbortError')return;
+  let el=document.getElementById('aerr');
+  if(!el){el=document.createElement('div');el.id='aerr';el.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad);border-radius:10px;padding:10px 14px;z-index:20;max-width:90vw;font-weight:600';document.body.appendChild(el)}
+  el.textContent='Lecture impossible : '+(e.message||e.name||e);clearTimeout(el._t);el._t=setTimeout(()=>el.remove(),7000);
+}
+au.addEventListener('playing',()=>{playing=true;syncButtons()});
+au.addEventListener('pause',()=>{playing=false;syncButtons()});
+au.addEventListener('ended',()=>{playing=false;if(seg)seg.done=true;syncButtons()});
+au.addEventListener('error',()=>{if(au.getAttribute('src')&&au.getAttribute('src')!==SILENT)showErr(new Error('format audio non lu par ce navigateur'))});
+setInterval(()=>{
+  if(seg&&!au.paused&&au.currentTime>=seg.t0+seg.dur){au.pause();seg.done=true}
+  if(owner==='quiz'&&seg)$('#tcur').textContent=mmss(rel());
+},40);
+function rel(){if(!seg)return 0;return Math.max(0,Math.min(seg.dur,au.currentTime-seg.t0))}
+function setAndPlay(u,my,p){
+  const t=my.t0+p;
+  if(au.getAttribute('src')!==u){
+    au.muted=true; au.src=u;
+    au.addEventListener('loadedmetadata',()=>{try{au.currentTime=t}catch(e){}},{once:true});
+    au.addEventListener('seeked',()=>{au.muted=false},{once:true});
+    au.play().catch(showErr);
+  } else {try{au.currentTime=t}catch(e){} au.muted=false; au.play().catch(showErr)}
+}
+function startAt(p){
+  const my=seg; my.done=false;
+  const u=urls[my.sp];
+  if(u){setAndPlay(u,my,p);return}
+  if(!unlocked){unlocked=true;au.src=SILENT;au.play().catch(()=>{})}
+  packUrl(my.sp).then(u=>{if(seg===my)setAndPlay(u,my,p)}).catch(showErr);
+}
+function play(xc,who){
+  ensureGraph(); const r=RBY[xc];
+  if(owner===who&&seg&&seg.xc===xc){
+    if(playing){au.pause()} else {const p=(seg.done||rel()>=seg.dur-0.05)?0:rel(); if(p===0&&who==='quiz')clearSpec(); startAt(p)}
+    return }
+  au.pause(); owner=who; seg={xc,sp:r.sp.i,t0:r.t0,dur:r.dur};
+  if(who==='quiz'){clearSpec();$('#tdur').textContent=mmss(r.dur);$('#tcur').textContent='0:00'}
+  syncButtons(); startAt(0);
+}
+function stopAll(){au.pause();owner=null;seg=null;playing=false;syncButtons()}
+function preload(r){if(r)packUrl(r.sp.i).catch(()=>{})}
+function syncButtons(){
+  const qp=$('#qplay'); const on=owner==='quiz'&&playing;
+  qp.innerHTML=on?ICON_PAUSE:ICON_PLAY; qp.setAttribute('aria-label',on?'Pause':'Écouter le son');
+  document.querySelectorAll('.mini').forEach(b=>{const p=owner==='lib:'+b.dataset.xc&&playing;b.classList.toggle('on',p);b.querySelector('span.ic').innerHTML=p?ICON_PAUSE:ICON_PLAY});
+  document.querySelectorAll('.fbplay').forEach(b=>{const p=owner===b.dataset.who&&playing;b.firstElementChild.innerHTML=p?ICON_PAUSE:ICON_PLAY});
+}
+const cv=$('#spec'),cx=cv.getContext('2d');
+function clearSpec(){cx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--spec-bg')||'#111';cx.fillRect(0,0,cv.width,cv.height)}
+clearSpec();
+function colour(v){ // 0..255 -> palette sombre -> vert -> jaune -> blanc
+  const t=v/255; const r=Math.min(255,Math.max(0,(t-.45)*2.2*255)); const g=Math.min(255,t*1.5*255); const b=Math.min(255,Math.max(0,(t-.8)*5*255)+t*60);
+  return `rgb(${r|0},${g|0},${b|0})`;
+}
+function drawLoop(){
+  requestAnimationFrame(drawLoop);
+  if(!analyser||owner!=='quiz'||!playing||!seg)return;
+  analyser.getByteFrequencyData(freq);
+  const W=cv.width,H=cv.height; const D=seg.dur; const x=Math.floor(rel()/D*W); const w=Math.max(2,Math.ceil(W/(D*60)));
+  const ny=actx.sampleRate/2; const maxBin=Math.floor(12000/ny*freq.length);
+  for(let y=0;y<H;y+=2){const b=Math.floor((1-y/H)*maxBin);cx.fillStyle=colour(freq[b]);cx.fillRect(x,y,w,2)}
+}
+drawLoop();
+
+/* ---------- réglages ---------- */
+const S=Object.assign({level:1,kind:'all',mode:'qcm',diff:'hard',len:'sp'},store.get('set',{}));
+function segInit(id,key){
+  const el=$(id);
+  el.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===S[key]);
+    b.onclick=()=>{S[key]=b.dataset.v;store.set('set',S);el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));summ();if(key!=='mode'&&key!=='diff')newSeries();else render()}});
+}
+segInit('#seg-kind','kind');segInit('#seg-mode','mode');segInit('#seg-diff','diff');segInit('#seg-len','len');
+function summ(){$('#setsum').textContent=[{all:'Chants et cris',song:'Chants',call:'Cris'}[S.kind],S.mode==='qcm'?'4 propositions':'Saisie libre',S.diff==='hard'?'espèces proches':'au hasard',(S.len==='sp'?'toutes les espèces':S.len+' sons')].join(' · ')}
+summ();
+function poolSp(level){return SP.filter(s=>s.lvl<=level)}
+function renderLevels(){
+  const best=store.get('best',{});
+  $('#levels').innerHTML=[1,2,3].map(l=>{
+    const n=poolSp(l).length; const L=LVL[l];
+    return `<button class="lvl" type="button" data-l="${l}" aria-pressed="${S.level==l}" style="--c:${L.c}">
+      <span class="t"><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${L.name}</span>
+      <span class="d">${L.d}</span>
+      <span class="n">${n} espèces · ${poolSp(l).reduce((a,s)=>a+s.recs.length,0)} sons</span>
+      ${best[l]!=null?`<span class="best">Meilleur score : ${best[l]} %</span>`:''}
+    </button>`}).join('');
+  $('#levels').querySelectorAll('.lvl').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;store.set('set',S);renderLevels();newSeries()});
+}
+
+/* ---------- quiz ---------- */
+let Q={};
+function recPool(){
+  return REC.filter(r=>r.sp.lvl<=S.level && (S.kind==='all' || (S.kind==='song'?r.kind==='song':r.kind!=='song')));
+}
+function newSeries(){
+  stopAll();
+  let pool=recPool();
+  // une espèce au plus une fois par série tant que possible
+  const bySp={}; shuffle(pool).forEach(r=>{(bySp[r.sp.i]=bySp[r.sp.i]||[]).push(r)});
+  const sps=shuffle(Object.keys(bySp)); const n=Math.min(S.len==='sp'?sps.length:+S.len,pool.length); const list=[];
+  let round=0; while(list.length<n){let added=false;for(const k of sps){if(list.length>=n)break;if(bySp[k][round]){list.push(bySp[k][round]);added=true}} if(!added)break; round++}
+  Q={list,pos:0,score:0,streak:0,answered:false,hint:0,missed:[],attempts:0};
+  render();
+}
+function cur(){return Q.list[Q.pos]}
+function distractors(r){
+  const pool=poolSp(S.level).filter(s=>s!==r.sp); let pick=[];
+  if(S.diff==='hard'){
+    const same=shuffle(pool.filter(s=>s.fam===r.sp.fam)); const gen=same.filter(s=>genus(s)===genus(r.sp));
+    pick=[...new Set([...gen,...same])].slice(0,3);
+  }
+  const rest=shuffle(pool.filter(s=>!pick.includes(s)));
+  while(pick.length<3&&rest.length)pick.push(rest.pop());
+  return shuffle([r.sp,...pick]);
+}
+function render(){
+  const r=cur(); const body=$('#qdone');
+  $('#qbody').hidden=!r; body.hidden=!!r;
+  $('#score').textContent=Q.score;$('#streak').textContent=Q.streak;
+  if(!r){
+    const pct=Q.attempts?Math.round(Q.score/Q.attempts*100):0;
+    const best=store.get('best',{}); if(best[S.level]==null||pct>best[S.level]){best[S.level]=pct;store.set('best',best)}
+    $('#count').textContent='Série terminée · '+LVL[S.level].name; $('#pbar').style.width='100%';
+    const miss=[...new Map(Q.missed.map(m=>[m.sp.i,m])).values()];
+    body.innerHTML=`<div class="done"><div class="score">${Q.score} / ${Q.attempts} <span style="font-size:1rem;color:var(--muted)">(${pct} %)</span></div>
+      ${miss.length?`<div><b>À retravailler</b><ul class="miss">${miss.map(m=>`<li><button class="btn fbplay" data-who="miss:${m.xc}" data-xc="${m.xc}" type="button" aria-label="Écouter"><span>${ICON_PLAY}</span></button> ${esc(m.sp.fr)} <i class="sp" style="color:var(--muted)">${m.sp.sci}</i> <a href="#sonotheque" data-go="${m.sp.i}" style="color:var(--muted);font-size:.85rem">tous ses sons</a></li>`).join('')}</ul></div>`:'<div>Aucune erreur, bravo !</div>'}
+      <div><button class="btn primary" id="again" type="button">Nouvelle série</button></div></div>`;
+    $('#again').onclick=newSeries; bindFbPlay(body); bindGo(body); renderLevels(); return;
+  }
+  $('#count').textContent=`Son ${Q.pos+1} / ${Q.list.length} · ${LVL[S.level].name}`;
+  $('#pbar').style.width=(Q.pos/Q.list.length*100)+'%';
+  $('#hint').textContent=Q.hint>=1?[KIND_FR[r.kind]+(r.type?' ('+typeFr(r.type)+')':''),Q.hint>=2?'groupe : '+r.sp.fam:'',Q.hint>=3?'initiale : '+r.sp.fr[0]+'…':''].filter(Boolean).join(' · '):'';
+  $('#hintbtn').disabled=Q.answered||Q.hint>=3;
+  const ans=$('#answer');
+  if(S.mode==='qcm'){
+    if(!Q.opts||Q.optsFor!==r){Q.opts=distractors(r);Q.optsFor=r}
+    ans.innerHTML='<div class="choices">'+Q.opts.map((s,i)=>`<button type="button" class="choice" data-i="${s.i}" ${Q.answered?'disabled':''}><span class="k">${i+1}</span><span><span class="nm">${esc(s.fr)}</span><span class="vn"><i class="sp">${s.sci}</i></span></span></button>`).join('')+'</div>';
+    ans.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(SP[+b.dataset.i]));
+    if(Q.answered){ans.querySelectorAll('.choice').forEach(b=>{const s=SP[+b.dataset.i];if(s===r.sp)b.classList.add('right');else if(s===Q.given)b.classList.add('wrong')})}
+  } else {
+    ans.innerHTML=`<form class="free" id="freef"><input id="freein" list="splist" autocomplete="off" placeholder="Nom français ou scientifique" ${Q.answered?'disabled':''}><button class="btn primary" ${Q.answered?'disabled':''}>Valider</button></form><datalist id="splist">${poolSp(S.level).map(s=>`<option value="${esc(s.fr)}">`).join('')}</datalist>`;
+    $('#freef').onsubmit=e=>{e.preventDefault();const v=norm($('#freein').value);if(!v)return;
+      const s=SP.find(s=>norm(s.fr)===v||norm(s.sci)===v)||{fr:$('#freein').value,sci:'',i:-1};answer(s)};
+    if(!Q.answered)setTimeout(()=>$('#freein')&&$('#freein').focus(),0);
+  }
+  const fb=$('#fb');
+  if(Q.answered){
+    const ok=Q.given===r.sp;
+    fb.innerHTML=`<div class="fb ${ok?'ok':'ko'}"><span class="verdict">${ok?'Bonne réponse':'Raté'+(Q.given&&Q.given.fr?' — tu as répondu '+esc(Q.given.fr):'')}</span>
+      <span class="big">${esc(r.sp.fr)} <i class="sp" style="font-weight:600;font-size:1rem">${r.sp.sci}</i></span>
+      <span class="meta">${KIND_FR[r.kind]}${r.type&&typeFr(r.type)!==KIND_FR[r.kind].toLowerCase()?' — '+esc(typeFr(r.type)):''} · ${esc(r.loc)} · ${r.date}</span>
+      <span class="meta">Enregistrement <a href="https://xeno-canto.org/${r.xc}" target="_blank" rel="noopener">XC${r.xc}</a> de ${esc(r.rec)} · ${r.lic}</span>
+      <div class="row"><button class="btn primary" id="next" type="button">Suivant <span class="kbd">Entrée</span></button>
+      ${(()=>{const c={};return r.sp.recs.filter(x=>x!==r).map(x=>{c[x.kind]=(c[x.kind]||0)+1;return `<button class="btn fbplay" type="button" data-who="other:${x.xc}" data-xc="${x.xc}"><span>${ICON_PLAY}</span>${KIND_FR[x.kind]} ${c[x.kind]}</button>`}).join('')})()}</div></div>`;
+    $('#next').onclick=next; bindFbPlay(fb);
+  } else fb.innerHTML='';
+  syncButtons();
+}
+function bindFbPlay(root){root.querySelectorAll('.fbplay').forEach(b=>b.onclick=()=>play(b.dataset.xc,b.dataset.who))}
+function bindGo(root){root.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();goSp(+a.dataset.go)})}
+function answer(s){
+  if(Q.answered)return; const r=cur(); Q.answered=true; Q.given=s; Q.attempts++;
+  if(s===r.sp){Q.score++;Q.streak++}else{Q.streak=0;Q.missed.push(r);
+}
+  render();
+}
+function next(){stopAll();preload(Q.list[Q.pos+1]);Q.pos++;Q.answered=false;Q.hint=0;Q.given=null;Q.opts=null;clearSpec();$('#tcur').textContent='0:00';$('#tdur').textContent='–:––';render();setTimeout(()=>{const r=cur();if(r)play(r.xc,'quiz')},150)}
+$('#qplay').onclick=()=>{const r=cur();if(r)play(r.xc,'quiz')};
+$('#hintbtn').onclick=()=>{if(!Q.answered&&Q.hint<3){Q.hint++;render()}};
+$('#restart').onclick=()=>{newSeries();$('#settings').open=false};
+document.addEventListener('keydown',e=>{
+  if(location.hash==='#sonotheque')return;
+  if(e.target.matches('input,select,textarea'))return;
+  if(e.key===' '){e.preventDefault();$('#qplay').click()}
+  else if(/^[1-4]$/.test(e.key)&&S.mode==='qcm'&&!Q.answered){const b=document.querySelectorAll('.choice')[+e.key-1];b&&b.click()}
+  else if(e.key==='Enter'&&Q.answered){next()}
+  else if(e.key==='h'||e.key==='H'){$('#hintbtn').click()}
+});
+
+/* ---------- sonothèque ---------- */
+FAMS.forEach(f=>$('#famsel').insertAdjacentHTML('beforeend',`<option>${esc(f)}</option>`));
+function renderLib(){
+  const q=norm($('#q').value), fam=$('#famsel').value, lv=$('#lvlsel').value;
+  const list=SP.filter(s=>(!fam||s.fam===fam)&&(!lv||s.lvl==lv)&&(!q||norm(s.fr+' '+s.sci).includes(q)));
+  if(!list.length){$('#lib').innerHTML='<p class="empty">Aucune espèce ne correspond.</p>';return}
+  $('#lib').innerHTML=FAMS.filter(f=>list.some(s=>s.fam===f)).map(f=>{
+    const ss=list.filter(s=>s.fam===f).sort((a,b)=>a.lvl-b.lvl||a.fr.localeCompare(b.fr,'fr'));
+    return `<section class="fam"><h2>${esc(f)} <span class="c">${ss.length}</span></h2><div class="rows">${ss.map(s=>`
+      <div class="sprow" id="sp-${s.i}">
+        <div><span class="nm">${esc(s.fr)}</span> <span class="tag" style="--c:${LVL[s.lvl].c}">${LVL[s.lvl].name}</span><div class="sub"><i class="sp">${s.sci}</i></div></div>
+        <div class="minis">${s.recs.map(r=>`<button class="mini" type="button" data-xc="${r.xc}" title="${KIND_FR[r.kind]} — ${esc(typeFr(r.type))}"><span class="ic">${ICON_PLAY}</span>${KIND_S[r.kind]}</button>`).join('')}</div>
+        <div class="nowp" hidden></div>
+      </div>`).join('')}</div></section>`}).join('');
+  $('#lib').querySelectorAll('.mini').forEach(b=>b.onclick=()=>{
+    play(b.dataset.xc,'lib:'+b.dataset.xc);
+    const r=RBY[b.dataset.xc]; document.querySelectorAll('.nowp').forEach(n=>n.hidden=true);
+    const n=b.closest('.sprow').querySelector('.nowp'); n.hidden=false;
+    n.innerHTML=`${KIND_FR[r.kind]} (${esc(typeFr(r.type))}) · ${esc(r.loc)}, ${r.date} · <a href="https://xeno-canto.org/${r.xc}" target="_blank" rel="noopener">XC${r.xc}</a> de ${esc(r.rec)} · ${r.lic}`;
+  });
+  syncButtons();
+}
+$('#q').oninput=renderLib;$('#famsel').onchange=renderLib;$('#lvlsel').onchange=renderLib;
+function goSp(i){location.hash='sonotheque';$('#q').value='';$('#famsel').value='';$('#lvlsel').value='';renderLib();
+  setTimeout(()=>{const el=$('#sp-'+i);if(el){el.classList.add('hl');el.scrollIntoView({block:'center'});setTimeout(()=>el.classList.remove('hl'),2500)}},50)}
+
+/* ---------- navigation ---------- */
+function route(){
+  const lib=location.hash==='#sonotheque';
+  $('#view-quiz').hidden=lib;$('#view-lib').hidden=!lib;
+  $('#tab-quiz').toggleAttribute('aria-current',!lib);$('#tab-lib').toggleAttribute('aria-current',lib);
+  if(lib){$('#tab-lib').setAttribute('aria-current','page');if(!$('#lib').innerHTML)renderLib()}else $('#tab-quiz').setAttribute('aria-current','page');
+  if(owner&&owner.startsWith(lib?'quiz':'lib'))stopAll();
+}
+window.addEventListener('hashchange',route);
+renderLevels();newSeries();route();preload(Q.list[0]);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{});
+</script>
+</body>
+</html>
