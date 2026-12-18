@@ -123,7 +123,7 @@ main{padding:20px 0 calc(60px + env(safe-area-inset-bottom,0px))}
 .duo .choice{flex-direction:column;align-items:stretch;padding:0;overflow:hidden}
 .duo .choice img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--sunk)}
 .duo .choice .tx{padding:10px 12px}
-.free{display:flex;gap:8px;flex-wrap:wrap}
+.free{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
 .free input{flex:1 1 220px;min-width:0;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .snd{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;display:grid;gap:8px;justify-items:center}
@@ -225,6 +225,23 @@ dl.facts dt{color:var(--mute);font-weight:600}dl.facts dd{margin:0}
 .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--badbg);color:var(--bad);border:1px solid var(--bad);border-radius:12px;padding:10px 14px;z-index:50;max-width:92vw;font-weight:600}
 footer{color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);margin-top:40px;padding-top:18px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pheno{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pbars{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:120px;align-items:end}
+.pb2{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.pb2 i{display:block;width:100%;border-radius:5px 5px 2px 2px;background:var(--acc,#3d7a4c);opacity:.8}
+.pb2.now i{opacity:1;outline:2px solid var(--fg)}
+.pb2 span{font-size:.72rem;color:var(--mute);font-weight:700}
+.phq{position:relative;border-radius:16px;overflow:hidden;background:#000;max-height:62vh;display:flex;justify-content:center}
+.phq img{max-width:100%;max-height:62vh;object-fit:contain;display:block}
+.phq .cr{position:absolute;left:0;right:0;bottom:0;font-size:.68rem;color:#eee;padding:16px 10px 6px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.choices.one{grid-template-columns:1fr!important}
+.pad{padding:16px}
+.idb{border-left:4px solid var(--acc,#3d7a4c)}
+.fhead>*{min-width:0}.thumbs{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:thin}.thumbs img,.thumbs button{flex:none}
+.acw{position:relative;flex:1;min-width:0}.acw input{width:100%}
+.acl{position:static;margin-top:6px;list-style:none;margin:0;padding:4px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35);max-height:300px;overflow:auto}
+.acl li{display:flex;flex-direction:column;padding:8px 10px;border-radius:8px;cursor:pointer}.acl li i{font-size:.82rem;color:var(--mute)}
+.acl li:hover,.acl li.on{background:var(--sunk,#eee)}
 </style>
 </head>
 <body>
@@ -283,7 +300,7 @@ const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" widt
 const LV=[null,{n:'Débutant',c:'var(--l1)'},{n:'Intermédiaire',c:'var(--l2)'},{n:'Confirmé',c:'var(--l3)'}];
 const KIND={song:G.kindSong,call:G.kindCall,drum:'Tambourinage',other:'Autre son'};
 /* ---------- données ---------- */
-const SP=G.sp.map((s,i)=>({i,fr:s.fr,sci:s.sci,fam:s.fam,lvl:s.lvl,f:s.f,ph:s.ph||[],grid:s.grid||[],nfr:s.nfr||0,tx:s.tx,sl:s.sl,recs:[]}));
+const SP=G.sp.map((s,i)=>({i,fr:s.fr,sci:s.sci,fam:s.fam,lvl:s.lvl,f:s.f,ph:s.ph||[],grid:s.grid||[],nfr:s.nfr||0,hist:s.hist||null,tx:s.tx,sl:s.sl,recs:[]}));
 const BYSCI=Object.fromEntries(SP.map(s=>[s.sci,s]));
 const REC=G.rec.map(r=>({xc:r[0],sp:SP[r[1]],kind:r[2],type:r[3],loc:r[4],date:r[5],rec:r[6],lic:r[7],t0:r[8],dur:r[9]}));
 REC.forEach(r=>r.sp.recs.push(r));
@@ -369,14 +386,84 @@ const GAMES=[
  {id:'sosies',n:'Duel de sosies',d:'Deux espèces faciles à confondre, à vous de trancher à l’oreille.',k:'Affûter l’oreille',ic:'<circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="21" cy="16" r="8" fill="currentColor" opacity=".55"/>'},
  {id:'bonson',n:'Le bon son',d:'On vous donne l’espèce : retrouvez son chant parmi trois sons.',k:'À l’envers',ic:'<path d="M4 16h3l3-8 4 16 4-12 3 6h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'},
  {id:'chrono',n:'Contre-la-montre',d:'60 secondes, quatre choix, le plus de bonnes réponses possible. Le chrono s’arrête pendant le chargement.',k:'Réflexes',ic:'<circle cx="16" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 18v-6M12 3h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
- {id:'survie',n:'Survie',d:'Quatre choix, trois vies. Jusqu’où irez-vous ?',k:'Série record',ic:'<path d="M16 28S4 20 4 11.5A6 6 0 0 1 16 8a6 6 0 0 1 12 3.5C28 20 16 28 16 28z" fill="currentColor"/>'}
+ {id:'survie',n:'Survie',d:'Quatre choix, trois vies. Jusqu’où irez-vous ?',k:'Série record',ic:'<path d="M16 28S4 20 4 11.5A6 6 0 0 1 16 8a6 6 0 0 1 12 3.5C28 20 16 28 16 28z" fill="currentColor"/>'},
+ {id:'photo',n:'Identification photo',d:'Une photo, quatre espèces proches : reconnaître l’animal à vue. Des centaines de photos différentes.',k:'À vue',ic:'<rect x="4" y="8" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 8l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="2.4"/>'},
+ {id:'eco',n:'Quiz écologie',d:'Habitats, mode de vie, répartition, saison d’observation et statut : questions tirées des fiches.',k:'Écologie',ic:'<path d="M6 26C6 14 14 6 27 5c0 13-8 21-21 21z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 26 19 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
 ];
 const poolSp=()=>SP.filter(s=>s.lvl<=S.level);
 const recOk=r=>S.kind==='all'||(S.kind==='song'?r.kind==='song':r.kind!=='song');
+/* ===== Photos, écologie, périodes (ajout déc. 2026) ===== */
+const MOISC=['J','F','M','A','M','J','J','A','S','O','N','D'];
+const MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const LRN={CR:'en danger critique',EN:'en danger',VU:'vulnérable',NT:'quasi menacée',LC:'préoccupation mineure',NA:'non évaluée (introduite)',DD:'données insuffisantes'};
+const hasSon=s=>s.recs.length>0;
+const phLoc=p=>(p.reg?' · '+esc(p.dep&&p.reg!==p.dep?p.reg:p.reg):p.lieu?' · '+esc(p.lieu):'')+(p.date?' · '+esc(new Date(p.date).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})):'');
+const photoSrc=(p)=>'photos/'+p.f;
+function phenoHTML(s){const h=s.hist;if(!h||!h.some(x=>x))return '';const m=Math.max(...h);const now=new Date().getMonth();
+  return `<div class="pheno"><div class="pbars">${h.map((v,k)=>`<div class="pb2${k===now?' now':''}" title="${MOISL[k]} : ${v} obs."><i style="height:${Math.max(3,Math.round(v/m*100))}%"></i><span>${MOISC[k]}</span></div>`).join('')}</div>
+  <p class="note" style="margin:6px 0 0">Observations iNaturalist en France par mois (${h.reduce((a,b)=>a+b,0).toLocaleString('fr-FR')} au total). Plus il y a d'observateurs, plus la barre monte : c'est un indicateur de présence et d'activité, pas un comptage.</p></div>`}
+/* --- classement saisonnier à partir de l'histogramme, corrigé de l'effort d'observation du groupe --- */
+let GROUP_H=null;
+function seasonOf(s){const h=s.hist;if(!h)return null;const tot=h.reduce((a,b)=>a+b,0);if(tot<60)return null;
+  if(!GROUP_H){GROUP_H=Array(12).fill(0);SP.forEach(o=>(o.hist||[]).forEach((v,k)=>GROUP_H[k]+=v/Math.max(1,(o.hist||[]).reduce((a,b)=>a+b,0))))}
+  const r=h.map((v,k)=>v/tot/Math.max(1e-6,GROUP_H[k]/SP.length));const avg=ks=>ks.reduce((a,k)=>a+r[k],0)/ks.length;
+  const ete=avg([4,5,6,7]),hiv=avg([10,11,0,1]),mx=Math.max(...r),mn=Math.min(...r);
+  if(GRP==='oiseaux'){if(ete>4*hiv&&hiv<0.4)return 'ete';if(hiv>4*ete&&ete<0.4)return 'hiver';if(mn>0.35&&mx<2.2)return 'annee';return null}
+  const raw=[[11,0,1],[2,3,4],[5,6,7],[8,9,10]].map(ks=>ks.reduce((a,k)=>a+h[k],0));const best=raw.indexOf(Math.max(...raw));const sorted=raw.slice().sort((a,b)=>b-a);
+  return sorted[0]>1.3*sorted[1]?['s_hiver','s_print','s_ete','s_aut'][best]:null}
+const SEASON_TXT={ete:'Surtout du printemps à la fin de l’été (migrateur estivant)',hiver:'Surtout en automne et en hiver (hivernant)',annee:'Toute l’année',passage:'Surtout aux passages migratoires',
+  s_hiver:'En hiver',s_print:'Au printemps',s_ete:'En été',s_aut:'En automne'};
+/* --- utilitaires quiz texte --- */
+const toks=t=>new Set(norm(t).split(' ').filter(w=>w.length>3));
+function distinct(a,b){const A=toks(a),B=toks(b);if(!A.size||!B.size)return false;let i=0;A.forEach(w=>{if(B.has(w))i++});return i/Math.min(A.size,B.size)<0.25}
+const firstS=t=>{t=(t||'').trim();const m=t.match(/^(.{25,200}?[.;!?])(\s|$)/);return (m?m[1]:t.slice(0,200)).replace(/[.;]$/,'')};
+function mask(t,s){let o=t||'';[s.fr,s.sci,s.sci.split(' ')[0]].forEach(n=>{if(n&&n.length>3)o=o.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'cette espèce')});return o}
+function others(P,s,n,test){const o=[];shuffle(P.filter(x=>x!==s&&!s.sos.includes(x)&&test(x))).forEach(x=>{if(o.length<n)o.push(x)});return o}
+function qText(P,s,label,field){const t=s.f[field];if(!t||firstS(t).length<30)return null;const o=[];shuffle(P.filter(x=>x!==s&&x.fam!==s.fam&&x.f[field])).forEach(x=>{if(o.length<3&&distinct(firstS(x.f[field]),firstS(t)))o.push(x)});if(o.length<3)return null;
+  const c=shuffle([s,...o]);return {sp:s,q:`${label} : « ${mask(firstS(t),s)} »`,sub:'De quelle espèce s’agit-il ?',c:c.map(x=>x.fr),a:c.indexOf(s),e:mask(t,s)}}
+function qRev(P,s,q,field){const t=s.f[field];if(!t)return null;const o=[];shuffle(P.filter(x=>x!==s&&x.fam!==s.fam&&x.f[field])).forEach(x=>{if(o.length<3&&distinct(firstS(x.f[field]),firstS(t))&&o.every(y=>distinct(firstS(y.f[field]),firstS(x.f[field]))))o.push(x)});if(o.length<3)return null;
+  const c=shuffle([s,...o]);return {sp:s,q,c:c.map(x=>mask(firstS(x.f[field]),x)),a:c.indexOf(s),e:t}}
+function ecoList(P,n){const G=[];
+  P.forEach(s=>{
+    G.push(qText(P,s,'Habitat','hab'));G.push(qText(P,s,'Mode de vie','bio'));G.push(qText(P,s,'Répartition','rep'));
+    G.push(qRev(P,s,`Où vit : ${s.fr} ?`,'hab'));G.push(qRev(P,s,`Mode de vie de : ${s.fr} ?`,'bio'));
+    const se=seasonOf(s);
+    if(se){const opts=GRP==='oiseaux'?['annee','ete','hiver','passage']:['s_hiver','s_print','s_ete','s_aut'];
+      G.push({sp:s,q:GRP==='oiseaux'?`Quand peut-on observer ${s.fr} en France ?`:`À quelle saison observe-t-on le plus : ${s.fr} ?`,c:opts.map(o=>SEASON_TXT[o]),a:opts.indexOf(se),e:`${s.f.per||''} (d'après la répartition mensuelle des observations iNaturalist en France)`,pheno:true})}
+    if(s.f.lr&&s.f.lr!=='NA'){const cats=['EN','VU','NT','LC'];const cs=cats.includes(s.f.lr)?cats:['CR','EN','VU','LC'];
+      G.push({sp:s,q:`Quel est le statut de ${s.fr} sur la Liste rouge nationale (2026) ?`,c:cs.map(c=>c+' — '+LRN[c]),a:cs.indexOf(s.f.lr),e:s.f.st})}
+  });
+  return shuffle(G.filter(Boolean)).slice(0,n)}
+function photoList(P,n){const out=[];const used=new Set();const L=P.filter(s=>s.ph.length);
+  for(let k=0;out.length<n&&k<n*6;k++){const s=pick(L);const ps=s.ph.filter(p=>!used.has(p.f));if(!ps.length)continue;const p=pick(ps);used.add(p.f);out.push({sp:s,p})}
+  return out}
+function photoChoices(s){const P=poolSp().filter(x=>x!==s&&x.ph.length);let o=shuffle(s.sos.filter(x=>P.includes(x)));
+  o=o.concat(shuffle(P.filter(x=>x.fam===s.fam&&!o.includes(x))));o=o.concat(shuffle(P.filter(x=>!o.includes(x))));return shuffle([s,...o.slice(0,3)])}
+function renderPhoto(r){const body=$('#p-body');const s=r.sp,p=r.p;
+  if(!r.opts)r.opts=photoChoices(s);
+  body.innerHTML=`<div class="phq"><img src="${photoSrc(p)}" alt="Quelle est cette espèce ?"><div class="cr">${esc(p.attr||'')}${p.reg?` · <b>${esc(p.reg)}</b>`:''}</div></div>
+   <p class="q" style="margin:14px 0 0">Quelle est cette espèce ?</p><div class="choices">${r.opts.map((o,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span><b>${esc(o.fr)}</b><small>${esc(o.sci)}</small></span></button>`).join('')}</div><div id="fbk"></div>`;
+  $$('.choice').forEach(b=>b.onclick=()=>{if(Q.ans)return;Q.ans=true;Q.att++;const g=r.opts[+b.dataset.k];const ok=g===s;record(s,ok,g);
+    if(ok){Q.score++;Q.streak++}else{Q.streak=0;Q.missed.push(r)}
+    $$('.choice').forEach((x,j)=>{x.disabled=true;if(r.opts[j]===s)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
+    $('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'} noimg"><div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté — c’était'}</span><span class="big">${esc(s.fr)} <span class="sp" style="font-size:1rem;font-weight:500;color:var(--mute)">${esc(s.sci)}</span></span>
+      ${s.f.id?`<span class="meta" style="color:var(--fg)"><b>À regarder :</b> ${esc(s.f.id)}</span>`:''}${!ok&&g?`<span class="meta">Vous avez répondu ${esc(g.fr)}${g.f.cf?'':''}.</span>`:''}
+      <span class="meta">Photo ${esc(p.attr||'')}${phLoc(p)} · <a href="${p.obs?'https://www.inaturalist.org/observations/'+p.obs:'https://www.inaturalist.org/photos/'+p.pid}" target="_blank" rel="noopener">voir sur iNaturalist</a></span>
+      <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`;
+    $('#next').onclick=next;$('#tofiche').onclick=()=>{Q.keep=true};upd();
+    if(Q.mode==='survie'&&Q.lives<=0){$('#next').textContent='Voir le résultat';$('#next').onclick=finish}})}
+function renderEco(r){const body=$('#p-body');
+  body.innerHTML=`<div class="pad"><p class="q">${esc(r.q)}</p>${r.sub?`<p class="note" style="margin:-6px 0 8px">${esc(r.sub)}</p>`:''}<div class="choices one">${r.c.map((t,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span><b>${esc(t)}</b></span></button>`).join('')}</div><div id="fbk"></div></div>`;
+  $$('.choice').forEach(b=>b.onclick=()=>{if(Q.ans)return;Q.ans=true;Q.att++;const k=+b.dataset.k;const ok=k===r.a;if(ok)Q.score++;else Q.missed.push(r);record(r.sp,ok,null);
+    $$('.choice').forEach((x,j)=>{x.disabled=true;if(j===r.a)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
+    const s=r.sp;$('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'}">${s.ph[0]?`<img src="${photo(s)}" alt="">`:'<div></div>'}<div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté'}</span><span class="big">${esc(s.fr)}</span><span class="meta" style="color:var(--fg)">${esc(r.e)}</span>${r.pheno?phenoHTML(s):''}
+      <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`;
+    $('#next').onclick=next;$('#tofiche').onclick=()=>{Q.keep=true};upd()})}
+
 function renderJouer(){
   const P=SP.filter(s=>s.ph.length&&s.lvl===1);const h=shuffle(P.slice()).slice(0,3);
   $('#hero-ph').innerHTML=h.map(s=>`<img src="${photo(s)}" alt="">`).join('');
-  $('#hero-p').textContent=`${SP.length} espèces, ${fmt(REC.length)} sons enregistrés en France sur Xeno-canto. Six jeux, des fiches illustrées et le suivi de vos progrès.`;
+  $('#hero-p').textContent=`${SP.length} espèces, ${fmt(REC.length)} sons enregistrés en France sur Xeno-canto, ${fmt(SP.reduce((a,s)=>a+s.ph.length,0))} photos. Huit jeux (à l’oreille, à vue et écologie), des fiches illustrées et le suivi de vos progrès.`;
   $('#levels').innerHTML=[1,2,3].map(l=>{const n=SP.filter(s=>s.lvl<=l);return `<button class="lvl" style="--c:${LV[l].c}" data-l="${l}" aria-pressed="${S.level==l}">
     <b><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${LV[l].n}</b><span>${esc(G.lvlDesc[l-1])}</span><em>${n.length} espèces · ${fmt(n.reduce((a,s)=>a+s.recs.length,0))} sons</em></button>`}).join('');
   $$('.lvl').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;saveS();renderJouer()});
@@ -407,7 +494,9 @@ function start(mode,opts={}){
   let pool=opts.pool||poolSp();
   const g=GAMES.find(x=>x.id===mode);
   Q={mode,g,pos:0,score:0,att:0,streak:0,lives:3,missed:[],ans:false,hint:0,used:new Set(),custom:!!opts.pool,t0:null,left:60,loading:false};
-  if(mode==='chrono'||mode==='survie'){Q.list=buildList(pool,9999);Q.endless=true}
+  if(mode==='photo'){Q.list=photoList(pool,seriesLen(pool))}
+  else if(mode==='eco'){Q.list=ecoList(pool,seriesLen(pool))}
+  else if(mode==='chrono'||mode==='survie'){Q.list=buildList(pool,9999);Q.endless=true}
   else if(mode==='sosies'){
     const pairs=[];const seen=new Set();
     pool.forEach(s=>s.sos.forEach(o=>{if(pool.includes(o)){const k=[s.sci,o.sci].sort().join('|');if(!seen.has(k)){seen.add(k);pairs.push([s,o])}}}));
@@ -427,7 +516,7 @@ function start(mode,opts={}){
 }
 const cur=()=>Q&&Q.list[Q.pos];
 function distract(sp,n){
-  const pool=poolSp().filter(s=>s!==sp);let out=[];
+  const pool=poolSp().filter(s=>s!==sp&&hasSon(s));let out=[];
   if(S.diff==='hard'){out=shuffle(sp.sos.filter(s=>pool.includes(s)));const fam=shuffle(pool.filter(s=>s.fam===sp.fam&&!out.includes(s)));out=out.concat(fam)}
   const rest=shuffle(pool.filter(s=>!out.includes(s)));out=out.concat(rest);
   return out.slice(0,n);
@@ -450,6 +539,8 @@ function render(){
   if(!r){finish();return}
   const body=$('#p-body');
   if(Q.mode==='bonson'){renderBonson(r);return}
+  if(Q.mode==='photo'){renderPhoto(r);return}
+  if(Q.mode==='eco'){renderEco(r);return}
   if(!Q.ans){
     body.innerHTML=playerHTML()+'<div class="ans" id="ans"></div><div id="fbk"></div>';
     cv=$('#spec');cx=cv.getContext('2d');clearSpec();$('#tdur').textContent=mmss(r.dur);
@@ -457,8 +548,20 @@ function render(){
     $('#hintbtn').onclick=()=>{if(Q.hint<3){Q.hint++;hint()}};hint();
     const ans=$('#ans');
     if(Q.mode==='libre'){
-      ans.innerHTML=`<form class="free" id="ff"><input id="fi" list="dl" autocomplete="off" placeholder="Nom français ou scientifique"><button class="btn pri">Valider</button></form><datalist id="dl">${poolSp().map(s=>`<option value="${esc(s.fr)}">`).join('')}</datalist>`;
-      $('#ff').onsubmit=e=>{e.preventDefault();const v=norm($('#fi').value);if(!v)return;const s=SP.find(s=>norm(s.fr)===v||norm(s.sci)===v);answer(s||{fr:$('#fi').value,sci:''})};
+      ans.innerHTML=`<form class="free" id="ff" autocomplete="off"><div class="acw"><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nom français ou latin"><ul id="acl" class="acl" hidden></ul></div><button class="btn pri">Valider</button></form>`;
+      const fi=$('#fi'),acl=$('#acl');let sel=-1,items=[];
+      const cands=SP.filter(hasSon);
+      const findSp=v=>{v=norm(v).replace(/'/g,'');return SP.find(s=>norm(s.fr)===v||norm(s.sci).replace(/'/g,'')===v||norm(s.fr+' '+s.sci).replace(/'/g,'')===v)};
+      const show=()=>{const v=norm(fi.value).replace(/'/g,'');if(!v){acl.hidden=true;items=[];return}
+        const sc=s=>{const a=norm(s.fr),b=norm(s.sci).replace(/'/g,'');return a.startsWith(v)||b.startsWith(v)?0:a.split(' ').some(w=>w.startsWith(v))||b.split(' ').some(w=>w.startsWith(v))?1:(a.includes(v)||b.includes(v))?2:9};
+        items=cands.map(s=>[sc(s),s]).filter(x=>x[0]<9).sort((x,y)=>x[0]-y[0]||x[1].fr.localeCompare(y[1].fr,'fr')).slice(0,8).map(x=>x[1]);sel=-1;
+        acl.innerHTML=items.map((s,k)=>`<li data-k="${k}"><b>${esc(s.fr)}</b><i>${esc(s.sci)}</i></li>`).join('');acl.hidden=!items.length;
+        $$('#acl li').forEach(li=>li.onmousedown=e=>{e.preventDefault();const s=items[+li.dataset.k];fi.value=s.fr;acl.hidden=true;answer(s)})};
+      fi.oninput=show;fi.onblur=()=>setTimeout(()=>acl.hidden=true,150);
+      fi.onkeydown=e=>{if(acl.hidden||!items.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();sel=(sel+(e.key==='ArrowDown'?1:items.length-1))%items.length;$$('#acl li').forEach((li,k)=>li.classList.toggle('on',k===sel))}
+        else if(e.key==='Enter'&&sel>=0){e.preventDefault();e.stopPropagation();const s=items[sel];fi.value=s.fr;acl.hidden=true;answer(s)}};
+      $('#ff').onsubmit=e=>{e.preventDefault();const v=fi.value.trim();if(!v)return;acl.hidden=true;answer(findSp(v)||{fr:v,sci:''})};
+      setTimeout(()=>fi.focus(),300);
     }else{
       let opts;
       if(Q.mode==='sosies'){opts=shuffle(r.pair.slice());}
@@ -550,36 +653,38 @@ function renderFiche(i){
   <div class="fhead" style="margin-top:12px"><div><div class="gal" id="gal"></div><div class="thumbs" id="thumbs"></div></div>
    <div><span class="fpill"><span style="width:8px;height:8px;border-radius:50%;background:${LV[s.lvl].c};display:inline-block"></span>${LV[s.lvl].n} · ${esc(s.fam)}</span>
     <h1>${esc(s.fr)}</h1><p class="la">${esc(s.sci)}</p>
-    <dl class="facts"><dt>Taille</dt><dd>${esc(F.t)}</dd><dt>Statut</dt><dd>${esc(F.st)}</dd><dt>${GRP==='oiseaux'?'Période de chant':'Période de chant'}</dt><dd>${esc(F.per)}</dd>
-     <dt>Sons</dt><dd>${s.recs.length} enregistrements</dd>${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes (${Math.round(r*100)} %)</dd>`:''}</dl>
-    <div class="links"><button class="btn pri" id="train" type="button">S'entraîner sur cette espèce et ses sosies</button>
+    <dl class="facts"><dt>Taille</dt><dd>${esc(F.t)}</dd><dt>Statut</dt><dd>${esc(F.st)}</dd><dt>${hasSon(s)?'Période de chant':'Période d’activité'}</dt><dd>${esc(F.per)}</dd>
+     ${hasSon(s)?`<dt>Sons</dt><dd>${s.recs.length} enregistrements</dd>`:''}<dt>Photos</dt><dd>${s.ph.length}</dd>${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes (${Math.round(r*100)} %)</dd>`:''}</dl>
+    <div class="links">${hasSon(s)?`<button class="btn pri" id="train" type="button">S'entraîner sur cette espèce et ses sosies</button>`:''}
      ${s.tx?`<a class="btn" href="https://www.inaturalist.org/taxa/${s.tx}" target="_blank" rel="noopener">iNaturalist</a>`:''}
-     <a class="btn" href="https://xeno-canto.org/explore?query=${encodeURIComponent(s.sci.replace(/'/g,''))}" target="_blank" rel="noopener">Xeno-canto</a>
+     ${hasSon(s)?`<a class="btn" href="https://xeno-canto.org/explore?query=${encodeURIComponent(s.sci.replace(/'/g,''))}" target="_blank" rel="noopener">Xeno-canto</a>`:''}
      <a class="btn" href="${wiki}" target="_blank" rel="noopener">Wikipédia</a></div></div></div>
-  <div class="ear"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15a6 6 0 1 1 11-3c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 11a2 2 0 1 1 3 2"/></svg>À l'oreille</h2>
+  ${hasSon(s)?`  <div class="ear"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15a6 6 0 1 1 11-3c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 11a2 2 0 1 1 3 2"/></svg>À l'oreille</h2>
    <div class="mn"><small>Pour s'en souvenir</small>${esc(F.mn)}</div>
    <div class="two"><div><h3>${GRP==='oiseaux'?'Chant':'Chant nuptial'}</h3><p>${esc(F.ch)}</p></div><div><h3>Cris</h3><p>${esc(F.cr)}</p></div></div>
    <div><h3>Les ${s.recs.length} sons de l'appli</h3><div class="sounds">${s.recs.map((x,k)=>`<div class="srow"><button class="pb" type="button" data-play="f${x.xc}" data-x="${x.xc}" aria-label="Écouter"><span class="ic"></span></button>
      <div><span class="k">${KIND[x.kind]}</span> <span class="m">${x.type&&typeFr(x.type)!==KIND[x.kind].toLowerCase()?esc(typeFr(x.type))+' · ':''}${esc(x.loc)} · ${esc(x.date)}</span><div class="m"><a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a> · ${esc(x.rec)} · ${esc(x.lic)}</div></div>
-     <span class="d">${mmss(x.dur)}</span><div class="prog"><div data-prog="${x.xc}"></div></div></div>`).join('')}</div></div></div>
+     <span class="d">${mmss(x.dur)}</span><div class="prog"><div data-prog="${x.xc}"></div></div></div>`).join('')}</div></div></div>`:''}
   <div class="blocks">
+   ${F.id?`<div class="blk idb"><h3>Identification</h3><p>${esc(F.id)}</p></div>`:''}
    <div class="blk"><h3>Habitat</h3><p>${esc(F.hab)}</p></div>
    <div class="blk"><h3>Mode de vie</h3><p>${esc(F.bio)}</p></div>
    <div class="blk"><h3>Répartition en France</h3><p>${esc(F.rep)}</p></div>
    <div class="blk"><h3>Confusions possibles</h3><p>${esc(F.cf)}</p>${s.sos.length?`<div class="sos">${s.sos.map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}</div>`:''}</div>
   </div>
-  <div class="sect"><h2>Observations en France <small>iNaturalist</small></h2>
+  ${s.hist?`<div class="sect"><h2>Période d’observation <small>${esc(F.per||'')}</small></h2>${phenoHTML(s)}</div>`:''}
+  ${s.grid.length?`<div class="sect"><h2>Observations en France <small>iNaturalist</small></h2>
    <div class="mapbox"><div id="map"></div><div class="legend"><span><b style="background:#fec44f"></b>1 obs.</span><span><b style="background:#fe9929"></b>2–4</span><span><b style="background:#d95f0e"></b>5–19</span><span><b style="background:#8c2d04"></b>20 et +</span><span id="map-msg"></span></div></div>
-   <p class="note">Mailles d'environ 13 km. Une zone vide peut aussi être peu prospectée : complétez avec le texte de répartition.</p></div>`;
+   <p class="note">Mailles d'environ 13 km. Une zone vide peut aussi être peu prospectée : complétez avec le texte de répartition.</p></div>`:''}`;
   // galerie
   let k=0;const gal=()=>{const p=s.ph[k];
-    $('#gal').innerHTML=p?`<img src="photos/${p.f}" alt="${esc(s.fr)}"><div class="cap">${esc(p.attr||'')}${p.lieu?' · '+esc(p.lieu):''} · <a href="${p.obs?'https://www.inaturalist.org/observations/'+p.obs:'https://www.inaturalist.org/photos/'+p.pid}" target="_blank" rel="noopener">iNaturalist</a></div>${s.ph.length>1?'<button class="nav prev" aria-label="Photo précédente">‹</button><button class="nav next" aria-label="Photo suivante">›</button>':''}`:'<div class="note" style="padding:20px">Pas de photo disponible.</div>';
+    $('#gal').innerHTML=p?`<img src="photos/${p.f}" alt="${esc(s.fr)}"><div class="cap">${esc(p.attr||'')}${phLoc(p)} · <a href="${p.obs?'https://www.inaturalist.org/observations/'+p.obs:'https://www.inaturalist.org/photos/'+p.pid}" target="_blank" rel="noopener">iNaturalist</a></div>${s.ph.length>1?'<button class="nav prev" aria-label="Photo précédente">‹</button><button class="nav next" aria-label="Photo suivante">›</button>':''}`:'<div class="note" style="padding:20px">Pas de photo disponible.</div>';
     $('#thumbs').innerHTML=s.ph.length>1?s.ph.map((p,j)=>`<button data-j="${j}" ${j===k?'aria-current="true"':''}><img src="photos/${p.f}" alt=""></button>`).join(''):'';
     const pv=$('#gal .prev'),nx=$('#gal .next');if(pv){pv.onclick=()=>{k=(k+s.ph.length-1)%s.ph.length;gal()};nx.onclick=()=>{k=(k+1)%s.ph.length;gal()}}
     $$('#thumbs button').forEach(b=>b.onclick=()=>{k=+b.dataset.j;gal()})};gal();
   $$('#fiche .srow .pb').forEach(b=>b.onclick=()=>play(b.dataset.x,'f'+b.dataset.x));
-  $('#train').onclick=()=>{const pool=[s,...s.sos];start('qcm',{pool,label:s.fr});Q.customPool=pool};
-  drawMap(s);sync();window.scrollTo(0,0);
+  if($('#train'))$('#train').onclick=()=>{const pool=[s,...s.sos];start('qcm',{pool,label:s.fr});Q.customPool=pool};
+  if($('#map'))drawMap(s);sync();window.scrollTo(0,0);
 }
 function drawMap(s){
   if(!window.FRMAP){$('#map').innerHTML='<p class="note">Carte indisponible.</p>';return}
