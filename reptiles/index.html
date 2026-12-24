@@ -244,6 +244,32 @@ footer{color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);margi
 .acl{position:static;margin-top:6px;list-style:none;margin:0;padding:4px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35);max-height:300px;overflow:auto}
 .acl li{display:flex;flex-direction:column;padding:8px 10px;border-radius:8px;cursor:pointer}.acl li i{font-size:.82rem;color:var(--mute)}
 .acl li:hover,.acl li.on{background:var(--sunk,#eee)}
+/* région (déc. 2026) */
+.regb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 18px 12px;padding:9px 14px;border-radius:12px;background:color-mix(in srgb,var(--acc) 12%,transparent);font-size:.96rem}
+.player+.regb,.regb.top0{margin-top:0}.regb svg{width:18px;height:18px;color:var(--acc);flex:none}.regb b{font-size:1.06rem}.regb span{color:var(--mute)}
+.phq+.regb{margin:12px 18px 0}.pad>.regb{margin:0 0 12px}
+.regl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.regl span{font-size:.84rem;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+/* critères comparés */
+.crit{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);margin-top:12px;overflow:hidden}
+.crit>summary{cursor:pointer;padding:15px 18px;font-family:var(--fd);font-weight:700;font-size:1.12rem;line-height:1.2}
+.crit[open]>summary{border-bottom:1px solid var(--line)}
+.crit .in{padding:16px 18px 18px;display:grid;gap:16px}.crit .in>*{min-width:0}
+.crit .schema svg{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
+@media (max-width:560px){.crit .schema{overflow-x:auto}.crit .schema svg{min-width:560px}}
+.cph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;align-items:start}
+.cph figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.cph .iw{position:relative;background:#000}.cph .iw img{display:block;width:100%;height:auto}.cph .iw svg{position:absolute;inset:0;width:100%;height:100%}
+.cph figcaption{padding:10px 12px;display:grid;gap:5px;font-size:.92rem}.cph figcaption .n{font-weight:700}
+.cph ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}.cph li{display:flex;gap:8px;align-items:baseline}
+.cph li i{flex:none;width:20px;height:20px;border-radius:50%;background:#c2410c;color:#fff;font:700 .74rem/20px var(--fb);text-align:center}
+.cph small{color:var(--mute);font-size:.74rem;line-height:1.35}
+.ctab{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.ctab table{border-collapse:collapse;width:100%;font-size:.92rem}.ctab th,.ctab td{padding:8px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:124px}
+.ctab tr:last-child>*{border-bottom:0}.ctab thead th{background:var(--sunk);font-family:var(--fd)}.ctab tbody th{color:var(--mute);font-weight:600;min-width:104px}
+.ctab .me{background:color-mix(in srgb,var(--acc) 9%,transparent)}.ctab thead .me{background:color-mix(in srgb,var(--acc) 22%,var(--paper))}
+#p-body>.q,#p-body>.choices{margin-left:18px!important;margin-right:18px}#p-body>.choices{margin-top:10px;margin-bottom:14px}
+.csrc{font-size:.8rem;color:var(--mute);margin:0}
+.fb .ctab{margin-top:8px;background:var(--paper)}.fb .tx,.fb .tx>*{min-width:0}.fb.noimg{grid-template-columns:minmax(0,1fr)}
 </style>
 </head>
 <body>
@@ -287,6 +313,7 @@ footer{color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);margi
 
 <script src="../frmap.js"></script>
 <script src="data.js"></script>
+<script src="criteres.js"></script>
 <script>
 "use strict";
 const G=window.DATA, GRP=G.grp;
@@ -302,9 +329,11 @@ const PAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" widt
 const LV=[null,{n:'Débutant',c:'var(--l1)'},{n:'Intermédiaire',c:'var(--l2)'},{n:'Confirmé',c:'var(--l3)'}];
 const KIND={song:G.kindSong,call:G.kindCall,drum:'Tambourinage',other:'Autre son'};
 /* ---------- données ---------- */
-const SP=G.sp.map((s,i)=>({i,fr:s.fr,sci:s.sci,fam:s.fam,lvl:s.lvl,f:s.f,ph:s.ph||[],grid:s.grid||[],nfr:s.nfr||0,hist:s.hist||null,tx:s.tx,sl:s.sl,recs:[]}));
+const SP=G.sp.map((s,i)=>({i,fr:s.fr,sci:s.sci,fam:s.fam,lvl:s.lvl,f:s.f,ph:s.ph||[],grid:s.grid||[],nfr:s.nfr||0,hist:s.hist||null,reg:s.reg||[],tx:s.tx,sl:s.sl,recs:[]}));
 const BYSCI=Object.fromEntries(SP.map(s=>[s.sci,s]));
-const REC=G.rec.map(r=>({xc:r[0],sp:SP[r[1]],kind:r[2],type:r[3],loc:r[4],date:r[5],rec:r[6],lic:r[7],t0:r[8],dur:r[9]}));
+const REC=G.rec.map(r=>({xc:r[0],sp:SP[r[1]],kind:r[2],type:r[3],loc:r[4],date:r[5],rec:r[6],lic:r[7],t0:r[8],dur:r[9],reg:r[10],dep:r[11],pays:r[12]||null,pk:r[13]!=null?r[13]:r[1]}));
+const xcUrl=r=>String(r.xc)[0]==='i'?'https://www.inaturalist.org/observations/'+r.xc.slice(1):'https://xeno-canto.org/'+r.xc;
+const xcLab=r=>String(r.xc)[0]==='i'?'iNaturalist '+r.xc.slice(1):'XC'+r.xc;
 REC.forEach(r=>r.sp.recs.push(r));
 const RBY=Object.fromEntries(REC.map(r=>[r.xc,r]));
 SP.forEach(s=>s.sos=(s.f.sos||[]).map(x=>BYSCI[x]).filter(Boolean));
@@ -364,11 +393,11 @@ function startAt(p){const my=seg;my.done=false;const u=urls[my.sp];
   packUrl(my.sp).then(u=>{if(seg===my)setAndPlay(u,my,p)}).catch(showErr)}
 function play(xc,who){ensureGraph();const r=RBY[xc];
   if(owner===who&&seg&&seg.xc===xc){if(playing)au.pause();else{const p=(seg.done||rel()>=seg.dur-0.05)?0:rel();if(p===0&&who==='quiz')clearSpec();startAt(p)}return}
-  au.pause();owner=who;seg={xc,sp:r.sp.i,t0:r.t0,dur:r.dur};
+  au.pause();owner=who;seg={xc,sp:r.pk,t0:r.t0,dur:r.dur};
   if(who==='quiz'){clearSpec();const td=$('#tdur');if(td)td.textContent=mmss(r.dur)}
   sync();startAt(0)}
 function stopAll(){au.pause();owner=null;seg=null;playing=false;sync()}
-const preload=r=>{if(r)packUrl(r.sp.i).catch(()=>{})};
+const preload=r=>{if(r)packUrl(r.pk).catch(()=>{})};
 function sync(){
   $$('[data-play]').forEach(b=>{const on=owner===b.dataset.play&&playing;b.classList.toggle('on',on);const ic=b.querySelector('.ic')||b;if(ic.dataset.st!==String(on)){ic.dataset.st=on;ic.innerHTML=on?PAUSE:PLAY}});
 }
@@ -396,6 +425,40 @@ const MOISC=['J','F','M','A','M','J','J','A','S','O','N','D'];
 const MOISL=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const LRN={CR:'en danger critique',EN:'en danger',VU:'vulnérable',NT:'quasi menacée',LC:'préoccupation mineure',NA:'non évaluée (introduite)',DD:'données insuffisantes'};
 const hasSon=s=>s.recs.length>0;
+/* ===== Région affichée partout, critères comparés, rotation des sons et photos (déc. 2026) ===== */
+const PIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.3 7-11.5A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
+const regBox=(lab,main,sub)=>`<div class="regb">${PIN}<span>${lab}</span> <b>${esc(main)}</b>${sub?`<span>· ${esc(sub)}</span>`:''}</div>`;
+const recReg=r=>r.pays?regBox('Enregistré hors de France :',r.pays):regBox('Région :',r.reg||'non précisée',r.dep);
+const phReg=p=>regBox('Région :',p.reg||'non précisée par l’auteur',p.dep);
+const wpick=L=>{let t=Math.random()*L.reduce((a,x)=>a+Math.sqrt(x[1]),0);for(const x of L){t-=Math.sqrt(x[1]);if(t<=0)return x[0]}return L[0][0]};
+const regList=s=>`<div class="regl">${s.reg.map(x=>`<span>${esc(x[0])}</span>`).join('')}</div>`;
+/* chaque son / photo entendu ou vu est compté : les moins récents passent d'abord */
+let HEARD=store.get('heard',{});
+const heardN=k=>HEARD[k]||0;
+const mark=k=>{HEARD[k]=heardN(k)+1;store.set('heard',HEARD)};
+const fresh=(L,key,malus)=>shuffle(L.slice()).sort((a,b)=>(heardN(key(a))+(malus?malus(a):0))-(heardN(key(b))+(malus?malus(b):0)));
+const freshRec=L=>fresh(L,r=>r.xc,r=>r.pays?1.5:0);
+const CRIT=window.CRIT||{pan:[],svg:{}};
+const pansOf=s=>CRIT.pan.filter(P=>P.sp.includes(s.sci));
+function ctab(P,s){const H=P.cols||P.sp.map(x=>BYSCI[x].fr);const me=P.cols?-1:P.sp.indexOf(s.sci);
+  return `<div class="ctab"><table><thead><tr><th></th>${H.map((h,k)=>`<th class="${k===me?'me':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${P.rows.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map((c,k)=>`<td class="${k===me?'me':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function cfig(p){const W=135,H=135*p.h/p.w;
+  const g=p.a.map(([x,y,dx,dy],k)=>{const X=x/100*W,Y=y/100*H,n=Math.hypot(dx,dy)||1,L=19,m=6.5;const bx=Math.max(m,Math.min(W-m,X+dx/n*L)),by=Math.max(m,Math.min(H-m,Y+dy/n*L));
+    const d=Math.hypot(X-bx,Y-by)||1,ux=(X-bx)/d,uy=(Y-by)/d,ex=X-ux*1.2,ey=Y-uy*1.2;const hx=ex-ux*4.6,hy=ey-uy*4.6;
+    const ar=`M${bx} ${by}L${hx} ${hy}`,hd=`M${ex} ${ey}L${hx-uy*2.7} ${hy+ux*2.7}L${hx+uy*2.7} ${hy-ux*2.7}z`;
+    return `<path d="${ar}" stroke="#fff" stroke-width="3.4"/><path d="${hd}" fill="#fff" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><path d="${ar}" stroke="#c2410c" stroke-width="1.8"/><path d="${hd}" fill="#c2410c"/><circle cx="${bx}" cy="${by}" r="5.2" fill="#c2410c" stroke="#fff" stroke-width="1"/><text x="${bx}" y="${by+2.4}" font-size="6.800" font-weight="700" text-anchor="middle" fill="#fff">${k+1}</text>`}).join('');
+  const o=BYSCI[p.sci];return `<figure><div class="iw"><img loading="lazy" src="photos/${p.f}" width="${p.w}" height="${p.h}" alt="${esc(o?o.fr:p.sci)} : ${esc(p.a.map(x=>x[4]).join(' ; '))}"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${g}</svg></div>
+   <figcaption><span class="n">${esc(o?o.fr:p.sci)}</span><ol>${p.a.map((x,k)=>`<li><i>${k+1}</i><span>${esc(x[4])}</span></li>`).join('')}</ol>
+   <small>${p.reg?esc(p.reg)+' · ':''}${esc(p.attr)} · ${p.crop?'photo recadrée, ':''}flèches ajoutées · <a href="https://www.inaturalist.org/observations/${p.obs}" target="_blank" rel="noopener">iNaturalist</a></small></figcaption></figure>`}
+function critHTML(s){const L=pansOf(s);if(!L.length)return '';
+  return `<div class="sect"><h2>Critères d’identification</h2>${L.map((P,k)=>{const mine=p=>p.sci===s.sci?0:1;const ph=P.ph.slice().sort((a,b)=>mine(a)-mine(b));
+   return `<details class="crit" ${k===0?'open':''}><summary>${esc(P.t)}</summary><div class="in">${P.svg?`<div class="schema">${CRIT.svg[P.svg]}</div>`:''}${ctab(P,s)}${P.note?`<p style="margin:0">${esc(P.note)}</p>`:''}<div class="cph">${ph.map(cfig).join('')}</div>
+   <p class="csrc">Sources : ${P.src.map(x=>x[1]?`<a href="${x[1]}" target="_blank" rel="noopener">${esc(x[0])}</a>`:esc(x[0])).join(' · ')}</p></div></details>`}).join('')}</div>`}
+/* après une erreur : seulement les lignes qui séparent les deux espèces confondues */
+function diffHTML(s,g){if(!g||!g.sci||g===s)return '';const P=CRIT.pan.find(P=>!P.cols&&P.sp.includes(s.sci)&&P.sp.includes(g.sci));if(!P)return '';
+  const a=P.sp.indexOf(s.sci)+1,b=P.sp.indexOf(g.sci)+1;const R=P.rows.filter(r=>r[a]!==r[b]);
+  return `<span class="meta" style="color:var(--fg);margin-top:6px"><b>Les différences</b></span><div class="ctab"><table><thead><tr><th></th><th class="me">${esc(s.fr)}</th><th>${esc(g.fr)}</th></tr></thead><tbody>${R.map(r=>`<tr><th>${esc(r[0])}</th><td class="me">${esc(r[a])}</td><td>${esc(r[b])}</td></tr>`).join('')}</tbody></table></div>`}
+
 const phLoc=p=>(p.reg?' · '+esc(p.dep&&p.reg!==p.dep?p.reg:p.reg):p.lieu?' · '+esc(p.lieu):'')+(p.date?' · '+esc(new Date(p.date).toLocaleDateString('fr-FR',{month:'long',year:'numeric'})):'');
 const photoSrc=(p)=>'photos/'+p.f;
 function phenoHTML(s){const h=s.hist;if(!h||!h.some(x=>x))return '';const m=Math.max(...h);const now=new Date().getMonth();
@@ -434,28 +497,28 @@ function ecoList(P,n){const G=[];
   });
   return shuffle(G.filter(Boolean)).slice(0,n)}
 function photoList(P,n){const out=[];const used=new Set();const L=P.filter(s=>s.ph.length);
-  for(let k=0;out.length<n&&k<n*6;k++){const s=pick(L);const ps=s.ph.filter(p=>!used.has(p.f));if(!ps.length)continue;const p=pick(ps);used.add(p.f);out.push({sp:s,p})}
+  for(let k=0;out.length<n&&k<n*6;k++){const s=pick(L);const av=s.ph.some(p=>p.reg);const ps=s.ph.filter(p=>!used.has(p.f)&&(!av||p.reg));if(!ps.length)continue;const p=fresh(ps,p=>p.f)[0];used.add(p.f);out.push({sp:s,p})}
   return out}
 function photoChoices(s){const P=poolSp().filter(x=>x!==s&&x.ph.length);let o=shuffle(s.sos.filter(x=>P.includes(x)));
   o=o.concat(shuffle(P.filter(x=>x.fam===s.fam&&!o.includes(x))));o=o.concat(shuffle(P.filter(x=>!o.includes(x))));return shuffle([s,...o.slice(0,3)])}
 function renderPhoto(r){const body=$('#p-body');const s=r.sp,p=r.p;
-  if(!r.opts)r.opts=photoChoices(s);
-  body.innerHTML=`<div class="phq"><img src="${photoSrc(p)}" alt="Quelle est cette espèce ?"><div class="cr">${esc(p.attr||'')}${p.reg?` · <b>${esc(p.reg)}</b>`:''}</div></div>
+  if(!r.opts){r.opts=photoChoices(s);mark(p.f)}
+  body.innerHTML=`<div class="phq"><img src="${photoSrc(p)}" alt="Quelle est cette espèce ?"><div class="cr">${esc(p.attr||'')}</div></div>${phReg(p)}
    <p class="q" style="margin:14px 0 0">Quelle est cette espèce ?</p><div class="choices">${r.opts.map((o,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span><b>${esc(o.fr)}</b><small>${esc(o.sci)}</small></span></button>`).join('')}</div><div id="fbk"></div>`;
   $$('.choice').forEach(b=>b.onclick=()=>{if(Q.ans)return;Q.ans=true;Q.att++;const g=r.opts[+b.dataset.k];const ok=g===s;record(s,ok,g);
     if(ok){Q.score++;Q.streak++}else{Q.streak=0;Q.missed.push(r)}
     $$('.choice').forEach((x,j)=>{x.disabled=true;if(r.opts[j]===s)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
     $('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'} noimg"><div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté — c’était'}</span><span class="big">${esc(s.fr)} <span class="sp" style="font-size:1rem;font-weight:500;color:var(--mute)">${esc(s.sci)}</span></span>
-      ${s.f.id?`<span class="meta" style="color:var(--fg)"><b>À regarder :</b> ${esc(s.f.id)}</span>`:''}${!ok&&g?`<span class="meta">Vous avez répondu ${esc(g.fr)}${g.f.cf?'':''}.</span>`:''}
+      ${s.f.id?`<span class="meta" style="color:var(--fg)"><b>À regarder :</b> ${esc(s.f.id)}</span>`:''}${!ok&&g?`<span class="meta">Vous avez répondu ${esc(g.fr)}.</span>${diffHTML(s,g)}`:''}
       <span class="meta">Photo ${esc(p.attr||'')}${phLoc(p)} · <a href="${p.obs?'https://www.inaturalist.org/observations/'+p.obs:'https://www.inaturalist.org/photos/'+p.pid}" target="_blank" rel="noopener">voir sur iNaturalist</a></span>
       <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`;
     $('#next').onclick=next;$('#tofiche').onclick=()=>{Q.keep=true};upd();
     if(Q.mode==='survie'&&Q.lives<=0){$('#next').textContent='Voir le résultat';$('#next').onclick=finish}})}
-function renderEco(r){const body=$('#p-body');
-  body.innerHTML=`<div class="pad"><p class="q">${esc(r.q)}</p>${r.sub?`<p class="note" style="margin:-6px 0 8px">${esc(r.sub)}</p>`:''}<div class="choices one">${r.c.map((t,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span><b>${esc(t)}</b></span></button>`).join('')}</div><div id="fbk"></div></div>`;
+function renderEco(r){const body=$('#p-body');if(!r.reg)r.reg=wpick(r.sp.reg);
+  body.innerHTML=`<div class="pad">${regBox('Région :',r.reg,'l’espèce y est observée')}<p class="q">${esc(r.q)}</p>${r.sub?`<p class="note" style="margin:-6px 0 8px">${esc(r.sub)}</p>`:''}<div class="choices one">${r.c.map((t,k)=>`<button class="choice" data-k="${k}"><span class="k">${k+1}</span><span><b>${esc(t)}</b></span></button>`).join('')}</div><div id="fbk"></div></div>`;
   $$('.choice').forEach(b=>b.onclick=()=>{if(Q.ans)return;Q.ans=true;Q.att++;const k=+b.dataset.k;const ok=k===r.a;if(ok)Q.score++;else Q.missed.push(r);record(r.sp,ok,null);
     $$('.choice').forEach((x,j)=>{x.disabled=true;if(j===r.a)x.classList.add('ok');else if(x===b)x.classList.add('ko')});
-    const s=r.sp;$('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'}">${s.ph[0]?`<img src="${photo(s)}" alt="">`:'<div></div>'}<div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté'}</span><span class="big">${esc(s.fr)}</span><span class="meta" style="color:var(--fg)">${esc(r.e)}</span>${r.pheno?phenoHTML(s):''}
+    const s=r.sp;$('#fbk').innerHTML=`<div class="fb ${ok?'':'ko'}">${s.ph[0]?`<img src="${photo(s)}" alt="">`:'<div></div>'}<div class="tx"><span class="v">${ok?'Bonne réponse !':'Raté'}</span><span class="big">${esc(s.fr)}</span><span class="meta" style="color:var(--fg)">${esc(r.e)}</span>${r.pheno?phenoHTML(s):''}<span class="meta"><b>Régions où elle est observée</b></span>${regList(s)}
       <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`;
     $('#next').onclick=next;$('#tofiche').onclick=()=>{Q.keep=true};upd()})}
 
@@ -482,7 +545,7 @@ let Q=null;
 function seriesLen(pool){return S.len==='sp'?pool.length:+S.len}
 function buildList(pool,n){
   // un son différent à chaque question ; chaque espèce une fois tant que possible
-  const by={};pool.forEach(s=>{const rs=shuffle(s.recs.filter(recOk));if(rs.length)by[s.i]=rs});
+  const by={};pool.forEach(s=>{const rs=freshRec(s.recs.filter(recOk));if(rs.length)by[s.i]=rs});
   let sps=Object.keys(by).map(Number);
   const w=i=>{if(!S.focus)return Math.random();const r=rate(SP[i]);return Math.random()*(r==null?0.7:0.25+r)};
   sps.sort((a,b)=>w(a)-w(b));
@@ -503,7 +566,7 @@ function start(mode,opts={}){
     pool.forEach(s=>s.sos.forEach(o=>{if(pool.includes(o)){const k=[s.sci,o.sci].sort().join('|');if(!seen.has(k)){seen.add(k);pairs.push([s,o])}}}));
     Q.pairs=shuffle(pairs);const n=Math.min(seriesLen(pool),pairs.length*2);Q.list=[];
     const usedRec=new Set();let k=0;
-    while(Q.list.length<n&&k<n*4){const pr=Q.pairs[k%Q.pairs.length];k++;const s=pick(pr);const rs=shuffle(s.recs.filter(r=>recOk(r)&&!usedRec.has(r.xc)));if(!rs.length)continue;usedRec.add(rs[0].xc);Q.list.push(Object.assign({},rs[0],{pair:pr}))}
+    while(Q.list.length<n&&k<n*4){const pr=Q.pairs[k%Q.pairs.length];k++;const s=pick(pr);const rs=freshRec(s.recs.filter(r=>recOk(r)&&!usedRec.has(r.xc)));if(!rs.length)continue;usedRec.add(rs[0].xc);Q.list.push(Object.assign({},rs[0],{pair:pr}))}
   }
   else if(mode==='bonson'){
     const l=buildList(pool,seriesLen(pool));Q.list=l;
@@ -543,7 +606,7 @@ function render(){
   if(Q.mode==='photo'){renderPhoto(r);return}
   if(Q.mode==='eco'){renderEco(r);return}
   if(!Q.ans){
-    body.innerHTML=playerHTML()+'<div class="ans" id="ans"></div><div id="fbk"></div>';
+    body.innerHTML=playerHTML()+recReg(r)+'<div class="ans" id="ans"></div><div id="fbk"></div>';
     cv=$('#spec');cx=cv.getContext('2d');clearSpec();$('#tdur').textContent=mmss(r.dur);
     $('#qplay').onclick=()=>play(r.xc,'quiz');
     $('#hintbtn').onclick=()=>{if(Q.hint<3){Q.hint++;hint()}};hint();
@@ -575,7 +638,7 @@ function render(){
     sync();
     preload(Q.list[Q.pos+1]);
     if(Q.mode==='chrono')Q.loading=true;
-    setTimeout(()=>{if(cur()===r&&!Q.ans)play(r.xc,'quiz')},250);
+    mark(r.xc);setTimeout(()=>{if(cur()===r&&!Q.ans)play(r.xc,'quiz')},250);
   }
 }
 function hint(){const r=cur();const h=$('#hint');if(!h)return;
@@ -587,7 +650,7 @@ function feedback(r,ok,given){
     <span class="v">${ok?'Bonne réponse !':'Raté'+(given&&given.fr?' — vous avez répondu '+esc(given.fr):'')}</span>
     <span class="big">${esc(s.fr)} <span class="sp" style="font-size:1rem;font-weight:500;color:var(--mute)">${esc(s.sci)}</span></span>
     <span class="meta">${KIND[r.kind]}${r.type&&typeFr(r.type)!==KIND[r.kind].toLowerCase()?' — '+esc(typeFr(r.type)):''} · ${esc(r.loc)} · ${esc(r.date)}</span>
-    <span class="meta">Son <a href="https://xeno-canto.org/${r.xc}" target="_blank" rel="noopener">XC${r.xc}</a> · ${esc(r.rec)} · ${esc(r.lic)}${ph?` — photo ${esc(ph.attr||'')}`:''}</span>
+    <span class="meta">Son <a href="${xcUrl(r)}" target="_blank" rel="noopener">${xcLab(r)}</a> · ${esc(r.rec)} · ${esc(r.lic)}${ph?` — photo ${esc(ph.attr||'')}`:''}</span>
     <span class="meta" style="color:var(--fg)">${esc(s.f.mn)}</span>
     <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`}
 function answer(given){
@@ -664,15 +727,16 @@ function renderFiche(i){
    <div class="mn"><small>Pour s'en souvenir</small>${esc(F.mn)}</div>
    <div class="two"><div><h3>${GRP==='oiseaux'?'Chant':'Chant nuptial'}</h3><p>${esc(F.ch)}</p></div><div><h3>Cris</h3><p>${esc(F.cr)}</p></div></div>
    <div><h3>Sons</h3><div class="sounds">${s.recs.map((x,k)=>`<div class="srow"><button class="pb" type="button" data-play="f${x.xc}" data-x="${x.xc}" aria-label="Écouter"><span class="ic"></span></button>
-     <div><span class="k">${KIND[x.kind]}</span> <span class="m">${x.type&&typeFr(x.type)!==KIND[x.kind].toLowerCase()?esc(typeFr(x.type))+' · ':''}${esc(x.loc)} · ${esc(x.date)}</span><div class="m"><a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a> · ${esc(x.rec)} · ${esc(x.lic)}</div></div>
+     <div><span class="k">${KIND[x.kind]}</span> <span class="m">${x.type&&typeFr(x.type)!==KIND[x.kind].toLowerCase()?esc(typeFr(x.type))+' · ':''}${esc(x.loc)} · ${esc(x.date)}</span><div class="m"><a href="${xcUrl(x)}" target="_blank" rel="noopener">${xcLab(x)}</a> · ${esc(x.rec)} · ${esc(x.lic)}</div></div>
      <span class="d">${mmss(x.dur)}</span><div class="prog"><div data-prog="${x.xc}"></div></div></div>`).join('')}</div></div></div>`:''}
   <div class="blocks">
    ${F.id?`<div class="blk idb"><h3>Identification</h3><p>${esc(F.id)}</p></div>`:''}
    <div class="blk"><h3>Habitat</h3><p>${esc(F.hab)}</p></div>
    <div class="blk"><h3>Mode de vie</h3><p>${esc(F.bio)}</p></div>
-   <div class="blk"><h3>Répartition en France</h3><p>${esc(F.rep)}</p></div>
+   <div class="blk"><h3>Répartition en France</h3><p>${esc(F.rep)}</p>${regList(s)}<p class="note" style="margin-top:6px;font-size:.8rem">Régions d’après les observations validées sur iNaturalist.</p></div>
    <div class="blk"><h3>Confusions possibles</h3><p>${esc(F.cf)}</p>${s.sos.length?`<div class="sos">${s.sos.map(o=>`<a class="mchip" href="#fiche-${o.i}">${o.ph[0]?`<img src="${photo(o)}" alt="">`:''}${esc(o.fr)}</a>`).join('')}</div>`:''}</div>
   </div>
+  ${critHTML(s)}
   ${s.hist?`<div class="sect"><h2>Période d’observation <small>${esc(F.per||'')}</small></h2>${phenoHTML(s)}</div>`:''}
   ${s.grid.length?`<div class="sect"><h2>Observations en France <small>iNaturalist</small></h2>
    <div class="mapbox"><div id="map"></div><div class="legend"><span><b style="background:#fec44f"></b>1 obs.</span><span><b style="background:#fe9929"></b>2–4</span><span><b style="background:#d95f0e"></b>5–19</span><span><b style="background:#8c2d04"></b>20 et +</span><span id="map-msg"></span></div></div>
