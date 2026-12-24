@@ -237,6 +237,10 @@ footer{color:var(--mute);font-size:.84rem;border-top:1px solid var(--line);margi
 .choices.one{grid-template-columns:1fr!important}
 .pad{padding:16px}
 .idb{border-left:4px solid var(--acc,#3d7a4c)}
+.pgb{border-left:4px solid #c0612b;background:#fdf6ef}
+.idgrid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.idgrid .blk p{line-height:1.55}
+.srcn{margin-top:10px;font-size:.82rem}
 .fhead>*{min-width:0}.thumbs{overflow-x:auto;flex-wrap:nowrap!important;scrollbar-width:thin}.thumbs img,.thumbs button{flex:none}
 .acw{position:relative;flex:1;min-width:0}.acw input{width:100%}
 .acl{position:static;margin-top:6px;list-style:none;margin:0;padding:4px;background:var(--paper,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35);max-height:300px;overflow:auto}
@@ -662,8 +666,17 @@ function renderFiche(i){
    <div><h3>Sons</h3><div class="sounds">${s.recs.map((x,k)=>`<div class="srow"><button class="pb" type="button" data-play="f${x.xc}" data-x="${x.xc}" aria-label="Écouter"><span class="ic"></span></button>
      <div><span class="k">${KIND[x.kind]}</span> <span class="m">${x.type&&typeFr(x.type)!==KIND[x.kind].toLowerCase()?esc(typeFr(x.type))+' · ':''}${esc(x.loc)} · ${esc(x.date)}</span><div class="m"><a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a> · ${esc(x.rec)} · ${esc(x.lic)}</div></div>
      <span class="d">${mmss(x.dur)}</span><div class="prog"><div data-prog="${x.xc}"></div></div></div>`).join('')}</div></div></div>`:''}
+  ${F.vol||F.pg?`<div class="sect"><h2>Identification</h2>
+   <div class="blocks idgrid">
+    <div class="blk idb"><h3>Plumage, sexes et âges</h3><p>${esc(F.id)}</p></div>
+    ${F.vol?`<div class="blk"><h3>En vol</h3><p>${esc(F.vol)}</p></div>`:''}
+    ${F.cp?`<div class="blk"><h3>Comportement et voix</h3><p>${esc(F.cp)}</p></div>`:''}
+    ${F.pg?`<div class="blk pgb"><h3>Pièges d'identification</h3><p>${esc(F.pg)}</p></div>`:''}
+   </div>
+   <p class="note srcn">${F.src==='g'?'D’après le <i>Guide expert de l’ornitho</i> (Vinicombe, Harris et Tucker, Delachaux et Niestlé), complété pour le vol par Cofta (2021). Textes reformulés.':F.src==='c'?'Vol d’après <i>Flight Identification of European Passerines</i> (Cofta, Princeton, 2021) ; critères de terrain classiques. Textes reformulés.':'Critères de terrain classiques des guides d’identification.'}</p></div>`:''}
+  <div class="sect"><h2>Écologie</h2></div>
   <div class="blocks">
-   ${F.id?`<div class="blk idb"><h3>Identification</h3><p>${esc(F.id)}</p></div>`:''}
+   ${F.id&&!(F.vol||F.pg)?`<div class="blk idb"><h3>Identification</h3><p>${esc(F.id)}</p></div>`:''}
    <div class="blk"><h3>Habitat</h3><p>${esc(F.hab)}</p></div>
    <div class="blk"><h3>Mode de vie</h3><p>${esc(F.bio)}</p></div>
    <div class="blk"><h3>Répartition en France</h3><p>${esc(F.rep)}</p></div>
