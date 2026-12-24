@@ -56,6 +56,8 @@ main{padding:20px 0 calc(60px + env(safe-area-inset-bottom,0px))}
 .hero .ey{font-family:var(--fm);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 .hero h1{font-size:clamp(1.8rem,5.5vw,2.8rem);font-weight:800;margin-top:4px}
 .hero p{margin:.35rem 0 0;max-width:60ch;opacity:.92}
+.hero p .st{display:inline-block;margin-right:18px}.hero p .st em.n{font-style:normal;font-size:1.35rem;font-weight:800;margin-right:3px}
+.lst .st{margin-right:12px;white-space:nowrap}.lvl .lst{display:block}.lvl .lst .st{display:inline}.lst em.n{font-style:normal;font-weight:700;color:var(--fg)}
 @media (max-width:560px){.hero .ph{grid-template-columns:1fr 1fr}.hero .ph img:nth-child(3){display:none}}
 .sect{margin-top:28px}
 .sect>h2{font-size:1.3rem;font-weight:700;margin-bottom:10px;display:flex;align-items:baseline;gap:10px}
@@ -461,12 +463,14 @@ function renderEco(r){const body=$('#p-body');
       <div class="row"><button class="btn pri" id="next" type="button">Suivant ›</button><a class="btn" href="#fiche-${s.i}" id="tofiche">Voir la fiche</a></div></div></div>`;
     $('#next').onclick=next;$('#tofiche').onclick=()=>{Q.keep=true};upd()})}
 
+const nf=x=>x.toLocaleString('fr-FR');
+function stats(L){const r=L.reduce((a,s)=>a+s.recs.length,0),ph=L.reduce((a,s)=>a+s.ph.length,0);return [[L.length,'espèces'],[r,'sons'],[ph,'photos']].filter(x=>x[0]).map(x=>`<span class="st"><em class="n">${nf(x[0])}</em> ${x[1]}</span>`).join('')}
 function renderJouer(){
   const P=SP.filter(s=>s.ph.length&&s.lvl===1);const h=shuffle(P.slice()).slice(0,3);
   $('#hero-ph').innerHTML=h.map(s=>`<img src="${photo(s)}" alt="">`).join('');
-  $('#hero-p').textContent='Des jeux à l’oreille et à vue, des fiches détaillées et le suivi de vos progrès.';
+  $('#hero-p').innerHTML=stats(SP);
   $('#levels').innerHTML=[1,2,3].map(l=>{const n=SP.filter(s=>s.lvl<=l);return `<button class="lvl" style="--c:${LV[l].c}" data-l="${l}" aria-pressed="${S.level==l}">
-    <b><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${LV[l].n}</b><span>${esc(G.lvlDesc[l-1])}</span></button>`}).join('');
+    <b><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${LV[l].n}</b><span class="lst">${stats(n)}</span></button>`}).join('');
   $$('.lvl').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;saveS();renderJouer()});
   $('#lvl-n').textContent='chaque niveau reprend le précédent';
   $('#games').innerHTML=GAMES.map(g=>`<button class="game" data-g="${g.id}"><span class="ic"><svg viewBox="0 0 32 32">${g.ic}</svg></span><b>${g.n}</b><span>${g.d}</span><i>${g.k}${BEST[g.id+S.level]!=null?' · record '+BEST[g.id+S.level]:''}</i></button>`).join('');

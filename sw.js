@@ -1,5 +1,5 @@
 /* Service worker : l'appli s'ouvre sans connexion, et les sons écoutés ou téléchargés restent disponibles. */
-const SHELL_CACHE = 'chants-shell-v8';
+const SHELL_CACHE = 'chants-shell-v9';
 const SOUND_CACHE = 'chants-sons';      // partagé avec la page d'accueil (téléchargements)
 const FONT_CACHE = 'chants-polices';
 const SHELL = [
