@@ -384,10 +384,7 @@ const GAMES=[
  {id:'qcm',n:'Quatre choix',d:'Un son, quatre espèces qui se ressemblent. Une seule est la bonne.',k:'Pour apprendre',ic:'<rect x="3" y="3" width="11" height="11" rx="3" fill="currentColor"/><rect x="18" y="3" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="18" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="18" y="18" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>'},
  {id:'libre',n:'Réponse libre',d:'Un son, vous tapez le nom. Aucune proposition, comme sur le terrain.',k:'Le vrai test',ic:'<path d="M5 26h22M8 20 22 6l4 4-14 14H8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>'},
  {id:'sosies',n:'Duel de sosies',d:'Deux espèces faciles à confondre, à vous de trancher à l’oreille.',k:'Affûter l’oreille',ic:'<circle cx="12" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="21" cy="16" r="8" fill="currentColor" opacity=".55"/>'},
- {id:'bonson',n:'Le bon son',d:'On vous donne l’espèce : retrouvez son chant parmi trois sons.',k:'À l’envers',ic:'<path d="M4 16h3l3-8 4 16 4-12 3 6h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'},
- {id:'chrono',n:'Contre-la-montre',d:'60 secondes, quatre choix, le plus de bonnes réponses possible. Le chrono s’arrête pendant le chargement.',k:'Réflexes',ic:'<circle cx="16" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 18v-6M12 3h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
- {id:'survie',n:'Survie',d:'Quatre choix, trois vies. Jusqu’où irez-vous ?',k:'Série record',ic:'<path d="M16 28S4 20 4 11.5A6 6 0 0 1 16 8a6 6 0 0 1 12 3.5C28 20 16 28 16 28z" fill="currentColor"/>'},
- {id:'photo',n:'Identification photo',d:'Une photo, quatre espèces proches : reconnaître l’animal à vue. Des centaines de photos différentes.',k:'À vue',ic:'<rect x="4" y="8" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 8l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="2.4"/>'},
+ {id:'photo',n:'Identification photo',d:'Une photo, quatre espèces proches : reconnaître l’animal à vue.',k:'À vue',ic:'<rect x="4" y="8" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 8l2-3h6l2 3" fill="none" stroke="currentColor" stroke-width="2.4"/>'},
  {id:'eco',n:'Quiz écologie',d:'Habitats, mode de vie, répartition, saison d’observation et statut : questions tirées des fiches.',k:'Écologie',ic:'<path d="M6 26C6 14 14 6 27 5c0 13-8 21-21 21z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 26 19 13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
 ];
 const poolSp=()=>SP.filter(s=>s.lvl<=S.level);
@@ -401,7 +398,7 @@ const phLoc=p=>(p.reg?' · '+esc(p.dep&&p.reg!==p.dep?p.reg:p.reg):p.lieu?' · '
 const photoSrc=(p)=>'photos/'+p.f;
 function phenoHTML(s){const h=s.hist;if(!h||!h.some(x=>x))return '';const m=Math.max(...h);const now=new Date().getMonth();
   return `<div class="pheno"><div class="pbars">${h.map((v,k)=>`<div class="pb2${k===now?' now':''}" title="${MOISL[k]} : ${v} obs."><i style="height:${Math.max(3,Math.round(v/m*100))}%"></i><span>${MOISC[k]}</span></div>`).join('')}</div>
-  <p class="note" style="margin:6px 0 0">Observations iNaturalist en France par mois (${h.reduce((a,b)=>a+b,0).toLocaleString('fr-FR')} au total). Plus il y a d'observateurs, plus la barre monte : c'est un indicateur de présence et d'activité, pas un comptage.</p></div>`}
+  <p class="note" style="margin:6px 0 0">Observations iNaturalist en France, mois par mois. Plus il y a d'observateurs, plus la barre monte : c'est un indicateur de présence et d'activité, pas un comptage.</p></div>`}
 /* --- classement saisonnier à partir de l'histogramme, corrigé de l'effort d'observation du groupe --- */
 let GROUP_H=null;
 function seasonOf(s){const h=s.hist;if(!h)return null;const tot=h.reduce((a,b)=>a+b,0);if(tot<60)return null;
@@ -463,9 +460,9 @@ function renderEco(r){const body=$('#p-body');
 function renderJouer(){
   const P=SP.filter(s=>s.ph.length&&s.lvl===1);const h=shuffle(P.slice()).slice(0,3);
   $('#hero-ph').innerHTML=h.map(s=>`<img src="${photo(s)}" alt="">`).join('');
-  $('#hero-p').textContent=`${SP.length} espèces, ${fmt(REC.length)} sons enregistrés en France sur Xeno-canto, ${fmt(SP.reduce((a,s)=>a+s.ph.length,0))} photos. Huit jeux (à l’oreille, à vue et écologie), des fiches illustrées et le suivi de vos progrès.`;
+  $('#hero-p').textContent='Des jeux à l’oreille et à vue, des fiches détaillées et le suivi de vos progrès.';
   $('#levels').innerHTML=[1,2,3].map(l=>{const n=SP.filter(s=>s.lvl<=l);return `<button class="lvl" style="--c:${LV[l].c}" data-l="${l}" aria-pressed="${S.level==l}">
-    <b><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${LV[l].n}</b><span>${esc(G.lvlDesc[l-1])}</span><em>${n.length} espèces · ${fmt(n.reduce((a,s)=>a+s.recs.length,0))} sons</em></button>`}).join('');
+    <b><span class="dots">${[1,2,3].map(k=>`<i class="${k<=l?'on':''}"></i>`).join('')}</span>${LV[l].n}</b><span>${esc(G.lvlDesc[l-1])}</span></button>`}).join('');
   $$('.lvl').forEach(b=>b.onclick=()=>{S.level=+b.dataset.l;saveS();renderJouer()});
   $('#lvl-n').textContent='chaque niveau reprend le précédent';
   $('#games').innerHTML=GAMES.map(g=>`<button class="game" data-g="${g.id}"><span class="ic"><svg viewBox="0 0 32 32">${g.ic}</svg></span><b>${g.n}</b><span>${g.d}</span><i>${g.k}${BEST[g.id+S.level]!=null?' · record '+BEST[g.id+S.level]:''}</i></button>`).join('');
@@ -640,7 +637,7 @@ FAMS.forEach(f=>$('#f-f').insertAdjacentHTML('beforeend',`<option>${esc(f)}</opt
 function renderFiches(){
   const q=norm($('#f-q').value),l=$('#f-l').value,f=$('#f-f').value;
   const L=SP.filter(s=>(!l||s.lvl==l)&&(!f||s.fam===f)&&(!q||norm(s.fr+' '+s.sci).includes(q)));
-  $('#f-n').textContent=L.length+' / '+SP.length;
+  $('#f-n').textContent=L.length<SP.length?L.length+' résultat'+(L.length>1?'s':''):'';
   $('#f-grid').innerHTML=L.map(s=>{const r=rate(s);return `<a class="sc-card" href="#fiche-${s.i}"><div class="im" style="--c:${LV[s.lvl].c}">${s.ph[0]?`<img loading="lazy" src="${photo(s)}" alt="">`:''}<span class="lv">${LV[s.lvl].n}</span></div>
     ${r!=null?`<div class="pc" title="Réussite ${Math.round(r*100)} %"><div style="width:${r*100}%"></div></div>`:''}<div class="t"><b>${esc(s.fr)}</b><small>${esc(s.sci)}</small></div></a>`}).join('')||'<p class="note">Aucune espèce.</p>';
 }
@@ -654,7 +651,7 @@ function renderFiche(i){
    <div><span class="fpill"><span style="width:8px;height:8px;border-radius:50%;background:${LV[s.lvl].c};display:inline-block"></span>${LV[s.lvl].n} · ${esc(s.fam)}</span>
     <h1>${esc(s.fr)}</h1><p class="la">${esc(s.sci)}</p>
     <dl class="facts"><dt>Taille</dt><dd>${esc(F.t)}</dd><dt>Statut</dt><dd>${esc(F.st)}</dd><dt>${hasSon(s)?'Période de chant':'Période d’activité'}</dt><dd>${esc(F.per)}</dd>
-     ${hasSon(s)?`<dt>Sons</dt><dd>${s.recs.length} enregistrements</dd>`:''}<dt>Photos</dt><dd>${s.ph.length}</dd>${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes (${Math.round(r*100)} %)</dd>`:''}</dl>
+     ${st?`<dt>Vos réponses</dt><dd>${st[1]} / ${st[0]} justes (${Math.round(r*100)} %)</dd>`:''}</dl>
     <div class="links">${hasSon(s)?`<button class="btn pri" id="train" type="button">S'entraîner sur cette espèce et ses sosies</button>`:''}
      ${s.tx?`<a class="btn" href="https://www.inaturalist.org/taxa/${s.tx}" target="_blank" rel="noopener">iNaturalist</a>`:''}
      ${hasSon(s)?`<a class="btn" href="https://xeno-canto.org/explore?query=${encodeURIComponent(s.sci.replace(/'/g,''))}" target="_blank" rel="noopener">Xeno-canto</a>`:''}
@@ -662,7 +659,7 @@ function renderFiche(i){
   ${hasSon(s)?`  <div class="ear"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 15a6 6 0 1 1 11-3c0 3-3 4-3 7a3 3 0 0 1-5 2"/><path d="M10 11a2 2 0 1 1 3 2"/></svg>À l'oreille</h2>
    <div class="mn"><small>Pour s'en souvenir</small>${esc(F.mn)}</div>
    <div class="two"><div><h3>${GRP==='oiseaux'?'Chant':'Chant nuptial'}</h3><p>${esc(F.ch)}</p></div><div><h3>Cris</h3><p>${esc(F.cr)}</p></div></div>
-   <div><h3>Les ${s.recs.length} sons de l'appli</h3><div class="sounds">${s.recs.map((x,k)=>`<div class="srow"><button class="pb" type="button" data-play="f${x.xc}" data-x="${x.xc}" aria-label="Écouter"><span class="ic"></span></button>
+   <div><h3>Sons</h3><div class="sounds">${s.recs.map((x,k)=>`<div class="srow"><button class="pb" type="button" data-play="f${x.xc}" data-x="${x.xc}" aria-label="Écouter"><span class="ic"></span></button>
      <div><span class="k">${KIND[x.kind]}</span> <span class="m">${x.type&&typeFr(x.type)!==KIND[x.kind].toLowerCase()?esc(typeFr(x.type))+' · ':''}${esc(x.loc)} · ${esc(x.date)}</span><div class="m"><a href="https://xeno-canto.org/${x.xc}" target="_blank" rel="noopener">XC${x.xc}</a> · ${esc(x.rec)} · ${esc(x.lic)}</div></div>
      <span class="d">${mmss(x.dur)}</span><div class="prog"><div data-prog="${x.xc}"></div></div></div>`).join('')}</div></div></div>`:''}
   <div class="blocks">
@@ -692,7 +689,7 @@ function drawMap(s){
   $('#map').innerHTML=`<svg viewBox="15 92 690 662" role="img" aria-label="Carte des observations de ${esc(s.fr)} en France"><defs><clipPath id="clip"><path d="${land}"/></clipPath></defs>
    <path d="${land}" class="land"/><g clip-path="url(#clip)">${s.grid.map(([x,y,n])=>`<rect x="${x-4}" y="${y-4}" width="8" height="8" fill="${c(n)}"/>`).join('')}</g>
    <g class="dep">${FRMAP.departements.map(d=>`<path d="${d[2]}"><title>${esc(d[1])} (${esc(d[0])})</title></path>`).join('')}</g><g class="reg">${FRMAP.regions.map(r=>`<path d="${r[2]}"><title>${esc(r[1])}</title></path>`).join('')}</g></svg>`;
-  $('#map-msg').textContent=s.nfr?fmt(s.nfr)+' observations en France sur iNaturalist'+(s.nfr>1000?' (carte établie sur 1 000 d’entre elles)':''):'Aucune observation iNaturalist en France.';
+  $('#map-msg').textContent=s.nfr?'Observations en France sur iNaturalist':'Aucune observation iNaturalist en France.';
 }
 /* ---------- progrès ---------- */
 function renderProgres(){
@@ -703,7 +700,7 @@ function renderProgres(){
   const rec=(id,l)=>BEST[id+l];
   $('#progres').innerHTML=`<div class="sect" style="margin-top:0"><h2>Vos progrès</h2>
    <div class="kpis"><div class="kpi"><b>${fmt(tot[0])}</b><span>réponses</span></div><div class="kpi"><b>${tot[0]?Math.round(tot[1]/tot[0]*100):0} %</b><span>de réussite</span></div>
-   <div class="kpi"><b>${seen.length}</b><span>espèces rencontrées sur ${SP.length}</span></div><div class="kpi"><b>${mast.length}</b><span>espèces maîtrisées (≥ 80 %)</span></div></div></div>
+   <div class="kpi"><b>${seen.length}</b><span>espèces rencontrées</span></div><div class="kpi"><b>${mast.length}</b><span>espèces maîtrisées (≥ 80 %)</span></div></div></div>
    <div class="sect"><h2>Records</h2><div class="scroll"><table class="tbl"><thead><tr><th>Jeu</th>${[1,2,3].map(l=>`<th class="n">${LV[l].n}</th>`).join('')}</tr></thead><tbody>
    ${GAMES.map(g=>`<tr><td>${g.n}</td>${[1,2,3].map(l=>`<td class="n">${rec(g.id,l)!=null?rec(g.id,l)+(g.id==='chrono'||g.id==='survie'?'':' %'):'—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
    ${conf.length?`<div class="sect"><h2>Vos confusions les plus fréquentes</h2><div class="scroll"><table class="tbl"><thead><tr><th>C'était…</th><th>Vous avez répondu…</th><th class="n">Fois</th></tr></thead><tbody>
