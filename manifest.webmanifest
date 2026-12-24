@@ -1,22 +1,65 @@
 {
-  "name": "Chants d'oiseaux et d'amphibiens de France",
-  "short_name": "Chants",
-  "description": "Quiz auditif : reconnaître les oiseaux et les amphibiens de France à leurs chants et cris (sons Xeno-canto).",
+  "name": "Chants de France — oiseaux, amphibiens et reptiles",
+  "short_name": "Chants de France",
+  "description": "Apprendre les oiseaux, amphibiens et reptiles de France : sons, photos, fiches espèces et quiz.",
   "lang": "fr",
-  "id": "./",
-  "start_url": "./",
-  "scope": "./",
+  "id": "/quiz-chants/",
+  "start_url": "/quiz-chants/",
+  "scope": "/quiz-chants/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#f3f1ea",
   "theme_color": "#1f4a2e",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
-    {"name": "Quiz oiseaux", "url": "oiseaux/", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
-    {"name": "Quiz amphibiens", "url": "amphibiens/", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+    {
+      "name": "Oiseaux",
+      "url": "/quiz-chants/oiseaux/",
+      "icons": [
+        {
+          "src": "/quiz-chants/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Amphibiens",
+      "url": "/quiz-chants/amphibiens/",
+      "icons": [
+        {
+          "src": "/quiz-chants/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Reptiles",
+      "url": "/quiz-chants/reptiles/",
+      "icons": [
+        {
+          "src": "/quiz-chants/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
   ]
 }
