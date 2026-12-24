@@ -1,11 +1,11 @@
 /* Service worker : l'appli s'ouvre sans connexion, et les sons écoutés ou téléchargés restent disponibles. */
-const SHELL_CACHE = 'chants-shell-v9';
+const SHELL_CACHE = 'chants-shell-v10';
 const SOUND_CACHE = 'chants-sons';      // partagé avec la page d'accueil (téléchargements)
 const FONT_CACHE = 'chants-polices';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'catalog.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon.png',
-  'frmap.js', 'oiseaux/', 'oiseaux/index.html', 'oiseaux/data.js', 'amphibiens/', 'amphibiens/index.html', 'amphibiens/data.js', 'reptiles/', 'reptiles/index.html', 'reptiles/data.js'
+  'frmap.js', 'oiseaux/', 'oiseaux/index.html', 'oiseaux/data.js', 'amphibiens/', 'amphibiens/index.html', 'amphibiens/data.js', 'amphibiens/criteres.js', 'reptiles/', 'reptiles/index.html', 'reptiles/data.js', 'reptiles/criteres.js'
 ];
 
 self.addEventListener('install', e => {
